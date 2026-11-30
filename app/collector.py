@@ -211,6 +211,9 @@ def fetch_single_location_weather(loc):
             "sunset": ss
         })
 
+    today_rain = forecast_days[0]["rain"] if forecast_days else 0
+    today_rain_mm = forecast_days[0]["rain_mm"] if forecast_days else 0.0
+
     return {
         "id": loc.get("id", "sp"),
         "city": loc.get("name", "São Paulo, SP"),
@@ -220,6 +223,8 @@ def fetch_single_location_weather(loc):
         "wind": round(float(cur.get("wind_speed_10m", 10))),
         "condition": desc_map.get(code, "Nublado"),
         "bars": [round(x) for x in bars],
+        "rain_prob": today_rain,
+        "rain_mm": today_rain_mm,
         "daily": forecast_days
     }
 

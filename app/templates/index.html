@@ -1020,7 +1020,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
             <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
               <div class="text-[11px] muted-text">Temperatura</div>
               <div class="text-xl font-bold strong-text mt-0.5"><span id="w-temp">{{ data.weather.temp }}</span>°C</div>
@@ -1040,6 +1040,11 @@
               <div class="text-[11px] muted-text">Vento</div>
               <div class="text-xl font-bold strong-text mt-0.5"><span id="w-wind">{{ data.weather.wind }}</span> <span class="text-xs font-normal">km/h</span></div>
               <div class="text-[11px] muted-text">Superfície</div>
+            </div>
+            <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="text-[11px] muted-text">Chuva (Hoje)</div>
+              <div class="text-xl font-bold strong-text mt-0.5"><span id="w-rain-prob">{{ data.weather.rain_prob if data.weather.rain_prob is defined else (data.weather.daily[0].rain if data.weather.daily else 0) }}</span>%</div>
+              <div class="text-[11px] accent-text"><span id="w-rain-mm">{{ data.weather.rain_mm if data.weather.rain_mm is defined else (data.weather.daily[0].rain_mm if data.weather.daily else 0) }}</span> mm (ml/m²)</div>
             </div>
           </div>
 
@@ -2521,6 +2526,33 @@
       document.body.setAttribute("data-sb-pal", savedPal);
     }
   } catch (e) {}
+})();
+</script>
+
+
+<script>
+(function() {
+  var origRender = window.renderWeatherRegion || window.updateWeatherUI;
+  function syncCurrentRain() {
+    if (typeof WEATHER_DATA === "undefined" || !WEATHER_DATA) return;
+    var rid = (typeof currentRegionId !== "undefined" && currentRegionId) || "sp";
+    var info = (WEATHER_DATA.regions && WEATHER_DATA.regions[rid]) || WEATHER_DATA;
+    if (!info) return;
+    var d0 = (Array.isArray(info.daily) && info.daily[0]) || {};
+    var prob = (info.rain_prob !== undefined) ? info.rain_prob : (d0.rain ?? 0);
+    var mm = (info.rain_mm !== undefined) ? info.rain_mm : (d0.rain_mm ?? 0);
+    var elP = document.getElementById("w-rain-prob");
+    var elM = document.getElementById("w-rain-mm");
+    if (elP) elP.textContent = prob;
+    if (elM) elM.textContent = mm;
+  }
+  document.addEventListener("DOMContentLoaded", syncCurrentRain);
+  document.addEventListener("change", function(e) {
+    if (e.target && e.target.id === "weather-region-select") {
+      setTimeout(syncCurrentRain, 100);
+    }
+  });
+  setTimeout(syncCurrentRain, 300);
 })();
 </script>
 
