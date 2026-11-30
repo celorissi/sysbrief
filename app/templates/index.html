@@ -548,6 +548,51 @@
           </div>
         </div>
 
+        <div id="world-clock-panel">
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">HORARIO MUNDIAL</span>
+            <button type="button" onclick="toggleWorldClockSim()" class="text-[11px] accent-text hover:underline cursor-pointer">Simular hora</button>
+          </div>
+          <div class="panel p-3.5 space-y-3 text-xs">
+            <div id="wc-sim-box" class="hidden p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="flex items-center justify-between gap-2">
+                <label for="wc-base-time" class="muted-text text-[11px]">Base São Paulo (HH:MM):</label>
+                <input id="wc-base-time" type="time" onchange="renderWorldClocks()"
+                       style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                       class="px-2 py-0.5 rounded text-xs">
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span id="wc-mode-label" class="muted-text">Modo: Hora real (atualizando)</span>
+                <button type="button" onclick="resetWorldClockNow()" class="accent-text hover:underline cursor-pointer">Voltar p/ agora</button>
+              </div>
+            </div>
+
+            <div id="wc-list" class="space-y-2"></div>
+
+            <div class="pt-2 border-t flex gap-1.5" style="border-color: var(--border);">
+              <select id="wc-tz-select"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                      class="flex-1 px-2 py-1 rounded text-[11px] cursor-pointer">
+                <option value="America/Sao_Paulo|São Paulo (BR)">São Paulo (BR)</option>
+                <option value="Europe/Lisbon|Lisboa (PT)">Lisboa (PT)</option>
+                <option value="America/New_York|Nova York (US East)">Nova York (US East)</option>
+                <option value="America/Chicago|Chicago (US Central)">Chicago (US Central)</option>
+                <option value="America/Los_Angeles|Los Angeles (US West)">Los Angeles (US West)</option>
+                <option value="Europe/London|Londres (UK)">Londres (UK)</option>
+                <option value="Europe/Berlin|Berlim / CET">Berlim / CET</option>
+                <option value="Europe/Madrid|Madri (ES)">Madri (ES)</option>
+                <option value="Asia/Tokyo|Tóquio (JP)">Tóquio (JP)</option>
+                <option value="Asia/Dubai|Dubai (UAE)">Dubai (UAE)</option>
+                <option value="UTC|UTC (Padrão)">UTC (Padrão)</option>
+              </select>
+              <button type="button" onclick="addWorldClockZone()"
+                      class="px-2.5 py-1 rounded text-[11px] font-semibold strong-text cursor-pointer"
+                      style="background-color: var(--bg); border: 1px solid var(--border);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+
         <div>
           <div class="flex items-center justify-between mb-2">
             <span class="sec-title mb-0">WEATHER (BRIEF)</span>
@@ -753,6 +798,51 @@
             </div>
           </div>
         </div>
+
+        <div id="world-clock-panel">
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">HORARIO MUNDIAL</span>
+            <button type="button" onclick="toggleWorldClockSim()" class="text-[11px] accent-text hover:underline cursor-pointer">Simular hora</button>
+          </div>
+          <div class="panel p-3.5 space-y-3 text-xs">
+            <div id="wc-sim-box" class="hidden p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="flex items-center justify-between gap-2">
+                <label for="wc-base-time" class="muted-text text-[11px]">Base São Paulo (HH:MM):</label>
+                <input id="wc-base-time" type="time" onchange="renderWorldClocks()"
+                       style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                       class="px-2 py-0.5 rounded text-xs">
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span id="wc-mode-label" class="muted-text">Modo: Hora real (atualizando)</span>
+                <button type="button" onclick="resetWorldClockNow()" class="accent-text hover:underline cursor-pointer">Voltar p/ agora</button>
+              </div>
+            </div>
+
+            <div id="wc-list" class="space-y-2"></div>
+
+            <div class="pt-2 border-t flex gap-1.5" style="border-color: var(--border);">
+              <select id="wc-tz-select"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                      class="flex-1 px-2 py-1 rounded text-[11px] cursor-pointer">
+                <option value="America/Sao_Paulo|São Paulo (BR)">São Paulo (BR)</option>
+                <option value="Europe/Lisbon|Lisboa (PT)">Lisboa (PT)</option>
+                <option value="America/New_York|Nova York (US East)">Nova York (US East)</option>
+                <option value="America/Chicago|Chicago (US Central)">Chicago (US Central)</option>
+                <option value="America/Los_Angeles|Los Angeles (US West)">Los Angeles (US West)</option>
+                <option value="Europe/London|Londres (UK)">Londres (UK)</option>
+                <option value="Europe/Berlin|Berlim / CET">Berlim / CET</option>
+                <option value="Europe/Madrid|Madri (ES)">Madri (ES)</option>
+                <option value="Asia/Tokyo|Tóquio (JP)">Tóquio (JP)</option>
+                <option value="Asia/Dubai|Dubai (UAE)">Dubai (UAE)</option>
+                <option value="UTC|UTC (Padrão)">UTC (Padrão)</option>
+              </select>
+              <button type="button" onclick="addWorldClockZone()"
+                      class="px-2.5 py-1 rounded text-[11px] font-semibold strong-text cursor-pointer"
+                      style="background-color: var(--bg); border: 1px solid var(--border);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
 
         <div>
           <div class="sec-title">FERRAMENTAS DE DIAGNOSTICO</div>
@@ -2592,6 +2682,171 @@
   } else {
     ensureWeatherReady();
   }
+})();
+</script>
+
+
+<script>
+(function() {
+  const WC_KEY = 'sysbrief_world_clocks_v1';
+  const DEFAULT_ZONES = [
+    { tz: 'Europe/Lisbon', label: 'Lisboa (PT)' },
+    { tz: 'America/New_York', label: 'Nova York (US East)' },
+    { tz: 'Europe/London', label: 'Londres (UK)' },
+    { tz: 'Europe/Berlin', label: 'Berlim (CET)' },
+    { tz: 'America/Los_Angeles', label: 'Los Angeles (US West)' },
+    { tz: 'Asia/Tokyo', label: 'Tóquio (JP)' }
+  ];
+  let simTimeStr = null;
+
+  function getZones() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WC_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch (e) {}
+    return DEFAULT_ZONES.slice();
+  }
+
+  function saveZones(zones) {
+    try { localStorage.setItem(WC_KEY, JSON.stringify(zones)); } catch (e) {}
+  }
+
+  function getReferenceDate() {
+    if (!simTimeStr || !/^\d{2}:\d{2}$/.test(simTimeStr)) return new Date();
+    const [hh, mm] = simTimeStr.split(':').map(Number);
+    const now = new Date();
+    const spParts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(now);
+    const y = spParts.find(p => p.type === 'year').value;
+    const m = spParts.find(p => p.type === 'month').value;
+    const d = spParts.find(p => p.type === 'day').value;
+    // Aproxima o instante UTC correspondente ao horário HH:MM em America/Sao_Paulo (-03:00 padrão)
+    const isoGuess = `${y}-${m}-${d}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00-03:00`;
+    const dt = new Date(isoGuess);
+    return isNaN(dt.getTime()) ? now : dt;
+  }
+
+  function formatForTz(dateObj, tz) {
+    try {
+      const timeFmt = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(dateObj);
+      const dayFmt = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: tz, weekday: 'short', day: '2-digit', month: '2-digit'
+      }).format(dateObj);
+      return { time: timeFmt, meta: dayFmt.replace('.', '') };
+    } catch (e) {
+      return { time: '--:--', meta: tz };
+    }
+  }
+
+  function offsetDiffFromSP(dateObj, tz) {
+    try {
+      const spStr = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(dateObj);
+      const tzStr = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(dateObj);
+      const spMs = Date.parse(spStr);
+      const tzMs = Date.parse(tzStr);
+      if (isNaN(spMs) || isNaN(tzMs)) return '';
+      const diffHours = Math.round((tzMs - spMs) / 3600000);
+      if (diffHours === 0) return 'igual a SP';
+      return (diffHours > 0 ? `+${diffHours}h` : `${diffHours}h`) + ' vs SP';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  window.toggleWorldClockSim = function() {
+    const boxes = document.querySelectorAll('#wc-sim-box');
+    boxes.forEach(box => {
+      box.classList.toggle('hidden');
+      const inp = box.querySelector('#wc-base-time');
+      if (inp && !inp.value) {
+        const nowSP = new Intl.DateTimeFormat('pt-BR', {
+          timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date());
+        inp.value = nowSP;
+      }
+    });
+  };
+
+  window.resetWorldClockNow = function() {
+    simTimeStr = null;
+    document.querySelectorAll('#wc-base-time').forEach(inp => { inp.value = ''; });
+    renderWorldClocks();
+  };
+
+  window.addWorldClockZone = function() {
+    const sel = document.getElementById('wc-tz-select');
+    if (!sel || !sel.value) return;
+    const [tz, label] = sel.value.split('|');
+    const zones = getZones();
+    if (!zones.some(z => z.tz === tz)) {
+      zones.push({ tz, label: label || tz });
+      saveZones(zones);
+    }
+    renderWorldClocks();
+  };
+
+  window.removeWorldClockZone = function(tz) {
+    const zones = getZones().filter(z => z.tz !== tz);
+    saveZones(zones);
+    renderWorldClocks();
+  };
+
+  window.renderWorldClocks = function() {
+    const lists = document.querySelectorAll('#wc-list');
+    if (!lists.length) return;
+
+    const firstInp = document.querySelector('#wc-base-time');
+    if (firstInp && !firstInp.closest('#wc-sim-box')?.classList.contains('hidden') && firstInp.value) {
+      simTimeStr = firstInp.value;
+    }
+
+    const refDate = getReferenceDate();
+    const spNow = formatForTz(refDate, 'America/Sao_Paulo');
+    const zones = getZones();
+
+    document.querySelectorAll('#wc-mode-label').forEach(el => {
+      el.textContent = simTimeStr
+        ? `Simulando SP às ${simTimeStr}`
+        : `Modo: Hora real (SP ${spNow.time})`;
+    });
+
+    const html = zones.map(z => {
+      const info = formatForTz(refDate, z.tz);
+      const diff = offsetDiffFromSP(refDate, z.tz);
+      return `
+        <div class="flex items-center justify-between gap-2 py-1 px-2 rounded" style="background-color: var(--bg);">
+          <div class="min-w-0">
+            <div class="font-semibold strong-text truncate">${z.label}</div>
+            <div class="text-[10px] muted-text">${info.meta}${diff ? ' · ' + diff : ''}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-bold strong-text text-xs">${info.time}</span>
+            <button type="button" onclick="removeWorldClockZone('${z.tz}')" title="Remover"
+                    class="muted-text hover:opacity-80 text-[11px] cursor-pointer">×</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    lists.forEach(el => { el.innerHTML = html; });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderWorldClocks);
+  } else {
+    renderWorldClocks();
+  }
+  setInterval(function() {
+    if (!simTimeStr) renderWorldClocks();
+  }, 30000);
 })();
 </script>
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "30/11/2026 17:11:56",
+  "updated_at": "30/11/2026 17:13:33",
   "english_tip": {
     "today": {
       "term": "Trade-off",
@@ -1175,27 +1175,27 @@
     "services": [
       {
         "name": "SysBrief Portal",
-        "ok": false,
-        "status": "DOWN",
-        "ms": null
+        "ok": true,
+        "status": "OK",
+        "ms": 25
       },
       {
         "name": "Google Cloud (GCP)",
         "ok": true,
         "status": "OK",
-        "ms": 155
+        "ms": 169
       },
       {
         "name": "Cloudflare Status",
         "ok": true,
         "status": "OK",
-        "ms": 85
+        "ms": 243
       },
       {
         "name": "GitHub Status",
         "ok": true,
         "status": "OK",
-        "ms": 31
+        "ms": 243
       }
     ],
     "latency_checks": [
@@ -1203,139 +1203,139 @@
         "name": "AWS Health",
         "ok": true,
         "status": "OK",
-        "ms": 497
+        "ms": 514
       },
       {
         "name": "Cloudflare Status",
         "ok": true,
         "status": "OK",
-        "ms": 83
+        "ms": 211
       },
       {
         "name": "GitHub Status",
         "ok": true,
         "status": "OK",
-        "ms": 36
+        "ms": 41
       },
       {
         "name": "Google Cloud (GCP)",
         "ok": true,
         "status": "OK",
-        "ms": 170
+        "ms": 167
       },
       {
         "name": "Microsoft Azure",
         "ok": true,
         "status": "OK",
-        "ms": 1580
+        "ms": 1418
       },
       {
         "name": "Oracle Cloud (OCI)",
         "ok": true,
         "status": "OK",
-        "ms": 43
+        "ms": 93
       },
       {
         "name": "Cloudflare DNS (1.1.1.1)",
         "ok": true,
         "status": "OK",
-        "ms": 133
+        "ms": 94
       },
       {
         "name": "Google DNS (8.8.8.8)",
         "ok": true,
         "status": "OK",
-        "ms": 89
+        "ms": 91
       },
       {
         "name": "Registro.br (IX.br SP)",
         "ok": true,
         "status": "OK",
-        "ms": 29
+        "ms": 28
       },
       {
         "name": "YouTube",
         "ok": true,
         "status": "OK",
-        "ms": 643
+        "ms": 338
       },
       {
         "name": "SysBrief API",
-        "ok": false,
-        "status": "DOWN",
-        "ms": null
+        "ok": true,
+        "status": "OK",
+        "ms": 14
       }
     ],
     "giro_rapido": [
       {
         "source": "G1 Destaques",
-        "title": "Homem acusado de matar jovem de 19 anos em briga de trânsito em São José dos Campos vai a júri popular",
-        "link": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/11/30/homem-acusado-de-matar-jovem-de-19-anos-em-briga-de-transito-em-sao-jose-dos-campos-vai-a-juri-popular.ghtml",
-        "timestamp": "2026-11-30T20:10:44+00:00",
-        "age": "1m"
-      },
-      {
-        "source": "G1 Destaques",
-        "title": "Temperatura chega aos 35 ºC e até 100 milímetros de chuvas ao longo da semana em Uberlândia, Uberaba e região; veja a previsão",
-        "link": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/11/30/temperatura-chega-aos-35-oc-e-ate-100-milimetros-de-chuvas-ao-longo-da-semana-em-uberlandia-uberaba-e-regiao-veja-a-previsao.ghtml",
-        "timestamp": "2026-11-30T20:10:40+00:00",
-        "age": "1m"
-      },
-      {
-        "source": "G1 Destaques",
-        "title": "Antes de ser perseguida por ex que quebrou as pernas ao atacá-la, mulher montou grupo de amigas para conseguir sair de casa em Barrinha, SP",
-        "link": "https://g1.globo.com/sp/ribeirao-preto-franca/noticia/2026/11/30/antes-de-ser-perseguida-por-ex-que-quebrou-as-pernas-ao-ataca-la-mulher-montou-grupo-de-amigas-para-conseguir-sair-de-casa-em-barrinha-sp.ghtml",
-        "timestamp": "2026-11-30T20:09:35+00:00",
-        "age": "2m"
-      },
-      {
-        "source": "G1 Destaques",
-        "title": "O que considerar na escolha da maternidade para o parto",
-        "link": "https://g1.globo.com/pe/caruaru-regiao/especial-publicitario/unimed-caruaru/noticia/2026/11/30/o-que-considerar-na-escolha-da-maternidade-para-o-parto.ghtml",
-        "timestamp": "2026-11-30T20:05:42+00:00",
-        "age": "6m"
-      },
-      {
-        "source": "G1 Destaques",
-        "title": "Prefeitura inaugura centro de monitoramento com 127 câmeras e tecnologia de reconhecimento facial em Petrópolis",
-        "link": "https://g1.globo.com/rj/regiao-serrana/noticia/2026/11/30/prefeitura-inaugura-centro-de-monitoramento-com-127-cameras-e-tecnologia-de-reconhecimento-facial-em-petropolis.ghtml",
-        "timestamp": "2026-11-30T20:05:33+00:00",
-        "age": "6m"
-      },
-      {
-        "source": "G1 Destaques",
-        "title": "Do comércio de açúcar aos cabarés: conheça a história do Jaraguá, onde Maceió nasceu",
-        "link": "https://g1.globo.com/al/alagoas/noticia/2026/11/30/do-comercio-de-acucar-aos-cabares-conheca-a-historia-do-jaragua-onde-maceio-nasceu.ghtml",
-        "timestamp": "2026-11-30T20:04:57+00:00",
-        "age": "7m"
-      },
-      {
-        "source": "G1 Destaques",
         "title": "VÍDEOS: Jornal do Acre 1ª Edição desta segunda-feira, 30 de novembro de 2026",
         "link": "https://g1.globo.com/ac/acre/playlist/videos-jornal-do-acre-1-edicao-desta-segunda-feira-30-de-novembro-de-2026.ghtml",
         "timestamp": "2026-11-30T20:04:24+00:00",
-        "age": "7m"
+        "age": "9m"
       },
       {
         "source": "G1 Destaques",
         "title": "Vitória aprova auxílio-aluguel para mulheres vítimas de violência doméstica; veja regras para receber",
         "link": "https://g1.globo.com/es/espirito-santo/noticia/2026/11/30/vitoria-aprova-auxilio-aluguel-para-mulheres-vitimas-de-violencia-domestica-veja-regras-para-receber.ghtml",
         "timestamp": "2026-11-30T20:03:54+00:00",
-        "age": "8m"
+        "age": "9m"
       },
       {
         "source": "G1 Destaques",
         "title": "Novo Mercadão reúne gastronomia, música e charme para casais em Ribeirão",
         "link": "https://g1.globo.com/sp/ribeirao-preto-franca/especial-publicitario/mafra-gestao-integrada-novo-mercadao-18-anos-de-historia-rumo-ao-futuro/noticia/2026/11/30/novo-mercadao-reune-gastronomia-musica-e-charme-para-casais-em-ribeirao.ghtml",
         "timestamp": "2026-11-30T20:03:47+00:00",
-        "age": "8m"
+        "age": "9m"
       },
       {
         "source": "G1 Destaques",
         "title": "PM aposentada morre após cair do 12º andar enquanto colocava enfeites de Natal em apartamento em Taboão da Serra",
         "link": "https://g1.globo.com/sp/sao-paulo/noticia/2026/11/30/pm-aposentada-morre-apos-cair-do-12o-andar-enquanto-colocava-enfeites-de-natal-em-apartamento-em-taboao-da-serra.ghtml",
         "timestamp": "2026-11-30T20:02:25+00:00",
-        "age": "9m"
+        "age": "11m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Árvore de Natal holográfica de Melania Trump falha durante inauguração na Casa Branca",
+        "link": "https://g1.globo.com/mundo/noticia/2026/11/30/arvore-de-natal-holografica-de-melania-trump-falha-durante-inauguracao-na-casa-branca.ghtml",
+        "timestamp": "2026-11-30T20:00:23+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Homem é espancado após suspeita de agredir dois bebês de 1 ano em Realengo, na Zona Oeste do Rio",
+        "link": "https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/11/30/homem-agredido-na-zona-oeste-do-rio.ghtml",
+        "timestamp": "2026-11-30T20:00:20+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Atleta experiente e empresário: quem era paraquedista que morreu durante salto em Uberaba",
+        "link": "https://g1.globo.com/mg/triangulo-mineiro/noticia/2026/11/30/atleta-experiente-e-empresario-quem-era-paraquedista-que-morreu-durante-salto-em-uberaba.ghtml",
+        "timestamp": "2026-11-30T19:59:17+00:00",
+        "age": "14m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Vale do Paraíba e região criam 1,8 mil empregos em outubro; aumento é de 85% comparado ao ano passado",
+        "link": "https://g1.globo.com/sp/vale-do-paraiba-regiao/noticia/2026/11/30/vale-do-paraiba-e-regiao-criam-18-mil-empregos-em-outubro-aumento-e-de-85percent-comparado-ao-ano-passado.ghtml",
+        "timestamp": "2026-11-30T19:56:48+00:00",
+        "age": "16m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Nove bairros estão em alerta para risco de deslizamentos em Porto Velho",
+        "link": "https://g1.globo.com/ro/rondonia/noticia/2026/11/30/nove-bairros-estao-em-alerta-para-risco-de-deslizamentos-em-porto-velho.ghtml",
+        "timestamp": "2026-11-30T19:56:34+00:00",
+        "age": "17m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Marketing em 2027: brindes corporativos podem aproximar marcas e pessoas",
+        "link": "https://g1.globo.com/sp/piracicaba-regiao/especial-publicitario/nexo-brindes/noticia/2026/11/30/marketing-em-2027-brindes-corporativos-podem-aproximar-marcas-e-pessoas.ghtml",
+        "timestamp": "2026-11-30T19:55:52+00:00",
+        "age": "17m"
       }
     ]
   },
@@ -1426,25 +1426,25 @@
         "name": "Cloudflare Status",
         "ok": true,
         "status": "OK",
-        "ms": 413
+        "ms": 81
       },
       {
         "name": "Google Cloud Status",
         "ok": true,
         "status": "OK",
-        "ms": 764
+        "ms": 142
       },
       {
         "name": "GitHub Status",
         "ok": true,
         "status": "OK",
-        "ms": 188
+        "ms": 33
       },
       {
         "name": "OpenAI Status",
         "ok": true,
         "status": "OK",
-        "ms": 2908
+        "ms": 1349
       }
     ],
     "diag_links": {
@@ -1501,7 +1501,7 @@
         "title": "Pitch: Criei o Cubebot: uma plataforma self-hosted para agentes de IA que vivem no seu servidor",
         "link": "https://www.tabnews.com.br/VictorBona/criei-o-cubebot-uma-plataforma-self-hosted-para-agentes-de-ia-que-vivem-no-seu-servidor",
         "timestamp": "2026-11-30T19:15:15+00:00",
-        "age": "57m"
+        "age": "58m"
       },
       {
         "source": "TabNews",
@@ -1543,7 +1543,7 @@
         "title": "Pitch: Musaeum — leitor e biblioteca read-only em Rust para Windows (sandbox e OCR)",
         "link": "https://www.tabnews.com.br/MarkSkog/pitch-musaeum-leitor-e-biblioteca-read-only-em-rust-para-windows-sandbox-e-ocr",
         "timestamp": "2026-11-30T16:13:01+00:00",
-        "age": "3h"
+        "age": "4h"
       },
       {
         "source": "TabNews",
@@ -1573,42 +1573,42 @@
         "title": "IA da Siri vai começar a dar notícias em tempo real após acordo da Apple com jornais",
         "link": "https://canaltech.com.br/inteligencia-artificial/ia-da-siri-vai-comecar-a-dar-noticias-em-tempo-real-apos-acordo-da-apple-com-jornais/",
         "timestamp": "2026-11-30T20:07:00+00:00",
-        "age": "5m"
+        "age": "6m"
       },
       {
         "source": "Canaltech",
         "title": "Chevrolet derruba preços do Onix Plus 1.0 2027, mas é por tempo limitado",
         "link": "https://canaltech.com.br/carros/chevrolet-derruba-precos-do-onix-plus-10-2027-mas-e-por-tempo-limitado/",
         "timestamp": "2026-11-30T20:00:00+00:00",
-        "age": "12m"
+        "age": "13m"
       },
       {
         "source": "Canaltech",
         "title": "Xiaomi baratinho: Redmi 17C tem telona de 120 Hz e sai por pouco mais de R$ 1 mil",
         "link": "https://canaltech.com.br/smartphone/xiaomi-baratinho-redmi-17c-tem-telona-de-120-hz-e-sai-por-pouco-mais-de-r-1-mil/",
         "timestamp": "2026-11-30T19:58:02+00:00",
-        "age": "14m"
+        "age": "15m"
       },
       {
         "source": "Canaltech",
         "title": "Star Wars: Starfighter ganha primeiro trailer com Ryan Gosling e sabre de luz",
         "link": "https://canaltech.com.br/entretenimento/star-wars-starfighter-ganha-primeiro-trailer-com-ryan-gosling-e-sabre-de-luz/",
         "timestamp": "2026-11-30T19:44:12+00:00",
-        "age": "28m"
+        "age": "29m"
       },
       {
         "source": "Tecnoblog",
         "title": "Desenvolvedor do Linux remove código para “calar” IAs que apontam bugs",
         "link": "https://tecnoblog.net/noticias/desenvolvedor-do-linux-remove-codigo-para-calar-ias-que-apontam-bugs/",
         "timestamp": "2026-11-30T19:41:29+00:00",
-        "age": "31m"
+        "age": "32m"
       },
       {
         "source": "Tecnoblog",
         "title": "Cyber Monday: Motorola Razr Fold (1 TB) segue com preço recorde",
         "link": "https://tecnoblog.net/achados/cyber-monday-motorola-razr-fold-1-tb-segue-com-preco-recorde/",
         "timestamp": "2026-11-30T19:23:50+00:00",
-        "age": "48m"
+        "age": "49m"
       },
       {
         "source": "Canaltech",
@@ -1659,28 +1659,28 @@
         "title": "The best Black Friday deals Ars could find, updated for Cyber Monday",
         "link": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
         "timestamp": "2026-11-30T19:45:37+00:00",
-        "age": "27m"
+        "age": "28m"
       },
       {
         "source": "Ars Technica",
         "title": "Trump FCC chair shrugs off ABC's court win, vows to keep punishing TV networks",
         "link": "https://arstechnica.com/tech-policy/2026/11/trump-fcc-chair-shrugs-off-abcs-court-win-vows-to-keep-punishing-tv-networks/",
         "timestamp": "2026-11-30T19:38:05+00:00",
-        "age": "34m"
+        "age": "35m"
       },
       {
         "source": "The Verge",
         "title": "My favorite Govee lamps are more than 30 percent off today",
         "link": "https://www.theverge.com/gadgets/1046688/govee-table-lamp-2-cyber-monday-2026-deal-sale",
         "timestamp": "2026-11-30T19:30:00+00:00",
-        "age": "42m"
+        "age": "43m"
       },
       {
         "source": "The Verge",
         "title": "OpenAI countersues Apple for allegedly stealing trade secrets",
         "link": "https://www.theverge.com/ai-artificial-intelligence/1046922/openai-apple-trade-secrets-countersuit",
         "timestamp": "2026-11-30T19:14:07+00:00",
-        "age": "58m"
+        "age": "59m"
       },
       {
         "source": "The Verge",
@@ -1745,21 +1745,21 @@
         "title": "Quantum Quasi-polynomial algorithms for lattice problems",
         "link": "https://scottaaronson.blog/?p=10405",
         "timestamp": "2026-11-30T19:38:04+00:00",
-        "age": "34m"
+        "age": "35m"
       },
       {
         "source": "Hacker News",
         "title": "Show HN: Device, a free open-source DAW for Mac, Windows and Linux",
         "link": "https://devicedaw.github.io/",
         "timestamp": "2026-11-30T19:18:14+00:00",
-        "age": "54m"
+        "age": "55m"
       },
       {
         "source": "Hacker News",
         "title": "Philip Emanuel Weidmann, developer of Heretic, found dead",
         "link": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
         "timestamp": "2026-11-30T19:15:22+00:00",
-        "age": "57m"
+        "age": "58m"
       },
       {
         "source": "Hacker News",
@@ -1780,7 +1780,7 @@
         "title": "No WiFi on British Airways today cause their SSL certificate expired 4 days ago",
         "link": "https://twitter.com/andrewjscott/status/2127358922671497266",
         "timestamp": "2026-11-30T18:13:02+00:00",
-        "age": "1h"
+        "age": "2h"
       },
       {
         "source": "Hacker News",
@@ -1833,49 +1833,49 @@
         "title": "Dino vota para manter passaportes de Flávio cancelados",
         "link": "https://www.poder360.com.br/poder-justica/dino-vota-para-manter-passaportes-de-flavio-cancelados/",
         "timestamp": "2026-11-30T20:03:33+00:00",
-        "age": "9m"
+        "age": "10m"
       },
       {
         "source": "Poder360",
         "title": "Chinesa Sany apresenta frota autônoma de pavimentação em Xangai",
         "link": "https://www.poder360.com.br/poder-tech/chinesa-sany-apresenta-frota-autonoma-de-pavimentacao-em-xangai/",
         "timestamp": "2026-11-30T19:57:27+00:00",
-        "age": "15m"
+        "age": "16m"
       },
       {
         "source": "Poder360",
         "title": "Nova equipe econômica ajudou a reduzir os juros, diz Tesouro",
         "link": "https://www.poder360.com.br/poder-economia/nova-equipe-economica-ajudou-a-reduzir-os-juros-diz-tesouro/",
         "timestamp": "2026-11-30T19:53:06+00:00",
-        "age": "19m"
+        "age": "20m"
       },
       {
         "source": "Poder360",
         "title": "Líder do PT leva a Trabuco propostas sobre políticas fiscal e monetária",
         "link": "https://www.poder360.com.br/poder-congresso/lider-do-pt-leva-a-trabuco-propostas-sobre-politicas-fiscal-e-monetaria/",
         "timestamp": "2026-11-30T19:44:03+00:00",
-        "age": "28m"
+        "age": "29m"
       },
       {
         "source": "G1 Politica",
         "title": "Moraes autoriza ex-comandante do Exército condenado pela trama golpista a fazer Enem em Brasília",
         "link": "https://g1.globo.com/df/distrito-federal/noticia/2026/11/30/moraes-autoriza-ex-comandante-do-exercito-condenado-pela-trama-golpista-a-fazer-enem-em-brasilia.ghtml",
         "timestamp": "2026-11-30T19:37:33+00:00",
-        "age": "35m"
+        "age": "36m"
       },
       {
         "source": "Poder360",
         "title": "Procuradoria Eleitoral pede rejeição das contas de Michelle ao Senado",
         "link": "https://www.poder360.com.br/poder-eleicoes-2026/procuradoria-eleitoral-pede-rejeicao-das-contas-de-michelle-ao-senado/",
         "timestamp": "2026-11-30T19:36:40+00:00",
-        "age": "36m"
+        "age": "37m"
       },
       {
         "source": "Poder360",
         "title": "PF indicia Vorcaro e mais 13 no inquérito sobre A Turma",
         "link": "https://www.poder360.com.br/poder-justica/pf-indicia-vorcaro-e-mais-13-no-inquerito-sobre-a-turma/",
         "timestamp": "2026-11-30T19:26:53+00:00",
-        "age": "45m"
+        "age": "47m"
       },
       {
         "source": "G1 Politica",
@@ -1896,7 +1896,7 @@
         "title": "Valdemar Costa Neto diz que pode remarcar encontro com Lula e elogia escolha de Trabuco para Fazenda",
         "link": "https://g1.globo.com/politica/blog/andreia-sadi/post/2026/11/30/valdemar-costa-neto-entevista-estudioi.ghtml",
         "timestamp": "2026-11-30T17:13:56+00:00",
-        "age": "2h"
+        "age": "3h"
       },
       {
         "source": "G1 Politica",
@@ -1919,21 +1919,21 @@
         "title": "Árvore de Natal holográfica de Melania Trump falha durante inauguração na Casa Branca",
         "link": "https://g1.globo.com/mundo/noticia/2026/11/30/arvore-de-natal-holografica-de-melania-trump-falha-durante-inauguracao-na-casa-branca.ghtml",
         "timestamp": "2026-11-30T20:00:23+00:00",
-        "age": "12m"
+        "age": "13m"
       },
       {
         "source": "BBC World",
         "title": "Lebanon arrests Syrian ex-general wanted in connection with chemical weapons attacks",
         "link": "https://www.bbc.co.uk/news/articles/cmly74nvjglzo?at_medium=RSS&at_campaign=rss",
         "timestamp": "2026-11-30T19:37:09+00:00",
-        "age": "35m"
+        "age": "36m"
       },
       {
         "source": "BBC World",
         "title": "What Spain's election means for Europe",
         "link": "https://www.bbc.co.uk/news/articles/c9kgmz28x484o?at_medium=RSS&at_campaign=rss",
         "timestamp": "2026-11-30T19:23:04+00:00",
-        "age": "49m"
+        "age": "50m"
       },
       {
         "source": "DW Brasil",
@@ -2026,14 +2026,14 @@
         "title": "Germany, Italy caution Ukraine on widening war after Libya, Baltic strikes",
         "link": "https://www.aljazeera.com/news/2026/11/30/germany-italy-caution-ukraine-on-widening-war-after-libya-baltic-strikes?traffic_source=rss",
         "timestamp": "2026-11-30T19:50:30+00:00",
-        "age": "22m"
+        "age": "23m"
       },
       {
         "source": "Al Jazeera",
         "title": "Los Angeles residents receive evacuation warnings ahead of US winter storm",
         "link": "https://www.aljazeera.com/news/2026/11/30/los-angeles-residents-receive-evacuation-warnings-ahead-of-us-winter-storm?traffic_source=rss",
         "timestamp": "2026-11-30T19:27:23+00:00",
-        "age": "45m"
+        "age": "46m"
       },
       {
         "source": "Breaking Defense",
@@ -2140,37 +2140,37 @@
       {
         "symbol": "^BVSP",
         "label": "Ibovespa",
-        "price": "178,221.04",
-        "pct": 0.93,
-        "points": "0.0,20.0 16.0,19.6 32.0,19.6 48.0,2.0 64.0,7.0"
+        "price": "178,309.23",
+        "pct": 0.98,
+        "points": "0.0,20.0 16.0,19.6 32.0,19.6 48.0,2.0 64.0,6.3"
       },
       {
         "symbol": "^GSPC",
         "label": "S&P 500",
-        "price": "$7,349.52",
-        "pct": 0.71,
-        "points": "0.0,20.0 16.0,12.2 32.0,18.1 48.0,2.0 64.0,6.8"
+        "price": "$7,350.60",
+        "pct": 0.73,
+        "points": "0.0,20.0 16.0,12.2 32.0,18.1 48.0,2.0 64.0,6.6"
       },
       {
         "symbol": "BTC-USD",
         "label": "Bitcoin (USD)",
-        "price": "--",
-        "pct": 0.0,
-        "points": ""
+        "price": "$57,931.00",
+        "pct": -4.08,
+        "points": "0.0,7.6 4.3,13.1 8.5,16.0 12.8,20.0 17.1,9.9 21.3,8.1 25.6,8.1 29.9,2.5 34.1,2.0 38.4,11.9 42.7,14.0 46.9,15.4 51.2,14.0 55.5,11.4 59.7,11.8 64.0,15.3"
       },
       {
         "symbol": "ETH-USD",
         "label": "Ethereum (USD)",
-        "price": "--",
-        "pct": 0.0,
-        "points": ""
+        "price": "$1,618.66",
+        "pct": -2.87,
+        "points": "0.0,6.6 4.3,12.1 8.5,16.1 12.8,20.0 17.1,10.5 21.3,9.7 25.6,8.9 29.9,2.0 34.1,2.5 38.4,15.2 42.7,17.1 46.9,18.3 51.2,17.3 55.5,15.6 59.7,16.8 64.0,16.5"
       },
       {
         "symbol": "SOL-USD",
         "label": "Solana (USD)",
-        "price": "--",
-        "pct": 0.0,
-        "points": ""
+        "price": "$70.22",
+        "pct": -2.69,
+        "points": "0.0,7.0 4.3,15.3 8.5,15.4 12.8,20.0 17.1,10.5 21.3,9.8 25.6,9.2 29.9,4.1 34.1,2.0 38.4,7.4 42.7,9.2 46.9,10.7 51.2,9.7 55.5,6.0 59.7,8.4 64.0,9.3"
       }
     ],
     "economia_br": [
@@ -2179,35 +2179,35 @@
         "title": "Câmara adia votação de parecer sobre redução da maioridade penal para quarta-feira",
         "link": "https://www.infomoney.com.br/politica/camara-adia-votacao-de-parecer-sobre-reducao-da-maioridade-penal-para-quarta-feira/",
         "timestamp": "2026-11-30T20:09:08+00:00",
-        "age": "3m"
+        "age": "4m"
       },
       {
         "source": "InfoMoney",
         "title": "Atividade contraída por juro alto explica pior saldo do Caged em outubro desde 2020",
         "link": "https://www.infomoney.com.br/economia/caged-outubro-cria-3271-vagas-pior-resultado-desde-2020/",
         "timestamp": "2026-11-30T19:52:50+00:00",
-        "age": "20m"
+        "age": "21m"
       },
       {
         "source": "InfoMoney",
         "title": "Fim da escala 6×1 terá novas portarias publicadas até quarta-feira, diz ministro",
         "link": "https://www.infomoney.com.br/politica/fim-da-escala-6x1-tera-novas-portarias-publicadas-ate-quarta-feira-diz-ministro/",
         "timestamp": "2026-11-30T19:45:09+00:00",
-        "age": "27m"
+        "age": "28m"
       },
       {
         "source": "InfoMoney",
         "title": "Líder do PT na Câmara conversa com Trabuco após ter criticado nome para a Fazenda",
         "link": "https://www.infomoney.com.br/politica/lider-do-pt-na-camara-conversa-com-trabuco-apos-ter-criticado-nome-para-a-fazenda/",
         "timestamp": "2026-11-30T19:41:23+00:00",
-        "age": "31m"
+        "age": "32m"
       },
       {
         "source": "InfoMoney",
         "title": "Marinho: juros altos impactam volume da economia e explicam saldo fraco do Caged",
         "link": "https://www.infomoney.com.br/brasil/marinho-juros-altos-impactam-volume-da-economia-e-explicam-saldo-fraco-do-caged/",
         "timestamp": "2026-11-30T19:33:24+00:00",
-        "age": "39m"
+        "age": "40m"
       },
       {
         "source": "G1 Economia",
@@ -2286,7 +2286,7 @@
         "title": "Mineradora de Bitcoin ligada ao caso Master é alvo de bloqueio de R$ 316 milhões",
         "link": "https://livecoins.com.br/mineradora-de-bitcoin-ligada-ao-caso-master-e-alvo-de-bloqueio-de-r-316-milhoes/",
         "timestamp": "2026-11-30T19:58:20+00:00",
-        "age": "14m"
+        "age": "15m"
       },
       {
         "source": "CoinDesk",
