@@ -2861,5 +2861,50 @@
 })();
 </script>
 
+
+<script>
+(function() {
+  const PAGE_LABELS = {
+    inicio: 'INÍCIO',
+    noc: 'NOC & MONITORAMENTO',
+    tech: 'TECH & IA',
+    mundo: 'MUNDO & GEOPOLÍTICA',
+    financas: 'FINANÇAS & MERCADOS',
+    vagas: 'VAGAS TECH',
+    clima: 'CLIMA'
+  };
+
+  function resolveTabName(raw) {
+    const key = (raw || '').toLowerCase().trim();
+    if (PAGE_LABELS[key]) return PAGE_LABELS[key];
+    if (!key) return null;
+    return key.toUpperCase();
+  }
+
+  function syncActivePageBadge(explicitTab) {
+    const badge = document.getElementById('current-page-badge');
+    if (!badge) return;
+    const params = new URLSearchParams(window.location.search);
+    const fromArg = resolveTabName(explicitTab);
+    const fromUrl = resolveTabName(params.get('tab'));
+    const label = fromArg || fromUrl || (badge.textContent || 'INÍCIO').trim();
+    badge.textContent = label;
+  }
+
+  const origSwitchTab = window.switchTab;
+  if (typeof origSwitchTab === 'function') {
+    window.switchTab = function(tabName) {
+      const res = origSwitchTab.apply(this, arguments);
+      syncActivePageBadge(tabName);
+      return res;
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function() { syncActivePageBadge(); });
+  window.addEventListener('popstate', function() { syncActivePageBadge(); });
+  syncActivePageBadge();
+})();
+</script>
+
 </body>
 </html>
