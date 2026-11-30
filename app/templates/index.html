@@ -971,6 +971,9 @@
               <select id="weather-region-select" onchange="changeWeatherRegion(this.value)"
                       style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
                       class="w-full px-2.5 py-1.5 rounded text-xs cursor-pointer">
+                {% if not (data.weather.regions or {}).get('sp') %}
+                  <option value="sp">São Paulo, SP</option>
+                {% endif %}
                 {% for rid, rinfo in (data.weather.regions or {}).items() %}
                   <option value="{{ rid }}">{{ rinfo.city }}</option>
                 {% endfor %}
@@ -1063,7 +1066,16 @@
 
         <div class="panel p-5">
           <div class="sec-title">PREVISAO ESTENDIDA</div>
-          <div id="w-daily-list" class="divide-y" style="border-color: var(--border);"></div>
+          <div id="w-daily-list" class="divide-y" style="border-color: var(--border);">
+            {% for d in (data.weather.daily or [])[:15] %}
+              <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="min-w-[120px] font-semibold strong-text">{{ d.day }}</div>
+                <div class="muted-text flex-1">{{ d.condition }}</div>
+                <div class="muted-text" title="Chance e volume de chuva">💧 {{ d.rain ?? 0 }}% ({{ d.rain_mm ?? 0 }}mm)</div>
+                <div class="strong-text font-semibold">{{ d.min }}° / {{ d.max }}°C</div>
+              </div>
+            {% endfor %}
+          </div>
         </div>
       </section>
 
@@ -2557,6 +2569,29 @@
     }
   });
   setTimeout(syncCurrentRain, 300);
+})();
+</script>
+
+
+<script>
+(function() {
+  function ensureWeatherReady() {
+    var sel = document.getElementById("weather-region-select");
+    if (sel && !sel.querySelector('option[value="sp"]')) {
+      var opt = document.createElement("option");
+      opt.value = "sp";
+      opt.textContent = "São Paulo, SP";
+      sel.insertBefore(opt, sel.firstChild);
+    }
+    if (typeof renderWeatherWidget === "function") {
+      try { renderWeatherWidget(); } catch (e) {}
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureWeatherReady);
+  } else {
+    ensureWeatherReady();
+  }
 })();
 </script>
 

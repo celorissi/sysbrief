@@ -236,6 +236,11 @@ def fetch_weather(cfg, locations=None):
             by_id[loc["id"]] = fetch_single_location_weather(loc)
         except Exception as e:
             print(f"[WARN] Weather {loc.get('name')}: {e}")
+    if "sp" not in by_id:
+        try:
+            by_id["sp"] = fetch_single_location_weather({"id": "sp", "name": "São Paulo, SP", "lat": -23.5505, "lon": -46.6333})
+        except Exception as e:
+            print(f"[WARN] Weather default SP: {e}")
     default_w = by_id.get("sp") or next(iter(by_id.values()), {
         "id": "sp", "city": "São Paulo, SP", "temp": "--", "feels_like": "--",
         "humidity": "--", "wind": "--", "condition": "Offline", "bars": [20]*12, "daily": []
