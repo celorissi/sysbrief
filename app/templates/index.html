@@ -1580,6 +1580,10 @@
       setTxt('w-sunrise', todayInfo.sunrise || '--:--');
       setTxt('w-sunset', todayInfo.sunset || '--:--');
       setTxt('w-uv', todayInfo.uv ?? '--');
+      const rainProb = (info.rain_prob !== undefined && info.rain_prob !== null) ? info.rain_prob : (todayInfo.rain ?? 0);
+      const rainMm = (info.rain_mm !== undefined && info.rain_mm !== null) ? info.rain_mm : (todayInfo.rain_mm ?? 0);
+      setTxt('w-rain-prob', rainProb);
+      setTxt('w-rain-mm', rainMm);
 
       const bEl = document.getElementById('w-bars');
       if (bEl && Array.isArray(info.bars)) {
