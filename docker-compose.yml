@@ -1,0 +1,10 @@
+services:
+  sysbrief:
+    build: .
+    container_name: sysbrief
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./data:/app/data

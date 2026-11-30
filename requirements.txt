@@ -1,0 +1,6 @@
+flask==3.1.0
+gunicorn==23.0.0
+feedparser==6.0.11
+requests==2.32.3
+python-dateutil==2.9.0.post0
+APScheduler==3.10.4
