@@ -3093,6 +3093,42 @@
       en: 'SHOW MORE',
       es: 'VER MÁS'
     },
+    'comunidade & engenharia': {
+      pt: 'COMUNIDADE & ENGENHARIA',
+      en: 'COMMUNITY & ENGINEERING',
+      es: 'COMUNIDAD & INGENIERÍA'
+    },
+    'tecnologia & mercado digital (brasil)': {
+      pt: 'TECNOLOGIA & MERCADO DIGITAL (BRASIL)',
+      en: 'TECH & DIGITAL MARKET (BRAZIL)',
+      es: 'TECNOLOGÍA & MERCADO DIGITAL (BRASIL)'
+    },
+    'hacker news': {
+      pt: 'HACKER NEWS',
+      en: 'HACKER NEWS',
+      es: 'HACKER NEWS'
+    },
+    'inteligencia artificial & cloud engineering': {
+      pt: 'INTELIGENCIA ARTIFICIAL & CLOUD ENGINEERING',
+      en: 'ARTIFICIAL INTELLIGENCE & CLOUD ENGINEERING',
+      es: 'INTELIGENCIA ARTIFICIAL & CLOUD ENGINEERING'
+    },
+    'inteligência artificial & cloud engineering': {
+      pt: 'INTELIGÊNCIA ARTIFICIAL & CLOUD ENGINEERING',
+      en: 'ARTIFICIAL INTELLIGENCE & CLOUD ENGINEERING',
+      es: 'INTELIGENCIA ARTIFICIAL & CLOUD ENGINEERING'
+    },
+    'giro rapido (brasil & mundo)': {
+      pt: 'GIRO RAPIDO (BRASIL & MUNDO)',
+      en: 'QUICK WIRE (BRAZIL & WORLD)',
+      es: 'PANORAMA RÁPIDO (BRASIL & MUNDO)'
+    },
+    'giro rápido (brasil & mundo)': {
+      pt: 'GIRO RÁPIDO (BRASIL & MUNDO)',
+      en: 'QUICK WIRE (BRAZIL & WORLD)',
+      es: 'PANORAMA RÁPIDO (BRASIL & MUNDO)'
+    },
+    'abrir': { pt: 'Abrir', en: 'Open', es: 'Abrir' },
     'trovoadas': {
       pt: 'Trovoadas',
       en: 'Thunderstorms',
@@ -3195,7 +3231,10 @@
   } else {
     applySavedLang();
   }
-  window.addEventListener('load', applySavedLang);
+  window.addEventListener('load', function() {
+    applySavedLang();
+    setTimeout(applySavedLang, 150);
+  });
 })();
 </script>
 
