@@ -479,6 +479,19 @@
               style="background-color: var(--bg); border: 1px solid var(--border); color: var(--accent);">
           {{ (active_tab or 'inicio') | upper }}
         </span>
+        <div id="lang-switcher"
+             class="inline-flex items-center rounded text-[11px] font-semibold overflow-hidden"
+             style="background-color: var(--bg); border: 1px solid var(--border);"
+             title="Idioma da interface">
+          <button type="button" data-lang="pt" onclick="setSysBriefLang('pt')"
+                  class="px-2 py-0.5 cursor-pointer transition">PT</button>
+          <button type="button" data-lang="en" onclick="setSysBriefLang('en')"
+                  class="px-2 py-0.5 cursor-pointer transition border-l"
+                  style="border-color: var(--border);">EN</button>
+          <button type="button" data-lang="es" onclick="setSysBriefLang('es')"
+                  class="px-2 py-0.5 cursor-pointer transition border-l"
+                  style="border-color: var(--border);">ES</button>
+        </div>
         
       </div>
 
@@ -2908,6 +2921,281 @@
   document.addEventListener('DOMContentLoaded', function() { syncActivePageBadge(); });
   window.addEventListener('popstate', function() { syncActivePageBadge(); });
   syncActivePageBadge();
+})();
+</script>
+
+
+<script>
+(function() {
+  const LANG_KEY = 'sysbrief_ui_lang_v1';
+
+  const TAB_TITLES = {
+    pt: {
+      inicio: 'INÍCIO',
+      noc: 'NOC & INCIDENTES',
+      tech: 'TECH & IA',
+      mundo: 'MUNDO & GEOPOLÍTICA',
+      financas: 'FINANÇAS & MERCADOS',
+      jobs: 'VAGAS TECH',
+      vagas: 'VAGAS TECH',
+      clima: 'CLIMA'
+    },
+    en: {
+      inicio: 'HOME',
+      noc: 'NOC & INCIDENTS',
+      tech: 'TECH & AI',
+      mundo: 'WORLD & GEOPOLITICS',
+      financas: 'FINANCE & MARKETS',
+      jobs: 'TECH JOBS',
+      vagas: 'TECH JOBS',
+      clima: 'WEATHER'
+    },
+    es: {
+      inicio: 'INICIO',
+      noc: 'NOC & INCIDENTES',
+      tech: 'TECH & IA',
+      mundo: 'MUNDO & GEOPOLÍTICA',
+      financas: 'FINANZAS & MERCADOS',
+      jobs: 'EMPLEOS TECH',
+      vagas: 'EMPLEOS TECH',
+      clima: 'CLIMA'
+    }
+  };
+
+  // Mapeamento de rotulos exactos/recorrentes na UI (case-insensitive via normalizacao)
+  const PHRASE_MAP = {
+    'cadernos': { pt: 'Cadernos', en: 'Notebooks', es: 'Cuadernos' },
+    'sysbrief · cadernos': { pt: 'SysBrief · Cadernos', en: 'SysBrief · Notebooks', es: 'SysBrief · Cuadernos' },
+    'início': { pt: 'Início', en: 'Home', es: 'Inicio' },
+    'inicio': { pt: 'Início', en: 'Home', es: 'Inicio' },
+    'noc & incidentes': { pt: 'NOC & Incidentes', en: 'NOC & Incidents', es: 'NOC & Incidentes' },
+    'tech & ia': { pt: 'Tech & IA', en: 'Tech & AI', es: 'Tech & IA' },
+    'mundo & geopolítica': { pt: 'Mundo & Geopolítica', en: 'World & Geopolitics', es: 'Mundo & Geopolítica' },
+    'finanças & mercados': { pt: 'Finanças & Mercados', en: 'Finance & Markets', es: 'Finanzas & Mercados' },
+    'vagas tech': { pt: 'Vagas Tech', en: 'Tech Jobs', es: 'Empleos Tech' },
+    'clima': { pt: 'Clima', en: 'Weather', es: 'Clima' },
+    'atualizar': { pt: 'Atualizar', en: 'Refresh', es: 'Actualizar' },
+    'horario mundial': { pt: 'HORARIO MUNDIAL', en: 'WORLD CLOCK', es: 'HORARIO MUNDIAL' },
+    'horário mundial': { pt: 'HORÁRIO MUNDIAL', en: 'WORLD CLOCK', es: 'HORARIO MUNDIAL' },
+    'simular hora': { pt: 'Simular hora', en: 'Simulate time', es: 'Simular hora' },
+    'base são paulo (hh:mm):': { pt: 'Base São Paulo (HH:MM):', en: 'São Paulo Base (HH:MM):', es: 'Base São Paulo (HH:MM):' },
+    'voltar p/ agora': { pt: 'Voltar p/ agora', en: 'Back to now', es: 'Volver a ahora' },
+    'detalhes ↗': { pt: 'Detalhes ↗', en: 'Details ↗', es: 'Detalles ↗' },
+    'weather (brief)': { pt: 'WEATHER (BRIEF)', en: 'WEATHER (BRIEF)', es: 'CLIMA (RESUMEN)' },
+    'calendar': { pt: 'CALENDAR', en: 'CALENDAR', es: 'CALENDARIO' },
+    'rascunho de bancada': { pt: 'RASCUNHO DE BANCADA', en: 'SCRATCHPAD', es: 'BORRADOR DE TRABAJO' },
+    'copiar': { pt: 'Copiar', en: 'Copy', es: 'Copiar' },
+    'limpar': { pt: 'Limpar', en: 'Clear', es: 'Limpiar' },
+    'primeira pagina · destaques dos cadernos': {
+      pt: 'PRIMEIRA PAGINA · DESTAQUES DOS CADERNOS',
+      en: 'FRONT PAGE · NOTEBOOK HIGHLIGHTS',
+      es: 'PORTADA · DESTACADOS DE CUADERNOS'
+    },
+    'edição diária': { pt: 'EDIÇÃO DIÁRIA', en: 'DAILY EDITION', es: 'EDICIÓN DIARIA' },
+    'navegacao rapida (paineis)': {
+      pt: 'NAVEGACAO RAPIDA (PAINEIS)',
+      en: 'QUICK NAVIGATION (PANELS)',
+      es: 'NAVEGACIÓN RÁPIDA (PANELES)'
+    },
+    'servicos raspberry pi (192.168.0.60)': {
+      pt: 'SERVICOS RASPBERRY PI (192.168.0.60)',
+      en: 'RASPBERRY PI SERVICES (192.168.0.60)',
+      es: 'SERVICIOS RASPBERRY PI (192.168.0.60)'
+    },
+    '★ salvos & favoritos': {
+      pt: '★ SALVOS & FAVORITOS',
+      en: '★ SAVED & FAVORITES',
+      es: '★ GUARDADOS & FAVORITOS'
+    },
+    'tech english · daily': {
+      pt: 'TECH ENGLISH · DAILY',
+      en: 'TECH ENGLISH · DAILY',
+      es: 'TECH ENGLISH · DAILY'
+    },
+    'outra ↻': { pt: 'Outra ↻', en: 'Another ↻', es: 'Otra ↻' },
+    'ping & latencia externa & dns': {
+      pt: 'PING & LATENCIA EXTERNA & DNS',
+      en: 'EXTERNAL PING, LATENCY & DNS',
+      es: 'PING, LATENCIA EXTERNA & DNS'
+    },
+    'ferramentas de diagnostico': {
+      pt: 'FERRAMENTAS DE DIAGNOSTICO',
+      en: 'DIAGNOSTIC TOOLS',
+      es: 'HERRAMIENTAS DE DIAGNÓSTICO'
+    },
+    'status http provedores': {
+      pt: 'STATUS HTTP PROVEDORES',
+      en: 'PROVIDER HTTP STATUS',
+      es: 'ESTADO HTTP PROVEEDORES'
+    },
+    'fontes estrategicas': {
+      pt: 'FONTES ESTRATEGICAS',
+      en: 'STRATEGIC SOURCES',
+      es: 'FUENTES ESTRATÉGICAS'
+    },
+    'cambio, indices & cripto': {
+      pt: 'CAMBIO, INDICES & CRIPTO',
+      en: 'FX, INDICES & CRYPTO',
+      es: 'CAMBIO, ÍNDICES & CRIPTO'
+    },
+    'buscas diretas (seu perfil)': {
+      pt: 'BUSCAS DIRETAS (SEU PERFIL)',
+      en: 'DIRECT SEARCHES (YOUR PROFILE)',
+      es: 'BÚSQUEDAS DIRECTAS (TU PERFIL)'
+    },
+    'filtros rapidos de vagas': {
+      pt: 'FILTROS RAPIDOS DE VAGAS',
+      en: 'QUICK JOB FILTERS',
+      es: 'FILTROS RÁPIDOS DE EMPLEOS'
+    },
+    'portais complementares': {
+      pt: 'PORTAIS COMPLEMENTARES',
+      en: 'COMPLEMENTARY BOARDS',
+      es: 'PORTALES COMPLEMENTARIOS'
+    },
+    'regiao & cidades': {
+      pt: 'REGIAO & CIDADES',
+      en: 'REGION & CITIES',
+      es: 'REGIÓN & CIUDADES'
+    },
+    'comparativo rapido': {
+      pt: 'COMPARATIVO RAPIDO',
+      en: 'QUICK COMPARISON',
+      es: 'COMPARATIVA RÁPIDA'
+    },
+    'condicoes atuais': {
+      pt: 'CONDICOES ATUAIS',
+      en: 'CURRENT CONDITIONS',
+      es: 'CONDICIONES ACTUALES'
+    },
+    'curva de temperatura (24h)': {
+      pt: 'CURVA DE TEMPERATURA (24H)',
+      en: 'TEMPERATURE CURVE (24H)',
+      es: 'CURVA DE TEMPERATURA (24H)'
+    },
+    'previsao estendida': {
+      pt: 'PREVISAO ESTENDIDA',
+      en: 'EXTENDED FORECAST',
+      es: 'PRONÓSTICO EXTENDIDO'
+    },
+    'sol & radiacao (hoje)': {
+      pt: 'SOL & RADIACAO (HOJE)',
+      en: 'SUN & RADIATION (TODAY)',
+      es: 'SOL & RADIACIÓN (HOY)'
+    },
+    'radares & mapas': {
+      pt: 'RADARES & MAPAS',
+      en: 'RADARS & MAPS',
+      es: 'RADARES & MAPAS'
+    },
+    'show more': {
+      pt: 'SHOW MORE',
+      en: 'SHOW MORE',
+      es: 'VER MÁS'
+    },
+    'trovoadas': {
+      pt: 'Trovoadas',
+      en: 'Thunderstorms',
+      es: 'Tormentas'
+    }
+  };
+
+  function getLang() {
+    try {
+      const l = (localStorage.getItem(LANG_KEY) || 'pt').toLowerCase();
+      return ['pt', 'en', 'es'].includes(l) ? l : 'pt';
+    } catch (e) {
+      return 'pt';
+    }
+  }
+
+  function updateSwitcherButtons(lang) {
+    document.querySelectorAll('#lang-switcher [data-lang]').forEach(btn => {
+      const active = btn.getAttribute('data-lang') === lang;
+      btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
+      btn.style.color = active ? 'var(--bg)' : 'var(--text)';
+    });
+  }
+
+  function translateTextNodes(lang) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || ['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT'].includes(parent.tagName)) continue;
+      if (parent.closest('#lang-switcher')) continue;
+
+      if (!node._origText) {
+        node._origText = node.nodeValue;
+      }
+      const raw = node._origText;
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+
+      if (lang === 'pt') {
+        node.nodeValue = raw;
+        continue;
+      }
+
+      const key = trimmed.toLowerCase();
+      if (PHRASE_MAP[key] && PHRASE_MAP[key][lang]) {
+        node.nodeValue = raw.replace(trimmed, PHRASE_MAP[key][lang]);
+      } else {
+        // Traducao parcial para expressoes compostas conhecidas
+        let nextVal = raw;
+        if (lang === 'en') {
+          nextVal = nextVal
+            .replace(/Sensação /gi, 'Feels like ')
+            .replace(/Umidade /gi, 'Humidity ')
+            .replace(/Modo: Hora real/gi, 'Mode: Live time')
+            .replace(/Simulando SP às /gi, 'Simulating SP at ');
+        } else if (lang === 'es') {
+          nextVal = nextVal
+            .replace(/Sensação /gi, 'Sensación ')
+            .replace(/Umidade /gi, 'Humedad ')
+            .replace(/Modo: Hora real/gi, 'Modo: Hora real')
+            .replace(/Simulando SP às /gi, 'Simulando SP a las ');
+        }
+        node.nodeValue = nextVal;
+      }
+    }
+
+    const searchInput = document.getElementById('global-feed-search');
+    if (searchInput) {
+      if (lang === 'en') searchInput.placeholder = 'Filter headlines...';
+      else if (lang === 'es') searchInput.placeholder = 'Filtrar titulares...';
+      else searchInput.placeholder = 'Filtrar manchetes...';
+    }
+  }
+
+  function refreshBadgeForCurrentLang(lang) {
+    const badge = document.getElementById('current-page-badge');
+    if (!badge) return;
+    const params = new URLSearchParams(window.location.search);
+    const tab = (params.get('tab') || 'inicio').toLowerCase().trim();
+    const map = TAB_TITLES[lang] || TAB_TITLES.pt;
+    badge.textContent = map[tab] || tab.toUpperCase();
+  }
+
+  window.setSysBriefLang = function(lang) {
+    const valid = ['pt', 'en', 'es'].includes(lang) ? lang : 'pt';
+    try { localStorage.setItem(LANG_KEY, valid); } catch (e) {}
+    document.documentElement.setAttribute('lang', valid === 'en' ? 'en' : (valid === 'es' ? 'es' : 'pt-BR'));
+    updateSwitcherButtons(valid);
+    translateTextNodes(valid);
+    refreshBadgeForCurrentLang(valid);
+  };
+
+  function applySavedLang() {
+    window.setSysBriefLang(getLang());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applySavedLang);
+  } else {
+    applySavedLang();
+  }
+  window.addEventListener('load', applySavedLang);
 })();
 </script>
 
