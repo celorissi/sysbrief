@@ -474,6 +474,11 @@
           <span class="inline-flex items-center justify-center w-5 h-5 rounded text-[11px] font-bold" style="background-color: var(--accent); color: var(--bg);">S</span>
           <span>SysBrief</span>
         </a>
+        <span id="current-page-badge"
+              class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded"
+              style="background-color: var(--bg); border: 1px solid var(--border); color: var(--accent);">
+          {{ (active_tab or 'inicio') | upper }}
+        </span>
         
       </div>
 
