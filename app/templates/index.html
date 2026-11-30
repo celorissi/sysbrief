@@ -1900,8 +1900,6 @@
         btn.classList.toggle('active-tab', isMatch);
       });
 
-      if (tabName === 'english' && typeof renderEnglishStudyGrid === 'function') {
-        renderEnglishStudyGrid();
       }
       if (tabName === 'vagas' && typeof renderJobFilters === 'function') {
         renderJobFilters();
@@ -1937,7 +1935,7 @@
     "financas": ["sec-financas", "panel-financas", "financas"],
     "vagas": ["sec-vagas", "panel-vagas", "vagas"],
     "clima": ["sec-clima", "panel-clima", "clima"],
-    "english": ["tab-english", "sec-english", "english"]
+    : ["tab-english", "sec-english"]
   };
 
   var allSections = document.querySelectorAll("main > section, section.tab-panel");
@@ -1950,7 +1948,7 @@
   }
 
   // Fallback por posicao de indice se os IDs das secoes tiverem outro nome
-  var order = ["inicio", "noc", "tech", "mundo", "financas", "vagas", "clima", "english"];
+  var order = ["inicio", "noc", "tech", "mundo", "financas", "vagas", "clima"];
   var idx = order.indexOf(tabName);
 
   allSections.forEach(function(sec, sIdx) {
@@ -1970,8 +1968,6 @@
     btn.classList.toggle("active-tab", btn.getAttribute("data-tab") === tabName);
   });
 
-  if (tabName === "english" && typeof renderEnglishStudyGrid === "function") {
-    renderEnglishStudyGrid();
   }
   if (tabName === "vagas" && typeof renderJobFilters === "function") {
     renderJobFilters();
@@ -1988,7 +1984,7 @@
     if (!tabName) return;
 
     // Coleta paineis que possuem atributo data-tab ou id="tab-english"
-    var allPanels = Array.from(document.querySelectorAll("[data-tab], #tab-english")).filter(function(el) {
+    var allPanels = Array.from(document.querySelectorAll("[data-tab]")).filter(function(el) {
       // Ignora botoes de navegacao do menu lateral
       return !el.classList.contains("drawer-nav-btn") && !el.classList.contains("tab-btn") && el.tagName !== "BUTTON";
     });
@@ -2018,8 +2014,6 @@
       btn.classList.toggle("active-tab", btn.getAttribute("data-tab") === tabName);
     });
 
-    if (tabName === "english" && typeof renderEnglishStudyGrid === "function") {
-      renderEnglishStudyGrid();
     }
     if (tabName === "vagas" && typeof renderJobFilters === "function") {
       renderJobFilters();
@@ -2044,90 +2038,11 @@
     }
   });
 
-  window.openEnglishTab = function() {
-    var sec = document.getElementById("tab-english");
-    if (sec) {
-      // Esconde outros paineis visiveis dentro de main
-      document.querySelectorAll("main > div, main > section").forEach(function(child) {
-        if (child.id !== "tab-english") {
-          child.dataset.prevDisplay = child.style.display || "";
-          child.style.display = "none";
-        }
-      });
-      sec.classList.remove("hidden-item");
-      sec.style.display = "block";
-    }
-    document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
-      el.classList.toggle("active-tab", el.getAttribute("data-tab") === "english");
-    });
-    if (typeof renderEnglishStudyGrid === "function") {
-      renderEnglishStudyGrid();
-    }
-    if (typeof closeSideDrawer === "function") {
-      closeSideDrawer();
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-})();
 </script>
 
 
 <script>
 (function() {
-  function showOnlyEnglishSection() {
-    var sec = document.getElementById("tab-english");
-    if (!sec) return;
-    sec.classList.remove("hidden-item");
-    sec.classList.add("col-span-full", "w-full");
-    sec.style.gridColumn = "1 / -1";
-    sec.style.width = "100%";
-    sec.style.display = "block";
-
-    var main = document.querySelector("main");
-    if (main) {
-      Array.from(main.children).forEach(function(child) {
-        if (child.id !== "tab-english") {
-          child.dataset.engHidden = "1";
-          child.style.display = "none";
-        }
-      });
-    }
-    if (typeof renderEnglishStudyGrid === "function") {
-      renderEnglishStudyGrid();
-    }
-  }
-
-  function restoreMainSections() {
-    var sec = document.getElementById("tab-english");
-    if (sec) {
-      sec.classList.add("hidden-item");
-      sec.style.display = "none";
-    }
-    document.querySelectorAll('[data-eng-hidden="1"]').forEach(function(el) {
-      el.style.display = "";
-      delete el.dataset.engHidden;
-    });
-  }
-
-  window.openEnglishTab = function() {
-    showOnlyEnglishSection();
-    document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
-      el.classList.toggle("active-tab", el.getAttribute("data-tab") === "english");
-    });
-    if (typeof closeSideDrawer === "function") {
-      closeSideDrawer();
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Se o utilizador clicar noutra aba do drawer, restaura o layout normal
-  document.addEventListener("click", function(e) {
-    var link = e.target.closest(".drawer-nav-btn[href]");
-    if (link) {
-      restoreMainSections();
-    }
-  });
-})();
 </script>
 
 
@@ -2234,7 +2149,6 @@
     ];
   }
 
-  window.renderEnglishStudyGrid = function() {
     var grid = document.getElementById("english-cards-grid");
     if (!grid) return;
     var cat = window.currentEngCategory || "all";
@@ -2282,14 +2196,12 @@
     document.querySelectorAll(".eng-cat-btn").forEach(function(b) {
       b.classList.toggle("active-pill", b.getAttribute("data-eng-cat") === cat);
     });
-    window.renderEnglishStudyGrid();
   };
 
   window.toggleEnglishMeanings = function() {
     window.hideEngMeanings = !window.hideEngMeanings;
     var btn = document.getElementById("btn-toggle-meanings");
     if (btn) btn.textContent = window.hideEngMeanings ? "Mostrar traduções" : "Ocultar traduções";
-    window.renderEnglishStudyGrid();
   };
 
   document.addEventListener("click", function(e) {
@@ -2307,10 +2219,8 @@
     if (idx >= 0) arr.splice(idx, 1);
     else arr.push(term);
     localStorage.setItem("sysbrief_eng_mastered", JSON.stringify(arr));
-    window.renderEnglishStudyGrid();
   });
 
-  window.renderEnglishStudyGrid();
 })();
 </script>
 
