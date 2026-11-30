@@ -4,6 +4,2317 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SysBrief</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root, [data-theme="glance"] {
+      --bg: #15151e;
+      --panel: #191924;
+      --border: #262636;
+      --text: #c8cad8;
+      --text-strong: #eef0fa;
+      --muted: #7c8098;
+      --link: #7ba3f5;
+      --link-hover: #a4c1ff;
+      --accent: #7ba3f5;
+    }
+    [data-theme="emerald"] {
+      --bg: #0b1210;
+      --panel: #101a17;
+      --border: #1d302a;
+      --text: #c6ded6;
+      --text-strong: #ecfdf5;
+      --muted: #6b9084;
+      --link: #34d399;
+      --link-hover: #6ee7b7;
+      --accent: #10b981;
+    }
+    [data-theme="dracula"] {
+      --bg: #181825;
+      --panel: #1e1e2e;
+      --border: #313244;
+      --text: #cdd6f4;
+      --text-strong: #f5e0dc;
+      --muted: #7f849c;
+      --link: #cba6f7;
+      --link-hover: #f5c2e7;
+      --accent: #cba6f7;
+    }
+    [data-theme="amber"] {
+      --bg: #161412;
+      --panel: #1e1b18;
+      --border: #332d27;
+      --text: #dfd5c7;
+      --text-strong: #fef3c7;
+      --muted: #8c7e6d;
+      --link: #fbbf24;
+      --link-hover: #fde68a;
+      --accent: #f59e0b;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --border: #cbd5e1;
+      --text: #334155;
+      --text-strong: #0f172a;
+      --muted: #64748b;
+      --link: #2563eb;
+      --link-hover: #1d4ed8;
+      --accent: #2563eb;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .panel {
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .sec-title {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .feed-link {
+      color: var(--link);
+      font-size: 13px;
+      line-height: 1.38;
+      display: block;
+    }
+    .feed-link:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+    .feed-link.is-read {
+      color: var(--muted);
+      opacity: 0.72;
+    }
+    .feed-link.is-read::after {
+      content: " ✓";
+      font-size: 10px;
+      opacity: 0.8;
+    }
+    .feed-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .accent-text { color: var(--accent); }
+    .strong-text { color: var(--text-strong); }
+    .muted-text { color: var(--muted); }
+    .hidden-item { display: none; }
+    .fav-btn {
+      color: var(--muted, #94a3b8);
+      opacity: 0.75;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+    }
+    .fav-btn:hover { opacity: 1; color: #f59e0b; }
+    .fav-btn.is-fav { color: #f59e0b; opacity: 1; }
+    .wday-btn {
+      background-color: var(--bg);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .wday-btn.active-pill {
+      border-color: var(--accent);
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+    .job-pill {
+      background-color: var(--bg);
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .job-pill.active-pill {
+      border-color: var(--accent);
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinning { display: inline-block; animation: spin 0.8s linear infinite; }
+  
+    /* Menu lateral recolhivel */
+    .side-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 40;
+      display: none;
+    }
+    .side-drawer-backdrop.is-open {
+      display: block;
+    }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 260px;
+      background-color: var(--panel);
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 12px;
+    }
+    .side-drawer.is-open {
+      transform: translateX(0);
+    }
+    .drawer-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid transparent;
+    }
+    .drawer-nav-btn:hover {
+      border-color: var(--border);
+      color: var(--text-strong);
+    }
+    .drawer-nav-btn.active-tab {
+      background-color: var(--bg);
+      border-color: var(--accent);
+      color: var(--text-strong);
+      font-weight: 600;
+    }
+
+  
+    :root {
+      --font-active: 'Inter', system-ui, -apple-system, sans-serif;
+      --fs-base: 14px;
+    }
+
+    body {
+      font-family: var(--font-active);
+      font-size: var(--fs-base);
+    }
+
+    body[data-font="plex"] {
+      --font-active: 'IBM Plex Sans', system-ui, sans-serif;
+    }
+    body[data-font="editorial"] {
+      --font-active: 'Newsreader', Georgia, serif;
+    }
+    body[data-font="mono"] {
+      --font-active: 'IBM Plex Mono', monospace;
+    }
+
+    body[data-fs="compact"] { --fs-base: 13px; }
+    body[data-fs="normal"]  { --fs-base: 14px; }
+    body[data-fs="large"]   { --fs-base: 16px; }
+
+    /* Paletas modernas para leitura */
+    body[data-palette="glance"] {
+      --bg: #0f1218;
+      --panel: #161b24;
+      --border: #262f3f;
+      --text: #c9d1d9;
+      --text-strong: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+    }
+    body[data-palette="paper"] {
+      --bg: #f4f1ea;
+      --panel: #fbfaf7;
+      --border: #ddd7ca;
+      --text: #2c2a27;
+      --text-strong: #141312;
+      --muted: #6b665e;
+      --accent: #8b2635;
+    }
+    body[data-palette="nord"] {
+      --bg: #141923;
+      --panel: #1c2331;
+      --border: #2c364b;
+      --text: #d8dee9;
+      --text-strong: #eceff4;
+      --muted: #8895b0;
+      --accent: #88c0d0;
+    }
+    body[data-palette="emerald"] {
+      --bg: #0d1613;
+      --panel: #13201b;
+      --border: #22382f;
+      --text: #cfe0d8;
+      --text-strong: #eef7f2;
+      --muted: #7f9c8f;
+      --accent: #34d399;
+    }
+    body[data-palette="amber"] {
+      --bg: #16120f;
+      --panel: #201a16;
+      --border: #362c25;
+      --text: #e2d7cc;
+      --text-strong: #f7f1ea;
+      --muted: #9e8e7e;
+      --accent: #f59e0b;
+    }
+
+    .visual-popover {
+      position: fixed;
+      top: 52px;
+      right: 20px;
+      width: 290px;
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .visual-popover.is-open {
+      display: block;
+    }
+
+  
+    html[data-font="inter"], body[data-font="inter"], body[data-font="inter"] * {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    }
+    html[data-font="plex"], body[data-font="plex"], body[data-font="plex"] * {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+    }
+    html[data-font="editorial"], body[data-font="editorial"], body[data-font="editorial"] * {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif !important;
+    }
+    html[data-font="mono"], body[data-font="mono"], body[data-font="mono"] * {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    }
+
+  
+    .visual-popover, .visual-popover * {
+      pointer-events: auto !important;
+    }
+    .visual-popover {
+      z-index: 9999 !important;
+    }
+    #vis-font-select {
+      position: relative;
+      z-index: 10000 !important;
+      pointer-events: auto !important;
+    }
+
+  
+    html[data-sb-font="inter"], html[data-sb-font="inter"] body, html[data-sb-font="inter"] body * {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    }
+    html[data-sb-font="plex"], html[data-sb-font="plex"] body, html[data-sb-font="plex"] body * {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+    }
+    html[data-sb-font="editorial"], html[data-sb-font="editorial"] body, html[data-sb-font="editorial"] body * {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif !important;
+    }
+    html[data-sb-font="mono"], html[data-sb-font="mono"] body, html[data-sb-font="mono"] body * {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    }
+
+    html[data-sb-size="compact"] body { font-size: 13px !important; }
+    html[data-sb-size="normal"]  body { font-size: 14px !important; }
+    html[data-sb-size="large"]   body { font-size: 16px !important; }
+
+    body[data-sb-pal="glance"] {
+      --bg: #0f1218; --panel: #161b24; --border: #262f3f;
+      --text: #c9d1d9; --text-strong: #f0f6fc; --muted: #8b949e; --accent: #38bdf8;
+    }
+    body[data-sb-pal="paper"] {
+      --bg: #f4f1ea; --panel: #fbfaf7; --border: #ddd7ca;
+      --text: #2c2a27; --text-strong: #141312; --muted: #6b665e; --accent: #8b2635;
+    }
+    body[data-sb-pal="nord"] {
+      --bg: #141923; --panel: #1c2331; --border: #2c364b;
+      --text: #d8dee9; --text-strong: #eceff4; --muted: #8895b0; --accent: #88c0d0;
+    }
+    body[data-sb-pal="emerald"] {
+      --bg: #0d1613; --panel: #13201b; --border: #22382f;
+      --text: #cfe0d8; --text-strong: #eef7f2; --muted: #7f9c8f; --accent: #34d399;
+    }
+    body[data-sb-pal="amber"] {
+      --bg: #16120f; --panel: #201a16; --border: #362c25;
+      --text: #e2d7cc; --text-strong: #f7f1ea; --muted: #9e8e7e; --accent: #f59e0b;
+    }
+
+    #sb-visual-box {
+      position: fixed;
+      top: 52px;
+      right: 16px;
+      width: 280px;
+      background: var(--panel, #161b24);
+      color: var(--text, #c9d1d9);
+      border: 1px solid var(--border, #262f3f);
+      border-radius: 8px;
+      padding: 14px;
+      z-index: 99999;
+      display: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    #sb-visual-box.open { display: block; }
+
+  
+    html[data-sb-pal="glance"], body[data-sb-pal="glance"] {
+      --bg: #0f1218 !important; --bg-main: #0f1218 !important; --bg-body: #0f1218 !important;
+      --panel: #161b24 !important; --surface: #161b24 !important; --card: #161b24 !important;
+      --border: #262f3f !important; --border-color: #262f3f !important;
+      --text: #c9d1d9 !important; --text-main: #c9d1d9 !important;
+      --text-strong: #f0f6fc !important; --muted: #8b949e !important; --accent: #38bdf8 !important;
+    }
+    html[data-sb-pal="paper"], body[data-sb-pal="paper"] {
+      --bg: #f4f1ea !important; --bg-main: #f4f1ea !important; --bg-body: #f4f1ea !important;
+      --panel: #fbfaf7 !important; --surface: #fbfaf7 !important; --card: #fbfaf7 !important;
+      --border: #ddd7ca !important; --border-color: #ddd7ca !important;
+      --text: #2c2a27 !important; --text-main: #2c2a27 !important;
+      --text-strong: #141312 !important; --muted: #6b665e !important; --accent: #8b2635 !important;
+    }
+    html[data-sb-pal="nord"], body[data-sb-pal="nord"] {
+      --bg: #141923 !important; --bg-main: #141923 !important; --bg-body: #141923 !important;
+      --panel: #1c2331 !important; --surface: #1c2331 !important; --card: #1c2331 !important;
+      --border: #2c364b !important; --border-color: #2c364b !important;
+      --text: #d8dee9 !important; --text-main: #d8dee9 !important;
+      --text-strong: #eceff4 !important; --muted: #8895b0 !important; --accent: #88c0d0 !important;
+    }
+    html[data-sb-pal="emerald"], body[data-sb-pal="emerald"] {
+      --bg: #0d1613 !important; --bg-main: #0d1613 !important; --bg-body: #0d1613 !important;
+      --panel: #13201b !important; --surface: #13201b !important; --card: #13201b !important;
+      --border: #22382f !important; --border-color: #22382f !important;
+      --text: #cfe0d8 !important; --text-main: #cfe0d8 !important;
+      --text-strong: #eef7f2 !important; --muted: #7f9c8f !important; --accent: #34d399 !important;
+    }
+    html[data-sb-pal="amber"], body[data-sb-pal="amber"] {
+      --bg: #16120f !important; --bg-main: #16120f !important; --bg-body: #16120f !important;
+      --panel: #201a16 !important; --surface: #201a16 !important; --card: #201a16 !important;
+      --border: #362c25 !important; --border-color: #362c25 !important;
+      --text: #e2d7cc !important; --text-main: #e2d7cc !important;
+      --text-strong: #f7f1ea !important; --muted: #9e8e7e !important; --accent: #f59e0b !important;
+    }
+
+    /* Aplica diretamente nos elementos da pagina toda quando um data-sb-pal esta ativo */
+    html[data-sb-pal] body,
+    html[data-sb-pal] main {
+      background-color: var(--bg) !important;
+      color: var(--text) !important;
+    }
+    html[data-sb-pal] header,
+    html[data-sb-pal] aside,
+    html[data-sb-pal] .panel,
+    html[data-sb-pal] section {
+      background-color: var(--panel) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    html[data-sb-pal] input,
+    html[data-sb-pal] select,
+    html[data-sb-pal] textarea {
+      background-color: var(--bg) !important;
+      border-color: var(--border) !important;
+      color: var(--text-strong) !important;
+    }
+    html[data-sb-pal] h1,
+    html[data-sb-pal] h2,
+    html[data-sb-pal] h3,
+    html[data-sb-pal] .strong-text {
+      color: var(--text-strong) !important;
+    }
+    html[data-sb-pal] .muted-text {
+      color: var(--muted) !important;
+    }
+    html[data-sb-pal] .accent-text {
+      color: var(--accent) !important;
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="side-drawer-backdrop" class="side-drawer-backdrop" onclick="closeSideDrawer()"></div>
+  <aside id="side-drawer" class="side-drawer" aria-label="Menu de navegação">
+    <div class="flex items-center justify-between pb-2" style="border-bottom: 1px solid var(--border);">
+      <span class="text-xs font-bold tracking-wider uppercase strong-text">SysBrief · Cadernos</span>
+      <button type="button" onclick="closeSideDrawer()" title="Fechar menu"
+              class="text-xs muted-text hover:underline cursor-pointer px-1.5 py-0.5">✕</button>
+    </div>
+    <nav class="flex flex-col gap-1 flex-1 overflow-y-auto">
+      <a href="/?tab=inicio" data-tab="inicio" class="drawer-nav-btn">Início</a>
+      <a href="/?tab=noc" data-tab="noc" class="drawer-nav-btn">NOC &amp; Incidentes</a>
+      <a href="/?tab=tech" data-tab="tech" class="drawer-nav-btn">Tech &amp; IA</a>
+      <a href="/?tab=mundo" data-tab="mundo" class="drawer-nav-btn">Mundo &amp; Geopolítica</a>
+      <a href="/?tab=financas" data-tab="financas" class="drawer-nav-btn">Finanças &amp; Mercados</a>
+      <a href="/?tab=jobs" data-tab="jobs" class="drawer-nav-btn">Vagas Tech</a>
+      <a href="/?tab=clima" data-tab="clima" class="drawer-nav-btn">Clima</a>
+    </nav>
+    <div class="pt-2 text-[11px] muted-text" style="border-top: 1px solid var(--border);">
+      Dica: use <span class="font-mono strong-text">/</span> para filtrar e <span class="font-mono strong-text">Esc</span> para fechar.
+    </div>
+  </aside>
+
+  <header class="border-b" style="border-color: var(--border); background-color: var(--bg);">
+    <div class="max-w-[1640px] mx-auto px-5 h-12 flex items-center justify-between">
+          <button type="button" id="btn-open-drawer" onclick="toggleSideDrawer()"
+              class="px-2.5 py-1.5 rounded text-xs font-semibold cursor-pointer flex items-center gap-1.5"
+              style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);">
+        <span>☰</span>
+        <span>Cadernos</span>
+      </button>
+      <div class="flex items-center gap-6">
+        <a href="/?tab=inicio" class="flex items-center gap-2 font-bold text-xs tracking-wide uppercase" style="color: var(--text-strong);" title="SysBrief · Edição Diária">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded text-[11px] font-bold" style="background-color: var(--accent); color: var(--bg);">S</span>
+          <span>SysBrief</span>
+        </a>
+        <span id="current-page-badge"
+              class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded"
+              style="background-color: var(--bg); border: 1px solid var(--border); color: var(--accent);">
+          {{ (active_tab or 'inicio') | upper }}
+        </span>
+        <div id="lang-switcher"
+             class="inline-flex items-center rounded text-[11px] font-semibold overflow-hidden"
+             style="background-color: var(--bg); border: 1px solid var(--border);"
+             title="Idioma da interface">
+          <button type="button" data-lang="pt" onclick="setSysBriefLang('pt')"
+                  class="px-2 py-0.5 cursor-pointer transition">PT</button>
+          <button type="button" data-lang="en" onclick="setSysBriefLang('en')"
+                  class="px-2 py-0.5 cursor-pointer transition border-l"
+                  style="border-color: var(--border);">EN</button>
+          <button type="button" data-lang="es" onclick="setSysBriefLang('es')"
+                  class="px-2 py-0.5 cursor-pointer transition border-l"
+                  style="border-color: var(--border);">ES</button>
+        </div>
+        
+      </div>
+
+      <div class="flex items-center gap-3 text-[11px] muted-text">
+        <span id="sync-label">Sync {{ data.updated_at }}</span>
+        <div class="relative flex items-center">
+            <input id="global-feed-search" type="text" placeholder="Filtrar manchetes..."
+                   oninput="filterVisibleFeeds(this.value)"
+                   onkeydown="if(event.key==='Escape'){this.value='';filterVisibleFeeds('');}"
+                   style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                   class="w-36 sm:w-48 px-2.5 py-1 rounded text-xs pr-12 focus:outline-none" />
+            <span id="feed-search-count" class="absolute right-2 text-[10px] muted-text pointer-events-none"></span>
+          </div>
+          <button onclick="forceRefresh()" id="btn-refresh"
+                style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text);"
+                class="px-2.5 py-1 rounded text-[11px] hover:opacity-80 cursor-pointer flex items-center gap-1.5"
+                title="Atualizar feeds e cotações agora">
+          <span id="refresh-icon">↻</span>
+          <span id="refresh-text">Atualizar</span>
+        </button>
+
+        <!-- Seletor de Temas (5 paletas) -->
+        <div class="flex items-center gap-1.5 ml-1 pl-2 border-l" style="border-color: var(--border);" title="Trocar tema de cores">
+          <button onclick="setTheme('glance')" class="w-2.5 h-2.5 rounded-full bg-[#7ba3f5] cursor-pointer hover:scale-125 transition" title="Glance Dark"></button>
+          <button onclick="setTheme('emerald')" class="w-2.5 h-2.5 rounded-full bg-emerald-400 cursor-pointer hover:scale-125 transition" title="Emerald NOC"></button>
+          <button onclick="setTheme('dracula')" class="w-2.5 h-2.5 rounded-full bg-purple-400 cursor-pointer hover:scale-125 transition" title="Dracula / Catppuccin"></button>
+          <button onclick="setTheme('amber')" class="w-2.5 h-2.5 rounded-full bg-amber-400 cursor-pointer hover:scale-125 transition" title="Amber Terminal"></button>
+          <button onclick="setTheme('light')" class="w-2.5 h-2.5 rounded-full bg-slate-200 border border-slate-400 cursor-pointer hover:scale-125 transition" title="Clean Light"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {% macro render_feed_box(title, items, limit=6, box_id='box') %}
+    <div class="panel p-4">
+      <div class="sec-title">{{ title }}</div>
+      {% if items %}
+        <div class="space-y-3.5" id="{{ box_id }}">
+          {% for item in items %}
+            <div class="{{ 'hidden-item extra-' ~ box_id if loop.index > limit else '' }}">
+              <div class="flex items-start justify-between gap-2" data-has-star="1"><a href="{{ item.link }}" target="_blank" rel="noopener" class="feed-link">{{ item.title }}</a><button type="button" class="fav-btn text-xs shrink-0 leading-snug" data-link="{{ item.link }}" data-title="{{ item.title }}" data-source="SysBrief" onclick="onStarClick(this)">☆</button></div>
+              <div class="feed-meta">{{ item.age }}{% if item.age %} · {% endif %}{{ item.source }}</div>
+            </div>
+          {% endfor %}
+        </div>
+        {% if items | length > limit %}
+          <button onclick="toggleMore('{{ box_id }}', this)"
+                  class="mt-3 text-[11px] uppercase tracking-wider muted-text hover:opacity-80 cursor-pointer">
+            SHOW MORE ⌄
+          </button>
+        {% endif %}
+      {% else %}
+        <div class="text-xs muted-text py-2">Nenhum evento recente nessa janela.</div>
+      {% endif %}
+    </div>
+  {% endmacro %}
+
+  <main class="max-w-[1640px] w-full mx-auto px-5 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+    {% if active_tab == 'inicio' %}
+      <aside class="lg:col-span-3 space-y-4">
+        <div>
+          <div class="sec-title">CLOCK</div>
+          <div class="panel p-4">
+            <div class="flex justify-between items-baseline">
+              <span class="text-base strong-text">{{ t.date_str }}</span>
+              <span class="text-base font-bold strong-text">{{ t.sp_time }}</span>
+            </div>
+            <div class="flex justify-between text-xs muted-text mt-1">
+              <span>{{ t.year }}</span>
+              <span>{{ t.weekday }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="world-clock-panel">
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">HORARIO MUNDIAL</span>
+            <button type="button" onclick="toggleWorldClockSim()" class="text-[11px] accent-text hover:underline cursor-pointer">Simular hora</button>
+          </div>
+          <div class="panel p-3.5 space-y-3 text-xs">
+            <div id="wc-sim-box" class="p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="flex items-center justify-between gap-2">
+                <label for="wc-base-time" class="muted-text text-[11px]">Base São Paulo (HH:MM):</label>
+                <input id="wc-base-time" type="time" onchange="renderWorldClocks()"
+                       style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                       class="px-2 py-0.5 rounded text-xs">
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span id="wc-mode-label" class="muted-text">Modo: Hora real (atualizando)</span>
+                <button type="button" onclick="resetWorldClockNow()" class="accent-text hover:underline cursor-pointer">Voltar p/ agora</button>
+              </div>
+            </div>
+
+            <div id="wc-list" class="space-y-2"></div>
+
+            <div class="pt-2 border-t flex gap-1.5" style="border-color: var(--border);">
+              <select id="wc-tz-select"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                      class="flex-1 px-2 py-1 rounded text-[11px] cursor-pointer">
+                <option value="America/Sao_Paulo|São Paulo (BR)">São Paulo (BR)</option>
+                <option value="Europe/Lisbon|Lisboa (PT)">Lisboa (PT)</option>
+                <option value="America/New_York|Nova York (US East)">Nova York (US East)</option>
+                <option value="America/Chicago|Chicago (US Central)">Chicago (US Central)</option>
+                <option value="America/Los_Angeles|Los Angeles (US West)">Los Angeles (US West)</option>
+                <option value="Europe/London|Londres (UK)">Londres (UK)</option>
+                <option value="Europe/Berlin|Berlim / CET">Berlim / CET</option>
+                <option value="Europe/Madrid|Madri (ES)">Madri (ES)</option>
+                <option value="Asia/Tokyo|Tóquio (JP)">Tóquio (JP)</option>
+                <option value="Asia/Dubai|Dubai (UAE)">Dubai (UAE)</option>
+                <option value="UTC|UTC (Padrão)">UTC (Padrão)</option>
+              </select>
+              <button type="button" onclick="addWorldClockZone()"
+                      class="px-2.5 py-1 rounded text-[11px] font-semibold strong-text cursor-pointer"
+                      style="background-color: var(--bg); border: 1px solid var(--border);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">WEATHER (BRIEF)</span>
+            <a href="/?tab=clima" class="text-[11px] accent-text hover:underline">Detalhes ↗</a>
+          </div>
+          <div class="panel p-4 text-center">
+            <div class="text-lg font-bold strong-text">{{ data.weather.temp }}°C · <span class="text-sm font-semibold">{{ data.weather.condition }}</span></div>
+            <div class="text-xs muted-text mt-0.5">Sensação {{ data.weather.feels_like }}°C · Umidade {{ data.weather.humidity }}%</div>
+            <div class="mt-4 mb-2 flex items-end justify-between gap-1.5 h-14 px-2">
+              {% for b in data.weather.bars %}
+                <div class="flex-1 flex flex-col items-center">
+                  <div class="w-1.5 rounded-t" style="background-color: var(--accent); height: {{ [10, (b * 2)] | max }}px"></div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="flex justify-between text-[10px] muted-text px-2">
+              <span>06:00</span><span>14:00</span><span>22:00</span>
+            </div>
+            <div class="text-xs muted-text mt-3">📍 {{ data.weather.city }}</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">CALENDAR</div>
+          <div class="panel p-4 text-xs">
+            <div class="flex justify-between items-center mb-3 strong-text">
+              <span class="font-semibold">{{ t.month_label }}</span>
+              <span class="muted-text">&lt; {{ t.month_num }} &gt;</span>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[10px] muted-text mb-1.5">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="grid grid-cols-7 text-center gap-y-1.5 text-[11px]">
+              {% for week in t.weeks %}
+                {% for d in week %}
+                  {% if d == 0 %}
+                    <span class="muted-text opacity-40">·</span>
+                  {% elif d == t.today %}
+                    <span style="background-color: var(--accent); color: var(--bg);" class="font-bold rounded px-1">{{ d }}</span>
+                  {% else %}
+                    <span>{{ d }}</span>
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">RASCUNHO DE BANCADA</span>
+            <div class="flex items-center gap-2 text-[10px]">
+              <span id="scratch-status" class="muted-text"></span>
+              <button type="button" onclick="copyScratchpad()" title="Copiar texto"
+                      class="muted-text hover:underline cursor-pointer">Copiar</button>
+              <button type="button" onclick="clearScratchpad()" title="Limpar rascunho"
+                      class="muted-text hover:underline cursor-pointer">Limpar</button>
+            </div>
+          </div>
+          <div class="panel p-3">
+            <textarea id="scratchpad-input" rows="5"
+                      placeholder="Anote um IP, comando rápido, tarefa ou lembrete antes de jogar no Obsidian..."
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                      class="w-full p-2.5 rounded text-xs font-mono leading-relaxed resize-y focus:outline-none"></textarea>
+          </div>
+        </div>
+
+      </aside>
+
+      <section class="tab-panel lg:col-span-6 space-y-5">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">PRIMEIRA PAGINA · DESTAQUES DOS CADERNOS</span>
+            <span class="text-[10px] muted-text">EDIÇÃO DIÁRIA</span>
+          </div>
+          <div class="panel p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% set cadernos = [
+              ('TECH & IA', 'tech', (data.tech.brasil[:1] + data.tech.ia_cloud[:1] + data.tech.hacker_news[:1])[:2]),
+              ('MUNDO & GEOPOLITICA', 'mundo', (data.mundo.internacional[:1] + data.mundo.politica_br[:1])[:2]),
+              ('FINANCAS & MERCADOS', 'financas', (data.financas.economia_br[:1] + data.financas.globais[:1])[:2]),
+              ('VAGAS TECH (RADAR)', 'jobs', (data.jobs.oportunidades_br[:1] + data.jobs.remoto_intl[:1])[:2])
+            ] %}
+            {% for titulo_cad, tab_slug, lista_itens in cadernos %}
+              <div class="p-3 rounded flex flex-col justify-between" style="background-color: var(--bg); border: 1px solid var(--border);">
+                <div>
+                  <div class="flex items-center justify-between mb-2 pb-1 border-b" style="border-color: var(--border);">
+                    <a href="/?tab={{ tab_slug }}" class="text-[10px] font-bold tracking-wider accent-text hover:underline">{{ titulo_cad }}</a>
+                    <a href="/?tab={{ tab_slug }}" class="text-[10px] muted-text hover:underline">Abrir ↗</a>
+                  </div>
+                  <div class="space-y-2.5">
+                    {% for item in lista_itens %}
+                      <div>
+                        <div class="flex items-start justify-between gap-2" data-has-star="1"><a href="{{ item.link }}" target="_blank" rel="noopener"
+                           class="feed-link text-xs leading-snug block">{{ item.title }}</a><button type="button" class="fav-btn text-xs shrink-0 leading-snug" data-link="{{ item.link }}" data-title="{{ item.title }}" data-source="SysBrief" onclick="onStarClick(this)">☆</button></div>
+                        <div class="text-[10px] muted-text mt-0.5">{{ item.age }} · {{ item.source }}</div>
+                      </div>
+                    {% else %}
+                      <div class="text-[11px] muted-text">Sem manchetes no momento.</div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">NAVEGACAO RAPIDA (PAINEIS)</div>
+          <div class="panel p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for group_name, links in data.inicio.quick_nav.items() %}
+              <div>
+                <div class="text-xs accent-text mb-2.5">{{ group_name }}</div>
+                <div class="space-y-2.5">
+                  {% for l in links %}
+                    <a href="{{ l.url }}" class="block text-sm hover:underline">{{ l.name }} ↗</a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">SERVICOS RASPBERRY PI (192.168.0.60)</div>
+          <div class="panel p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {% for s in data.inicio.services %}
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm strong-text">{{ s.name }}</div>
+                  <div class="text-[11px] muted-text">{{ s.status }}{% if s.ms is not none %} · {{ s.ms }}ms{% endif %}</div>
+                </div>
+                <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] {{ 'bg-emerald-500/20 text-emerald-400' if s.ok else 'bg-rose-500/20 text-rose-400' }}">
+                  {{ '✓' if s.ok else '!' }}
+                </span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">★ SALVOS &amp; FAVORITOS</span>
+            <button type="button" onclick="clearAllFavorites()" id="btn-clear-favs"
+                    class="text-[10px] muted-text hover:underline cursor-pointer hidden-item">Limpar</button>
+          </div>
+          <div class="panel p-4" id="favorites-panel">
+            <div class="text-xs muted-text">Clique na ☆ ao lado de qualquer notícia ou vaga para salvar aqui.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">TECH ENGLISH · DAILY</span>
+            <button type="button" onclick="nextEnglishTip()"
+                    class="text-[10px] accent-text hover:underline cursor-pointer">Outra ↻</button>
+          </div>
+          <div class="panel p-4 space-y-2" id="english-tip-card">
+            <div class="text-sm font-bold strong-text" id="eng-term">{{ (data.english_tip.today.term if data.english_tip else 'Pinpoint the root cause') }}</div>
+            <div class="text-[10px] accent-text uppercase tracking-wider" id="eng-type">{{ (data.english_tip.today.type if data.english_tip else 'Verb Phrase · Troubleshooting') }}</div>
+            <div class="text-xs leading-relaxed" id="eng-meaning">{{ (data.english_tip.today.meaning if data.english_tip else 'Identificar com precisão a causa raiz de um incidente ou falha.') }}</div>
+            <div class="p-2.5 rounded text-[11px] italic leading-relaxed"
+                 style="background-color: var(--bg); border-left: 2px solid var(--accent); color: var(--text);"
+                 id="eng-example">
+              "{{ (data.english_tip.today.example if data.english_tip else 'We isolated the BGP flap and pinpointed the root cause to a faulty optic on the core switch.') }}"
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">PING &amp; LATENCIA EXTERNA &amp; DNS</div>
+          <div class="panel p-4 space-y-2.5 text-xs">
+            {% for p in data.inicio.latency_checks %}
+              <div class="flex items-center justify-between">
+                <span>{{ p.name }}</span>
+                <span class="{{ 'text-emerald-400' if p.ok else 'text-rose-400' }}">
+                  {{ (p.ms ~ ' ms') if p.ms is not none else 'DOWN' }}
+                </span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-3">
+        {{ render_feed_box('GIRO RAPIDO (BRASIL & MUNDO)', data.inicio.giro_rapido, 6, 'giro') }}
+      </aside>
+
+    {% elif active_tab == 'noc' %}
+      <aside class="lg:col-span-3 space-y-4">
+        <div>
+          <div class="sec-title">CLOCK</div>
+          <div class="panel p-4">
+            <div class="flex justify-between items-baseline">
+              <span class="text-base strong-text">{{ t.date_str }}</span>
+              <span class="text-base font-bold strong-text">{{ t.sp_time }}</span>
+            </div>
+            <div class="flex justify-between text-xs muted-text mt-1">
+              <span>{{ t.year }}</span><span>{{ t.weekday }}</span>
+            </div>
+            <div class="border-t mt-3 pt-2.5 flex justify-between text-xs" style="border-color: var(--border);">
+              <span class="muted-text">UTC (Logs &amp; BGP)</span>
+              <span class="muted-text">+3h</span>
+              <span class="font-bold strong-text">{{ t.utc_time }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="world-clock-panel">
+          <div class="flex items-center justify-between mb-2">
+            <span class="sec-title mb-0">HORARIO MUNDIAL</span>
+            <button type="button" onclick="toggleWorldClockSim()" class="text-[11px] accent-text hover:underline cursor-pointer">Simular hora</button>
+          </div>
+          <div class="panel p-3.5 space-y-3 text-xs">
+            <div id="wc-sim-box" class="p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="flex items-center justify-between gap-2">
+                <label for="wc-base-time" class="muted-text text-[11px]">Base São Paulo (HH:MM):</label>
+                <input id="wc-base-time" type="time" onchange="renderWorldClocks()"
+                       style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                       class="px-2 py-0.5 rounded text-xs">
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span id="wc-mode-label" class="muted-text">Modo: Hora real (atualizando)</span>
+                <button type="button" onclick="resetWorldClockNow()" class="accent-text hover:underline cursor-pointer">Voltar p/ agora</button>
+              </div>
+            </div>
+
+            <div id="wc-list" class="space-y-2"></div>
+
+            <div class="pt-2 border-t flex gap-1.5" style="border-color: var(--border);">
+              <select id="wc-tz-select"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                      class="flex-1 px-2 py-1 rounded text-[11px] cursor-pointer">
+                <option value="America/Sao_Paulo|São Paulo (BR)">São Paulo (BR)</option>
+                <option value="Europe/Lisbon|Lisboa (PT)">Lisboa (PT)</option>
+                <option value="America/New_York|Nova York (US East)">Nova York (US East)</option>
+                <option value="America/Chicago|Chicago (US Central)">Chicago (US Central)</option>
+                <option value="America/Los_Angeles|Los Angeles (US West)">Los Angeles (US West)</option>
+                <option value="Europe/London|Londres (UK)">Londres (UK)</option>
+                <option value="Europe/Berlin|Berlim / CET">Berlim / CET</option>
+                <option value="Europe/Madrid|Madri (ES)">Madri (ES)</option>
+                <option value="Asia/Tokyo|Tóquio (JP)">Tóquio (JP)</option>
+                <option value="Asia/Dubai|Dubai (UAE)">Dubai (UAE)</option>
+                <option value="UTC|UTC (Padrão)">UTC (Padrão)</option>
+              </select>
+              <button type="button" onclick="addWorldClockZone()"
+                      class="px-2.5 py-1 rounded text-[11px] font-semibold strong-text cursor-pointer"
+                      style="background-color: var(--bg); border: 1px solid var(--border);">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+
+        <div>
+          <div class="sec-title">FERRAMENTAS DE DIAGNOSTICO</div>
+          <div class="panel p-4 space-y-4">
+            {% for grp, links in data.noc.diag_links.items() %}
+              <div>
+                <div class="text-xs accent-text mb-2">{{ grp }}</div>
+                <div class="space-y-1.5">
+                  {% for l in links %}
+                    <a href="{{ l.url }}" target="_blank" rel="noopener" class="block text-xs hover:underline">{{ l.name }} ↗</a>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+      <section class="tab-panel lg:col-span-6 space-y-5">
+        {{ render_feed_box('INCIDENTES RECENTES - ULTIMAS 24H (CLOUD, BORDA & DNS)', data.noc.incidents, 6, 'noc_inc') }}
+        {{ render_feed_box('ALERTAS DE SEGURANCA, DDOS & PSIRTS', data.noc.security, 6, 'noc_sec') }}
+      </section>
+
+      <aside class="lg:col-span-3">
+        <div class="sec-title">STATUS HTTP PROVEDORES</div>
+        <div class="panel p-4 space-y-4">
+          {% for p in data.noc.provider_checks %}
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm strong-text">{{ p.name }}</div>
+                <div class="text-[11px] muted-text">{{ p.status }}{% if p.ms is not none %} · {{ p.ms }}ms{% endif %}</div>
+              </div>
+              <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] {{ 'bg-emerald-500/20 text-emerald-400' if p.ok else 'bg-rose-500/20 text-rose-400' }}">
+                {{ '✓' if p.ok else '!' }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      </aside>
+
+    {% elif active_tab == 'tech' %}
+      <aside class="lg:col-span-3">
+        {{ render_feed_box('COMUNIDADE & ENGENHARIA', data.tech.comunidade, 7, 'tech_com') }}
+      </aside>
+      <section class="tab-panel lg:col-span-6 space-y-5">
+        {{ render_feed_box('TECNOLOGIA & MERCADO DIGITAL (BRASIL)', data.tech.brasil, 6, 'tech_br') }}
+        {{ render_feed_box('INTELIGENCIA ARTIFICIAL & CLOUD ENGINEERING', data.tech.ia_cloud, 6, 'tech_ia') }}
+      </section>
+      <aside class="lg:col-span-3">
+        {{ render_feed_box('HACKER NEWS', data.tech.hacker_news, 8, 'tech_hn') }}
+      </aside>
+
+    {% elif active_tab == 'mundo' %}
+      <aside class="lg:col-span-3">
+        {{ render_feed_box('POLITICA (BRASIL)', data.mundo.politica_br, 6, 'mundo_br') }}
+      </aside>
+      <section class="tab-panel lg:col-span-6 space-y-5">
+        {{ render_feed_box('COBERTURA INTERNACIONAL', data.mundo.internacional, 6, 'mundo_intl') }}
+        {{ render_feed_box('DEFESA, CONFLITOS & GEOPOLITICA', data.mundo.defesa_geo, 7, 'mundo_def') }}
+      </section>
+      <aside class="lg:col-span-3">
+        <div class="sec-title">FONTES ESTRATEGICAS</div>
+        <div class="panel p-4">
+          <div class="text-xs accent-text mb-2">Geopolitica &amp; Analise</div>
+          <div class="space-y-1.5">
+            {% for f in data.mundo.fontes_estrategicas %}
+              <a href="{{ f.url }}" target="_blank" rel="noopener" class="block text-xs hover:underline">{{ f.name }} ↗</a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+
+    {% elif active_tab == 'financas' %}
+      <aside class="lg:col-span-3">
+        <div class="sec-title">CAMBIO, INDICES &amp; CRIPTO</div>
+        <div class="panel p-4 space-y-3.5">
+          {% for m in data.financas.markets %}
+            <div class="flex items-center justify-between gap-2 text-xs border-b pb-2.5 last:border-b-0 last:pb-0" style="border-color: var(--border);">
+              <div class="min-w-0">
+                <div class="font-semibold strong-text truncate">{{ m.symbol }}</div>
+                <div class="text-[11px] muted-text truncate">{{ m.label }}</div>
+              </div>
+              <div class="shrink-0">
+                {% if m.points %}
+                  <svg width="64" height="22" viewBox="0 0 64 22" class="overflow-visible">
+                    <polyline fill="none"
+                              stroke="{{ '#34d399' if m.pct >= 0 else '#fb7185' }}"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              points="{{ m.points }}" />
+                  </svg>
+                {% endif %}
+              </div>
+              <div class="text-right shrink-0">
+                <div class="{{ 'text-emerald-400' if m.pct >= 0 else 'text-rose-400' }}">
+                  {{ ('+' ~ m.pct ~ '%') if m.pct >= 0 else (m.pct ~ '%') }}
+                </div>
+                <div>{{ m.price }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </aside>
+      <section class="tab-panel lg:col-span-6 space-y-5">
+        {{ render_feed_box('ECONOMIA & NEGOCIOS (BRASIL)', data.financas.economia_br, 6, 'fin_br') }}
+        {{ render_feed_box('CRIPTOATIVOS & BLOCKCHAIN', data.financas.cripto, 6, 'fin_crip') }}
+      </section>
+      <aside class="lg:col-span-3">
+        {{ render_feed_box('MERCADOS GLOBAIS', data.financas.globais, 7, 'fin_glob') }}
+      </aside>
+
+    {% elif active_tab == 'jobs' %}
+      <aside class="lg:col-span-3">
+        <div class="sec-title">BUSCAS DIRETAS (SEU PERFIL)</div>
+        <div class="panel p-4 space-y-4">
+          {% for grp, links in data.jobs.buscas_diretas.items() %}
+            <div>
+              <div class="text-xs accent-text mb-2">{{ grp }}</div>
+              <div class="space-y-2">
+                {% for l in links %}
+                  <a href="{{ l.url }}" target="_blank" rel="noopener" class="block text-xs hover:underline">{{ l.name }} ↗</a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </aside>
+      <section class="tab-panel lg:col-span-6 space-y-5" id="jobs-section">
+        <div class="panel p-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="sec-title mb-0">FILTROS RAPIDOS DE VAGAS</span>
+            <div class="flex items-center gap-2">
+              <span id="job-filter-status" class="text-[11px] text-emerald-400"></span>
+              <button onclick="toggleJobFilterEditor()" id="btn-edit-filters"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text);"
+                      class="px-2.5 py-1 rounded text-[11px] hover:opacity-80 cursor-pointer">
+                ⚙ Gerenciar filtros
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="job-filter-pills">
+              <button data-filter="all" onclick="toggleJobFilter('all')"
+                      class="job-pill px-2.5 py-1 rounded text-[11px] cursor-pointer border active-pill">Todas</button>
+              <button data-filter="remote" onclick="toggleJobFilter('remote')"
+                      class="job-pill px-2.5 py-1 rounded text-[11px] cursor-pointer border">Remoto</button>
+              <button data-filter="br" onclick="toggleJobFilter('br')"
+                      class="job-pill px-2.5 py-1 rounded text-[11px] cursor-pointer border">Brasil / LATAM</button>
+              <button data-filter="netcloud" onclick="toggleJobFilter('netcloud')"
+                      class="job-pill px-2.5 py-1 rounded text-[11px] cursor-pointer border">Redes &amp; Cloud</button>
+              <button data-filter="secdevops" onclick="toggleJobFilter('secdevops')"
+                      class="job-pill px-2.5 py-1 rounded text-[11px] cursor-pointer border">Seguranca &amp; DevOps</button>
+            </div>
+            <span id="job-match-count" class="text-[11px] muted-text"></span>
+          </div>
+
+          <div id="job-filter-editor" class="hidden-item mt-3 pt-3 border-t space-y-2.5 text-xs" style="border-color: var(--border);">
+            <div class="text-[11px] muted-text">Palavras-chave separadas por vírgula (salvo no navegador):</div>
+            <div>
+              <label class="block text-[11px] accent-text mb-1">Remoto</label>
+              <input id="kw-remote" type="text" class="w-full px-2.5 py-1.5 rounded text-xs"
+                     style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);" />
+            </div>
+            <div>
+              <label class="block text-[11px] accent-text mb-1">Brasil / LATAM</label>
+              <input id="kw-br" type="text" class="w-full px-2.5 py-1.5 rounded text-xs"
+                     style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);" />
+            </div>
+            <div>
+              <label class="block text-[11px] accent-text mb-1">Redes &amp; Cloud</label>
+              <input id="kw-netcloud" type="text" class="w-full px-2.5 py-1.5 rounded text-xs"
+                     style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);" />
+            </div>
+            <div>
+              <label class="block text-[11px] accent-text mb-1">Seguranca &amp; DevOps</label>
+              <input id="kw-secdevops" type="text" class="w-full px-2.5 py-1.5 rounded text-xs"
+                     style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);" />
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button onclick="saveJobKeywords()"
+                      style="background-color: var(--accent); color: var(--bg);"
+                      class="px-3 py-1 rounded text-[11px] font-bold cursor-pointer">
+                Salvar filtros
+              </button>
+              <button onclick="resetJobKeywords()"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--muted);"
+                      class="px-2.5 py-1 rounded text-[11px] cursor-pointer">
+                Restaurar padrão
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {{ render_feed_box('OPORTUNIDADES BRASIL, SP, REMOTO & HIBRIDO (REDES E CLOUD)', data.jobs.oportunidades_br, 8, 'jobs_br') }}
+        {{ render_feed_box('REMOTO INTERNACIONAL - NETWORK AUTOMATION, CLOUD & SECURITY', data.jobs.remoto_intl, 6, 'jobs_intl') }}
+      </section>
+      <aside class="lg:col-span-3">
+        <div class="sec-title">PORTAIS COMPLEMENTARES</div>
+        <div class="panel p-4">
+          <div class="text-xs accent-text mb-2">Recrutamento Especializado</div>
+          <div class="space-y-1.5">
+            {% for p in data.jobs.portais_complementares %}
+              <a href="{{ p.url }}" target="_blank" rel="noopener" class="block text-xs hover:underline">{{ p.name }} ↗</a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    {% elif active_tab == 'clima' %}
+      <aside class="lg:col-span-3 space-y-4">
+        <div>
+          <div class="sec-title">REGIAO &amp; CIDADES</div>
+          <div class="panel p-4 space-y-3">
+            <div>
+              <label class="block text-[11px] muted-text mb-1">Selecionar localidade</label>
+              <select id="weather-region-select" onchange="changeWeatherRegion(this.value)"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                      class="w-full px-2.5 py-1.5 rounded text-xs cursor-pointer">
+                {% if not (data.weather.regions or {}).get('sp') %}
+                  <option value="sp">São Paulo, SP</option>
+                {% endif %}
+                {% for rid, rinfo in (data.weather.regions or {}).items() %}
+                  <option value="{{ rid }}">{{ rinfo.city }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] muted-text mb-1">Adicionar outra cidade</label>
+              <div class="flex gap-1.5">
+                <input id="weather-city-input" type="text" placeholder="Ex: Jundiaí, Campos..."
+                       onkeydown="if(event.key==='Enter') searchCustomCity()"
+                       style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                       class="w-full px-2.5 py-1.5 rounded text-xs" />
+                <button onclick="searchCustomCity()"
+                        style="background-color: var(--accent); color: var(--bg);"
+                        class="px-3 py-1.5 rounded text-[11px] font-bold cursor-pointer">OK</button>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t space-y-2 text-xs" style="border-color: var(--border);">
+              <div class="sec-title mb-1">COMPARATIVO RAPIDO</div>
+              {% for rid, rinfo in (data.weather.regions or {}).items() %}
+                <button onclick="changeWeatherRegion('{{ rid }}')"
+                        class="w-full flex items-center justify-between py-1 px-1.5 rounded hover:opacity-80 cursor-pointer text-left"
+                        style="background-color: var(--bg);">
+                  <span class="truncate">{{ rinfo.city }}</span>
+                  <span class="strong-text font-semibold shrink-0 ml-2">{{ rinfo.temp }}°C</span>
+                </button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="tab-panel lg:col-span-6 space-y-5">
+        <div class="panel p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="sec-title mb-0.5">CONDICOES ATUAIS</div>
+              <div class="text-base font-bold strong-text" id="w-city-title">{{ data.weather.city }}</div>
+            </div>
+            <div class="flex gap-1.5 text-xs">
+              <button onclick="setWeatherDays(1)" data-wdays="1" class="wday-btn px-2.5 py-1 rounded border cursor-pointer">Hoje</button>
+              <button onclick="setWeatherDays(3)" data-wdays="3" class="wday-btn px-2.5 py-1 rounded border cursor-pointer">3 Dias</button>
+              <button onclick="setWeatherDays(7)" data-wdays="7" class="wday-btn px-2.5 py-1 rounded border cursor-pointer">7 Dias</button>
+              <button onclick="setWeatherDays(15)" data-wdays="15" class="wday-btn px-2.5 py-1 rounded border cursor-pointer active-pill">15 Dias</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5">
+            <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="text-[11px] muted-text">Temperatura</div>
+              <div class="text-xl font-bold strong-text mt-0.5"><span id="w-temp">{{ data.weather.temp }}</span>°C</div>
+              <div class="text-[11px] accent-text" id="w-cond">{{ data.weather.condition }}</div>
+            </div>
+            <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="text-[11px] muted-text">Sensação</div>
+              <div class="text-xl font-bold strong-text mt-0.5"><span id="w-feels">{{ data.weather.feels_like }}</span>°C</div>
+              <div class="text-[11px] muted-text">Térmica</div>
+            </div>
+            <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="text-[11px] muted-text">Umidade</div>
+              <div class="text-xl font-bold strong-text mt-0.5"><span id="w-hum">{{ data.weather.humidity }}</span>%</div>
+              <div class="text-[11px] muted-text">Relativa do ar</div>
+            </div>
+            <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="text-[11px] muted-text">Vento</div>
+              <div class="text-xl font-bold strong-text mt-0.5"><span id="w-wind">{{ data.weather.wind }}</span> <span class="text-xs font-normal">km/h</span></div>
+              <div class="text-[11px] muted-text">Superfície</div>
+            </div>
+            <div class="p-3 rounded" style="background-color: var(--bg); border: 1px solid var(--border);">
+              <div class="text-[11px] muted-text">Chuva (Hoje)</div>
+              <div class="text-xl font-bold strong-text mt-0.5"><span id="w-rain-prob">{{ data.weather.rain_prob if data.weather.rain_prob is defined else (data.weather.daily[0].rain if data.weather.daily else 0) }}</span>%</div>
+              <div class="text-[11px] accent-text"><span id="w-rain-mm">{{ data.weather.rain_mm if data.weather.rain_mm is defined else (data.weather.daily[0].rain_mm if data.weather.daily else 0) }}</span> mm (ml/m²)</div>
+            </div>
+          </div>
+
+          <div class="sec-title">CURVA DE TEMPERATURA (24H)</div>
+          <div id="w-bars" class="mt-2 mb-1.5 flex items-end justify-between gap-2 h-20 px-2">
+            {% for b in data.weather.bars %}
+              <div class="flex-1 flex flex-col items-center">
+                <div class="w-2 rounded-t" style="background-color: var(--accent); height: {{ [12, (b * 2.5)] | max }}px"></div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="flex justify-between text-[10px] muted-text px-2">
+            <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>22:00</span>
+          </div>
+        </div>
+
+        <div class="panel p-5">
+          <div class="sec-title">PREVISAO ESTENDIDA</div>
+          <div id="w-daily-list" class="divide-y" style="border-color: var(--border);">
+            {% for d in (data.weather.daily or [])[:15] %}
+              <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="min-w-[120px] font-semibold strong-text">{{ d.day }}</div>
+                <div class="muted-text flex-1">{{ d.condition }}</div>
+                <div class="muted-text" title="Chance e volume de chuva">💧 {{ d.rain if d.rain is defined and d.rain is not none else 0 }}% ({{ d.rain_mm if d.rain_mm is defined and d.rain_mm is not none else 0 }}mm)</div>
+                <div class="strong-text font-semibold">{{ d.min }}° / {{ d.max }}°C</div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-3 space-y-4">
+        <div>
+          <div class="sec-title">SOL &amp; RADIACAO (HOJE)</div>
+          <div class="panel p-4 space-y-3 text-xs" id="w-astro-box">
+            <div class="flex justify-between">
+              <span class="muted-text">Nascer do sol</span>
+              <span class="strong-text font-semibold" id="w-sunrise">--:--</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="muted-text">Pôr do sol</span>
+              <span class="strong-text font-semibold" id="w-sunset">--:--</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="muted-text">Índice UV Máx.</span>
+              <span class="accent-text font-semibold" id="w-uv">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-title">RADARES &amp; MAPAS</div>
+          <div class="panel p-4 space-y-2 text-xs">
+            <a href="https://www.windy.com/-23.551/-46.633" target="_blank" rel="noopener" class="block hover:underline">Windy Radar (Vento &amp; Chuva) ↗</a>
+            <a href="https://www.climatempo.com.br/previsao-do-tempo/cidade/558/saopaulo-sp" target="_blank" rel="noopener" class="block hover:underline">Climatempo São Paulo ↗</a>
+            <a href="https://www.cgesp.org/" target="_blank" rel="noopener" class="block hover:underline">CGE São Paulo (Alagamentos) ↗</a>
+          </div>
+        </div>
+      </aside>
+    {% endif %}
+</main>
+
+  <script>
+    const THEME_KEY = 'sysbrief_theme';
+    const READ_KEY = 'sysbrief_read_urls';
+    const FAV_KEY = 'sysbrief_favorites';
+    const SCRATCH_KEY = 'sysbrief_scratchpad';
+    let scratchSaveTimer = null;
+    const JOB_KW_KEY = 'sysbrief_job_keywords';
+    const CUSTOM_CITIES_KEY = 'sysbrief_custom_cities';
+    const WEATHER_PREF_KEY = 'sysbrief_weather_pref';
+    const WEATHER_DATA = {{ data.weather | tojson | safe }};
+    const ENGLISH_TIPS = {{ (data.english_tip.all if data.english_tip else []) | tojson | safe }};
+    let currentEngIdx = 0;
+
+    function nextEnglishTip() {
+      if (!ENGLISH_TIPS.length) return;
+      currentEngIdx = (currentEngIdx + 1) % ENGLISH_TIPS.length;
+      const tip = ENGLISH_TIPS[currentEngIdx];
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('eng-term', tip.term);
+      setT('eng-type', tip.type);
+      setT('eng-meaning', tip.meaning);
+      setT('eng-example', '"' + tip.example + '"');
+    }
+
+    const DEFAULT_JOB_KW = {
+      remote: ['remote', 'remoto', 'anywhere', 'work from home', 'wfh', 'americas', 'global'],
+      br: ['brazil', 'brasil', 'latam', 'latin america', 'south america', 'sao paulo', 'são paulo'],
+      netcloud: ['network', 'redes', 'bgp', 'ospf', 'sd-wan', 'netops', 'cisco', 'fortinet', 'palo alto', 'firewall', 'noc', 'infraestrutura', 'network engineer', 'cloud architect'],
+      secdevops: ['security', 'segurança', 'seguranca', 'secops', 'devsecops', 'sre', 'devops', 'terraform', 'ansible', 'kubernetes', 'linux']
+    };
+
+    let activeJobFilters = new Set(['all']);
+    let weatherDaysCount = 15;
+    let currentRegionId = 'sp';
+
+    // --- TEMA ---
+    (function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY) || 'glance';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+
+    function setTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      localStorage.setItem(THEME_KEY, name);
+    }
+
+    // --- NOTICIAS LIDAS ---
+    function getReadSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]'));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function markAsRead(url, el) {
+      if (!url || url === '#') return;
+      const set = getReadSet();
+      set.add(url);
+      localStorage.setItem(READ_KEY, JSON.stringify(Array.from(set).slice(-500)));
+      if (el) el.classList.add('is-read');
+    }
+
+    // --- FAVORITOS (LOCALSTORAGE + SERVIDOR RASPBERRY PI) ---
+    function getFavorites() {
+      try {
+        const list = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      localStorage.setItem(FAV_KEY, JSON.stringify((list || []).slice(0, 200)));
+    }
+
+    function syncFavoriteStars() {
+      const favSet = new Set(getFavorites().map(f => f.link));
+      document.querySelectorAll('.fav-btn').forEach(btn => {
+        const link = btn.getAttribute('data-link') || '';
+        const active = favSet.has(link);
+        btn.classList.toggle('is-fav', active);
+        btn.textContent = active ? '★' : '☆';
+        btn.title = active ? 'Remover dos favoritos' : 'Salvar nos favoritos';
+      });
+    }
+
+    function renderFavoritesPanel() {
+      const panel = document.getElementById('favorites-panel');
+      const clearBtn = document.getElementById('btn-clear-favs');
+      if (!panel) return;
+
+      const favs = getFavorites();
+      if (clearBtn) clearBtn.classList.toggle('hidden-item', favs.length === 0);
+
+      if (!favs.length) {
+        panel.innerHTML = '<div class="text-xs muted-text">Clique na ☆ ao lado de qualquer notícia ou vaga para salvar aqui.</div>';
+        return;
+      }
+
+      panel.innerHTML = '<div class="space-y-3">' + favs.map(f => {
+        const safeTitle = (f.title || 'Item').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeSource = (f.source || 'SysBrief').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <a href="${f.link}" target="_blank" rel="noopener"
+                 class="text-xs leading-snug block hover:underline strong-text">${safeTitle}</a>
+              <div class="text-[10px] muted-text mt-0.5">${safeSource} · salvo em ${f.savedAt || 'hoje'}</div>
+            </div>
+            <button type="button" data-remove-fav="${f.link}"
+                    title="Remover"
+                    class="text-xs muted-text hover:text-red-400 cursor-pointer shrink-0 px-1">×</button>
+          </div>
+        `;
+      }).join('') + '</div>';
+    }
+
+    function toggleFavoriteItem(item) {
+      if (!item || !item.link || item.link === '#') return;
+      let favs = getFavorites();
+      const idx = favs.findIndex(f => f.link === item.link);
+      const savedAt = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
+      if (idx >= 0) {
+        favs.splice(idx, 1);
+      } else {
+        favs.unshift({
+          title: item.title || 'Item',
+          link: item.link,
+          source: item.source || 'SysBrief',
+          savedAt
+        });
+      }
+
+      saveFavorites(favs);
+      syncFavoriteStars();
+      renderFavoritesPanel();
+
+      fetch('/api/favorites/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...item, savedAt })
+      })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data.favorites)) {
+          saveFavorites(data.favorites);
+          syncFavoriteStars();
+          renderFavoritesPanel();
+        }
+      })
+      .catch(() => {});
+    }
+
+    function clearAllFavorites() {
+      if (!confirm('Remover todos os itens favoritos?')) return;
+      localStorage.removeItem(FAV_KEY);
+      syncFavoriteStars();
+      renderFavoritesPanel();
+      fetch('/api/favorites', { method: 'DELETE' }).catch(() => {});
+    }
+
+    function syncFavoritesFromServer() {
+      fetch('/api/favorites', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && Array.isArray(data.favorites)) {
+            saveFavorites(data.favorites);
+            syncFavoriteStars();
+            renderFavoritesPanel();
+          }
+        })
+        .catch(() => {});
+    }
+
+    // Delegacao global de clique para estrelas e remocao de favoritos
+    document.addEventListener('click', (e) => {
+      const starBtn = e.target.closest('.fav-btn');
+      if (starBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const row = starBtn.parentElement;
+        const linkEl = row ? row.querySelector('a.feed-link') : null;
+        const link = starBtn.getAttribute('data-link') || (linkEl ? linkEl.href : '');
+        const title = starBtn.getAttribute('data-title') || (linkEl ? linkEl.textContent.replace('✓', '').trim() : 'Item');
+        const source = starBtn.getAttribute('data-source') || 'SysBrief';
+        toggleFavoriteItem({ title, link, source });
+        return;
+      }
+
+      const remBtn = e.target.closest('[data-remove-fav]');
+      if (remBtn) {
+        e.preventDefault();
+        const link = remBtn.getAttribute('data-remove-fav');
+        toggleFavoriteItem({ link });
+      }
+    });
+
+    // --- SHOW MORE / REFRESH ---
+    function toggleMore(boxId, btn) {
+      const extras = document.querySelectorAll('.extra-' + boxId);
+      if (!extras.length) return;
+      const isHidden = extras[0].classList.contains('hidden-item');
+      extras.forEach(el => el.classList.toggle('hidden-item'));
+      btn.textContent = isHidden ? 'SHOW LESS ⌃' : 'SHOW MORE ⌄';
+    }
+
+    async function forceRefresh() {
+      const btn = document.getElementById('btn-refresh');
+      const icon = document.getElementById('refresh-icon');
+      const txt = document.getElementById('refresh-text');
+      if (btn) btn.disabled = true;
+      if (icon) icon.classList.add('spinning');
+      if (txt) txt.textContent = 'Atualizando...';
+      try {
+        await fetch('/api/refresh', { method: 'POST' });
+        window.location.reload();
+      } catch (e) {
+        if (icon) icon.classList.remove('spinning');
+        if (txt) txt.textContent = 'Erro';
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // --- FILTROS DE VAGAS ---
+    function getJobKeywords() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(JOB_KW_KEY) || 'null');
+        return { ...DEFAULT_JOB_KW, ...(saved || {}) };
+      } catch (e) {
+        return { ...DEFAULT_JOB_KW };
+      }
+    }
+
+    function populateKeywordInputs() {
+      const kw = getJobKeywords();
+      const map = { 'kw-remote': 'remote', 'kw-br': 'br', 'kw-netcloud': 'netcloud', 'kw-secdevops': 'secdevops' };
+      Object.entries(map).forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = (kw[key] || []).join(', ');
+      });
+    }
+
+    function toggleJobFilterEditor() {
+      const ed = document.getElementById('job-filter-editor');
+      if (!ed) return;
+      populateKeywordInputs();
+      ed.classList.toggle('hidden-item');
+    }
+
+    function saveJobKeywords() {
+      const parseCsv = (id) => (document.getElementById(id)?.value || '')
+        .split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const updated = {
+        remote: parseCsv('kw-remote'),
+        br: parseCsv('kw-br'),
+        netcloud: parseCsv('kw-netcloud'),
+        secdevops: parseCsv('kw-secdevops')
+      };
+      localStorage.setItem(JOB_KW_KEY, JSON.stringify(updated));
+      renderJobFilters();
+
+      const ed = document.getElementById('job-filter-editor');
+      if (ed) ed.classList.add('hidden-item');
+
+      const st = document.getElementById('job-filter-status');
+      if (st) {
+        st.textContent = 'Filtros salvos ✓';
+        setTimeout(() => { st.textContent = ''; }, 2500);
+      }
+    }
+
+    function resetJobKeywords() {
+      localStorage.removeItem(JOB_KW_KEY);
+      populateKeywordInputs();
+      renderJobFilters();
+    }
+
+    function toggleJobFilter(filterKey) {
+      if (filterKey === 'all') {
+        activeJobFilters = new Set(['all']);
+      } else {
+        activeJobFilters.delete('all');
+        if (activeJobFilters.has(filterKey)) {
+          activeJobFilters.delete(filterKey);
+        } else {
+          activeJobFilters.add(filterKey);
+        }
+        if (activeJobFilters.size === 0) {
+          activeJobFilters.add('all');
+        }
+      }
+      renderJobFilters();
+    }
+
+    function renderJobFilters() {
+      const section = document.getElementById('jobs-section');
+      if (!section) return;
+
+      document.querySelectorAll('.job-pill').forEach(p => {
+        p.classList.toggle('active-pill', activeJobFilters.has(p.dataset.filter));
+      });
+
+      const kw = getJobKeywords();
+      const selectedKeys = Array.from(activeJobFilters).filter(k => k !== 'all');
+      const combinedTerms = selectedKeys.flatMap(k => kw[k] || []);
+      let visibleCount = 0;
+
+      ['jobs_br', 'jobs_intl'].forEach(boxId => {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+
+        let boxVisible = 0;
+        box.querySelectorAll(':scope > div:not(.empty-filter-msg)').forEach(card => {
+          const titleEl = card.querySelector('a.feed-link');
+          const titleText = (titleEl ? titleEl.textContent : card.innerText).toLowerCase();
+          const fullText = card.innerText.toLowerCase();
+          const isDevNoise = /(developer|full[- ]?stack|qa engineer|data platform|database|integration engineer|react|angular|node\.js|ruby|php|mobile)/i.test(titleText);
+          const match = !isDevNoise && (activeJobFilters.has('all') || combinedTerms.some(t => {
+            if (['brazil', 'brasil'].includes(t)) return fullText.includes(t);
+            return titleText.includes(t);
+          }));
+          if (match) {
+            card.classList.remove('hidden-item');
+            card.style.display = '';
+            visibleCount++;
+            boxVisible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        let emptyMsg = box.querySelector('.empty-filter-msg');
+        if (boxVisible === 0) {
+          if (!emptyMsg) {
+            emptyMsg = document.createElement('div');
+            emptyMsg.className = 'empty-filter-msg text-xs muted-text py-2';
+            emptyMsg.textContent = 'Nenhuma vaga combinou com os filtros marcados neste bloco.';
+            box.appendChild(emptyMsg);
+          }
+          emptyMsg.style.display = '';
+        } else if (emptyMsg) {
+          emptyMsg.style.display = 'none';
+        }
+      });
+
+      const countEl = document.getElementById('job-match-count');
+      if (countEl) {
+        countEl.textContent = `${visibleCount} vaga(s)`;
+      }
+    }
+
+    // --- CLIMA ---
+    function getCustomCities() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CUSTOM_CITIES_KEY) || '{}');
+        const valid = {};
+        Object.entries(raw).forEach(([k, v]) => {
+          if (v && Array.isArray(v.daily) && v.daily.length >= 15 && v.daily[0].rain_mm !== undefined) {
+            valid[k] = v;
+          }
+        });
+        if (Object.keys(valid).length !== Object.keys(raw).length) {
+          localStorage.setItem(CUSTOM_CITIES_KEY, JSON.stringify(valid));
+        }
+        return valid;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setWeatherDays(days) {
+      weatherDaysCount = days;
+      localStorage.setItem(WEATHER_PREF_KEY, JSON.stringify({ region: currentRegionId, days: weatherDaysCount }));
+      renderWeatherWidget();
+    }
+
+    function changeWeatherRegion(regionId) {
+      currentRegionId = regionId;
+      localStorage.setItem(WEATHER_PREF_KEY, JSON.stringify({ region: currentRegionId, days: weatherDaysCount }));
+      renderWeatherWidget();
+    }
+
+    async function searchCustomCity() {
+      const inp = document.getElementById('weather-city-input');
+      const query = (inp?.value || '').trim();
+      if (!query) return;
+      try {
+        const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=pt&format=json`).then(r => r.json());
+        if (!geo.results || !geo.results.length) {
+          alert('Cidade não encontrada.');
+          return;
+        }
+        const place = geo.results[0];
+        const label = `${place.name}${place.admin1 ? ', ' + place.admin1 : ''}`;
+        const fUrl = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=15&timezone=America%2FSao_Paulo`;
+        const w = await fetch(fUrl).then(r => r.json());
+        const descMap = {0:"Céu Limpo",1:"Predom. Limpo",2:"Parc. Nublado",3:"Nublado",45:"Neblina",51:"Garoa Leve",53:"Garoa",61:"Chuva Leve",63:"Chuva",80:"Pancadas",95:"Trovoadas"};
+        const weekdays = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+        const daily = (w.daily?.time || []).map((d, i) => {
+          const dt = new Date(d + 'T12:00:00');
+          return {
+            day: i === 0 ? `Hoje (${d.slice(8,10)}/${d.slice(5,7)})` : `${weekdays[dt.getDay()]} (${d.slice(8,10)}/${d.slice(5,7)})`,
+            condition: descMap[w.daily.weather_code[i]] || 'Nublado',
+            min: Math.round(w.daily.temperature_2m_min[i]),
+            max: Math.round(w.daily.temperature_2m_max[i]),
+            rain: w.daily.precipitation_probability_max?.[i] || 0,
+            rain_mm: Number(w.daily.precipitation_sum?.[i] || 0).toFixed(1),
+            wind: Math.round(w.daily.wind_speed_10m_max?.[i] || 0),
+            uv: Number(w.daily.uv_index_max?.[i] || 0).toFixed(1),
+            sunrise: (w.daily.sunrise?.[i] || '').split('T')[1] || '--:--',
+            sunset: (w.daily.sunset?.[i] || '').split('T')[1] || '--:--'
+          };
+        });
+        const id = 'custom_' + place.id;
+        const entry = {
+          id,
+          city: label,
+          temp: Math.round(w.current.temperature_2m),
+          feels_like: Math.round(w.current.apparent_temperature),
+          humidity: Math.round(w.current.relative_humidity_2m || 60),
+          wind: Math.round(w.current.wind_speed_10m || 10),
+          condition: descMap[w.current.weather_code] || 'Nublado',
+          bars: (w.hourly?.temperature_2m || []).slice(0, 24).filter((_, idx) => idx % 2 === 0).map(Math.round),
+          daily
+        };
+        const customs = getCustomCities();
+        customs[id] = entry;
+        localStorage.setItem(CUSTOM_CITIES_KEY, JSON.stringify(customs));
+        syncCustomOptions();
+        currentRegionId = id;
+        localStorage.setItem(WEATHER_PREF_KEY, JSON.stringify({ region: currentRegionId, days: weatherDaysCount }));
+        renderWeatherWidget();
+        inp.value = '';
+      } catch (e) {
+        alert('Erro ao buscar previsão da cidade.');
+      }
+    }
+
+    function syncCustomOptions() {
+      const sel = document.getElementById('weather-region-select');
+      if (!sel) return;
+      const customs = getCustomCities();
+      Object.values(customs).forEach(c => {
+        if (!sel.querySelector(`option[value="${c.id}"]`)) {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.city;
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    function renderWeatherWidget() {
+      const sel = document.getElementById('weather-region-select');
+      if (!sel) return;
+      syncCustomOptions();
+
+      const allRegions = { ...(WEATHER_DATA.regions || {}), ...getCustomCities() };
+      const info = allRegions[currentRegionId] || WEATHER_DATA;
+      if (sel.value !== info.id && sel.querySelector(`option[value="${info.id}"]`)) {
+        sel.value = info.id;
+      }
+
+      document.querySelectorAll('.wday-btn').forEach(b => {
+        b.classList.toggle('active-pill', Number(b.dataset.wdays) === weatherDaysCount);
+      });
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('w-city-title', info.city);
+      setTxt('w-temp', info.temp);
+      setTxt('w-cond', info.condition);
+      setTxt('w-feels', info.feels_like);
+      setTxt('w-hum', info.humidity ?? '--');
+      setTxt('w-wind', info.wind ?? '--');
+
+      const todayInfo = (info.daily || [])[0] || {};
+      setTxt('w-sunrise', todayInfo.sunrise || '--:--');
+      setTxt('w-sunset', todayInfo.sunset || '--:--');
+      setTxt('w-uv', todayInfo.uv ?? '--');
+      const rainProb = (info.rain_prob !== undefined && info.rain_prob !== null) ? info.rain_prob : (todayInfo.rain ?? 0);
+      const rainMm = (info.rain_mm !== undefined && info.rain_mm !== null) ? info.rain_mm : (todayInfo.rain_mm ?? 0);
+      setTxt('w-rain-prob', rainProb);
+      setTxt('w-rain-mm', rainMm);
+
+      const bEl = document.getElementById('w-bars');
+      if (bEl && Array.isArray(info.bars)) {
+        bEl.innerHTML = info.bars.map(b =>
+          `<div class="flex-1 flex flex-col items-center"><div class="w-2 rounded-t" style="background-color: var(--accent); height: ${Math.max(12, b * 2.5)}px"></div></div>`
+        ).join('');
+      }
+
+      const dEl = document.getElementById('w-daily-list');
+      if (dEl) {
+        const list = (info.daily || []).slice(0, weatherDaysCount);
+        dEl.innerHTML = list.map(d => `
+          <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="w-36 font-semibold strong-text">${d.day}</div>
+            <div class="flex-1 muted-text">${d.condition}</div>
+            <div class="flex items-center gap-4 text-[11px]">
+              <span class="muted-text" title="Chance de chuva">💧 ${d.rain ?? 0}% (${d.rain_mm ?? 0}mm)</span>
+              <span class="muted-text" title="Vento máximo">💨 ${d.wind ?? '--'} km/h</span>
+              <span class="font-semibold"><span class="muted-text">${d.min}°</span> / <span class="strong-text">${d.max}°</span></span>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // --- RASCUNHO DE BANCADA (SCRATCHPAD) ---
+    function setScratchStatus(msg) {
+      const el = document.getElementById('scratch-status');
+      if (el) el.textContent = msg;
+    }
+
+    function persistScratchpad(text) {
+      localStorage.setItem(SCRATCH_KEY, text);
+      setScratchStatus('Salvando...');
+      fetch('/api/scratchpad', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
+      })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && data.updatedAt) {
+          setScratchStatus('Salvo ' + data.updatedAt);
+        } else {
+          setScratchStatus(text.trim() ? 'Salvo' : '');
+        }
+      })
+      .catch(() => setScratchStatus('Salvo local'));
+    }
+
+    function copyScratchpad() {
+      const ta = document.getElementById('scratchpad-input');
+      if (!ta || !ta.value) return;
+      navigator.clipboard?.writeText(ta.value).then(() => {
+        setScratchStatus('Copiado ✓');
+        setTimeout(() => setScratchStatus(''), 2000);
+      });
+    }
+
+    function clearScratchpad() {
+      const ta = document.getElementById('scratchpad-input');
+      if (!ta || !ta.value) return;
+      if (!confirm('Limpar o rascunho de bancada?')) return;
+      ta.value = '';
+      persistScratchpad('');
+    }
+
+    function initScratchpad() {
+      const ta = document.getElementById('scratchpad-input');
+      if (!ta) return;
+
+      const localVal = localStorage.getItem(SCRATCH_KEY) || '';
+      if (localVal) ta.value = localVal;
+
+      fetch('/api/scratchpad', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && typeof data.text === 'string') {
+            ta.value = data.text;
+            localStorage.setItem(SCRATCH_KEY, data.text);
+            if (data.updatedAt) setScratchStatus('Salvo ' + data.updatedAt);
+          }
+        })
+        .catch(() => {});
+
+      ta.addEventListener('input', () => {
+        clearTimeout(scratchSaveTimer);
+        setScratchStatus('Digitando...');
+        scratchSaveTimer = setTimeout(() => persistScratchpad(ta.value), 600);
+      });
+    }
+
+    // --- BUSCA / FILTRO RAPIDO NAS NOTICIAS ---
+    function filterVisibleFeeds(rawQuery) {
+      const q = (rawQuery || '').trim().toLowerCase();
+      const countEl = document.getElementById('feed-search-count');
+      const links = document.querySelectorAll('main a.feed-link');
+
+      if (!links.length) {
+        if (countEl) countEl.textContent = '';
+        return;
+      }
+
+      let matches = 0;
+
+      links.forEach(a => {
+        // Sobe ate o bloco do item (linha do feed ou card da Primeira Pagina)
+        const starRow = a.closest('[data-has-star="1"]') || a.parentElement;
+        const itemContainer = starRow && starRow.parentElement ? starRow.parentElement : starRow;
+        if (!itemContainer) return;
+
+        if (!q) {
+          itemContainer.style.display = '';
+          return;
+        }
+
+        const fullText = itemContainer.innerText.toLowerCase();
+        const isMatch = fullText.includes(q);
+        itemContainer.style.display = isMatch ? '' : 'none';
+        if (isMatch) matches++;
+      });
+
+      // Ajusta botoes SHOW MORE durante a busca
+      document.querySelectorAll('button[onclick^="toggleMore("]').forEach(btn => {
+        btn.style.display = q ? 'none' : '';
+      });
+
+      if (countEl) {
+        countEl.textContent = q ? `${matches}` : '';
+      }
+    }
+
+    // Atalho "/" para focar na busca rapida (quando nao estiver digitando em outro campo)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+        const inp = document.getElementById('global-feed-search');
+        if (inp) {
+          e.preventDefault();
+          inp.focus();
+        }
+      }
+    });
+
+    // --- INICIALIZACAO ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const readSet = getReadSet();
+      document.querySelectorAll('a.feed-link').forEach(a => {
+        if (readSet.has(a.href)) a.classList.add('is-read');
+        a.addEventListener('click', () => markAsRead(a.href, a));
+        a.addEventListener('auxclick', () => markAsRead(a.href, a));
+      });
+
+      syncFavoriteStars();
+      renderFavoritesPanel();
+      syncFavoritesFromServer();
+      initScratchpad();
+
+      populateKeywordInputs();
+      renderJobFilters();
+
+      try {
+        const wPref = JSON.parse(localStorage.getItem(WEATHER_PREF_KEY) || 'null');
+        if (wPref) {
+          if (wPref.region) currentRegionId = wPref.region;
+          if (wPref.days) weatherDaysCount = Number(wPref.days);
+        }
+      } catch (e) {}
+      renderWeatherWidget();
+    });
+
+    function switchTab(tabName) {
+      if (!tabName) return;
+      const panels = document.querySelectorAll('.tab-panel, [id^="tab-"]');
+      panels.forEach(p => {
+        if (p.id && p.id.startsWith('tab-btn-')) return;
+        p.classList.add('hidden-item');
+        p.classList.add('hidden');
+        p.style.display = 'none';
+      });
+
+      const target = document.getElementById('tab-' + tabName)
+                  || document.getElementById('panel-' + tabName)
+                  || document.getElementById(tabName);
+      if (target) {
+        target.classList.remove('hidden-item');
+        target.classList.remove('hidden');
+        target.style.display = 'block';
+      }
+
+      document.querySelectorAll('.drawer-nav-btn, .tab-btn').forEach(btn => {
+        const dt = btn.getAttribute('data-tab');
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = (dt === tabName) || oc.includes("'" + tabName + "'") || oc.includes('"' + tabName + '"');
+        btn.classList.toggle('active-tab', isMatch);
+      });
+
+      if (tabName === 'english' && typeof renderEnglishStudyGrid === 'function') {
+        renderEnglishStudyGrid();
+      }
+      if (tabName === 'vagas' && typeof renderJobFilters === 'function') {
+        renderJobFilters();
+      }
+      if (typeof filterVisibleFeeds === 'function') {
+        const q = document.getElementById('global-feed-search')?.value || '';
+        if (q) filterVisibleFeeds(q);
+      }
+    }
+
+    function openSideDrawer() {
+      document.getElementById('side-drawer')?.classList.add('is-open');
+      document.getElementById('side-drawer-backdrop')?.classList.add('is-open');
+    }
+
+    function closeSideDrawer() {
+      document.getElementById('side-drawer')?.classList.remove('is-open');
+      document.getElementById('side-drawer-backdrop')?.classList.remove('is-open');
+    }
+
+    function toggleSideDrawer() {
+      const drawer = document.getElementById('side-drawer');
+      if (drawer?.classList.contains('is-open')) closeSideDrawer();
+      else openSideDrawer();
+    }
+
+    function selectDrawerTab(tabName) {
+  var map = {
+    "inicio": ["sec-inicio", "panel-inicio", "inicio"],
+    "noc": ["sec-noc", "panel-noc", "noc"],
+    "tech": ["sec-tech", "panel-tech", "tech"],
+    "mundo": ["sec-mundo", "panel-mundo", "mundo"],
+    "financas": ["sec-financas", "panel-financas", "financas"],
+    "vagas": ["sec-vagas", "panel-vagas", "vagas"],
+    "clima": ["sec-clima", "panel-clima", "clima"],
+    "english": ["tab-english", "sec-english", "english"]
+  };
+
+  var allSections = document.querySelectorAll("main > section, section.tab-panel");
+  var targetEl = document.getElementById("tab-" + tabName);
+  if (!targetEl && map[tabName]) {
+    for (var i = 0; i < map[tabName].length; i++) {
+      var candidate = document.getElementById(map[tabName][i]);
+      if (candidate) { targetEl = candidate; break; }
+    }
+  }
+
+  // Fallback por posicao de indice se os IDs das secoes tiverem outro nome
+  var order = ["inicio", "noc", "tech", "mundo", "financas", "vagas", "clima", "english"];
+  var idx = order.indexOf(tabName);
+
+  allSections.forEach(function(sec, sIdx) {
+    sec.classList.add("hidden-item");
+    sec.style.display = "none";
+  });
+
+  if (targetEl) {
+    targetEl.classList.remove("hidden-item");
+    targetEl.style.display = "block";
+  } else if (idx >= 0 && allSections[idx]) {
+    allSections[idx].classList.remove("hidden-item");
+    allSections[idx].style.display = "block";
+  }
+
+  document.querySelectorAll(".drawer-nav-btn").forEach(function(btn) {
+    btn.classList.toggle("active-tab", btn.getAttribute("data-tab") === tabName);
+  });
+
+  if (tabName === "english" && typeof renderEnglishStudyGrid === "function") {
+    renderEnglishStudyGrid();
+  }
+  if (tabName === "vagas" && typeof renderJobFilters === "function") {
+    renderJobFilters();
+  }
+
+  closeSideDrawer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+<script>
+(function() {
+  window.selectDrawerTab = function(tabName) {
+    if (!tabName) return;
+
+    // Coleta paineis que possuem atributo data-tab ou id="tab-english"
+    var allPanels = Array.from(document.querySelectorAll("[data-tab], #tab-english")).filter(function(el) {
+      // Ignora botoes de navegacao do menu lateral
+      return !el.classList.contains("drawer-nav-btn") && !el.classList.contains("tab-btn") && el.tagName !== "BUTTON";
+    });
+
+    var matched = allPanels.filter(function(el) {
+      return el.getAttribute("data-tab") === tabName || el.id === ("tab-" + tabName);
+    });
+
+    allPanels.forEach(function(panel) {
+      panel.classList.add("hidden-item");
+      panel.style.display = "none";
+    });
+
+    matched.forEach(function(panel) {
+      panel.classList.remove("hidden-item");
+      // Respeita grid/flex/block conforme a classe do painel
+      if (panel.classList.contains("grid")) {
+        panel.style.display = "grid";
+      } else if (panel.classList.contains("flex")) {
+        panel.style.display = "flex";
+      } else {
+        panel.style.display = "block";
+      }
+    });
+
+    document.querySelectorAll(".drawer-nav-btn").forEach(function(btn) {
+      btn.classList.toggle("active-tab", btn.getAttribute("data-tab") === tabName);
+    });
+
+    if (tabName === "english" && typeof renderEnglishStudyGrid === "function") {
+      renderEnglishStudyGrid();
+    }
+    if (tabName === "vagas" && typeof renderJobFilters === "function") {
+      renderJobFilters();
+    }
+
+    if (typeof closeSideDrawer === "function") {
+      closeSideDrawer();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+})();
+</script>
+
+
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var curTab = params.get("tab") || "inicio";
+  document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
+    if (el.getAttribute("data-tab") === curTab) {
+      el.classList.add("active-tab");
+    }
+  });
+
+  window.openEnglishTab = function() {
+    var sec = document.getElementById("tab-english");
+    if (sec) {
+      // Esconde outros paineis visiveis dentro de main
+      document.querySelectorAll("main > div, main > section").forEach(function(child) {
+        if (child.id !== "tab-english") {
+          child.dataset.prevDisplay = child.style.display || "";
+          child.style.display = "none";
+        }
+      });
+      sec.classList.remove("hidden-item");
+      sec.style.display = "block";
+    }
+    document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
+      el.classList.toggle("active-tab", el.getAttribute("data-tab") === "english");
+    });
+    if (typeof renderEnglishStudyGrid === "function") {
+      renderEnglishStudyGrid();
+    }
+    if (typeof closeSideDrawer === "function") {
+      closeSideDrawer();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+})();
+</script>
+
+
+<script>
+(function() {
+  function showOnlyEnglishSection() {
+    var sec = document.getElementById("tab-english");
+    if (!sec) return;
+    sec.classList.remove("hidden-item");
+    sec.classList.add("col-span-full", "w-full");
+    sec.style.gridColumn = "1 / -1";
+    sec.style.width = "100%";
+    sec.style.display = "block";
+
+    var main = document.querySelector("main");
+    if (main) {
+      Array.from(main.children).forEach(function(child) {
+        if (child.id !== "tab-english") {
+          child.dataset.engHidden = "1";
+          child.style.display = "none";
+        }
+      });
+    }
+    if (typeof renderEnglishStudyGrid === "function") {
+      renderEnglishStudyGrid();
+    }
+  }
+
+  function restoreMainSections() {
+    var sec = document.getElementById("tab-english");
+    if (sec) {
+      sec.classList.add("hidden-item");
+      sec.style.display = "none";
+    }
+    document.querySelectorAll('[data-eng-hidden="1"]').forEach(function(el) {
+      el.style.display = "";
+      delete el.dataset.engHidden;
+    });
+  }
+
+  window.openEnglishTab = function() {
+    showOnlyEnglishSection();
+    document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
+      el.classList.toggle("active-tab", el.getAttribute("data-tab") === "english");
+    });
+    if (typeof closeSideDrawer === "function") {
+      closeSideDrawer();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Se o utilizador clicar noutra aba do drawer, restaura o layout normal
+  document.addEventListener("click", function(e) {
+    var link = e.target.closest(".drawer-nav-btn[href]");
+    if (link) {
+      restoreMainSections();
+    }
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  if (typeof window.ENGLISH_TIPS === "undefined" || !Array.isArray(window.ENGLISH_TIPS) || window.ENGLISH_TIPS.length === 0) {
+    window.ENGLISH_TIPS = [
+      {
+        term: "Pinpoint the root cause",
+        category: "incidents",
+        type: "Verb Phrase · Incidentes & NOC",
+        meaning: "Identificar com precisão a causa raiz de um incidente ou falha.",
+        trap: "Evite traduzir literalmente 'pinpoint'; em contexto técnico significa localizar com exatidão.",
+        example: "We isolated the BGP flap and pinpointed the root cause to a faulty optic on the core switch."
+      },
+      {
+        term: "Rule out",
+        category: "incidents",
+        type: "Phrasal Verb · Incidentes & NOC",
+        meaning: "Descartar uma hipótese ou possibilidade durante uma investigação.",
+        trap: "Muito usado em bridge/call técnica ao eliminar uma camada ou causa suspeita.",
+        example: "Packet captures helped us rule out packet loss on the Dedicated Interconnect link."
+      },
+      {
+        term: "Narrow down",
+        category: "incidents",
+        type: "Phrasal Verb · Incidentes & NOC",
+        meaning: "Restringir ou afunilar as possíveis causas de um problema.",
+        trap: "Diferente de 'rule out' (descartar), 'narrow down' é afunilar até chegar na causa provável.",
+        example: "Checking the flow logs narrowed the issue down to an asymmetric routing path."
+      },
+      {
+        term: "Mitigate vs. Remediate",
+        category: "incidents",
+        type: "Security & Blue Team · Incidentes & NOC",
+        meaning: "Mitigar é conter o impacto imediato; remediar é corrigir a falha na raiz.",
+        trap: "Em post-mortem e incident response, mostrar contenção rápida seguida de correção definitiva conta muito.",
+        example: "Cloud Armor mitigated the DDoS spike immediately while we remediated the exposed endpoint."
+      },
+      {
+        term: "Blast radius",
+        category: "cloud",
+        type: "Noun · Cloud & NetOps",
+        meaning: "Raio de impacto; o quanto de uma arquitetura é afetado se algo falhar.",
+        trap: "Muito comum em design review de rede, VPC, firewall e cloud.",
+        example: "Segmenting the VPCs reduces the blast radius if a firewall rule misconfiguration happens."
+      },
+      {
+        term: "Single point of failure (SPOF)",
+        category: "cloud",
+        type: "Architecture Term · Cloud & NetOps",
+        meaning: "Ponto único de falha cuja queda derruba todo o serviço ou rota.",
+        trap: "Costuma aparecer junto de 'active-passive', 'redundant' ou 'high availability'.",
+        example: "Deploying active-passive FortiGate pairs eliminates any single point of failure at the perimeter."
+      },
+      {
+        term: "Bottleneck",
+        category: "cloud",
+        type: "Noun · Cloud & NetOps",
+        meaning: "Gargalo que limita a vazão, latência ou performance do sistema.",
+        trap: "Refere-se ao ponto que segura o fluxo ou degrada a performance.",
+        example: "The legacy firewall became a throughput bottleneck after migrating workloads to Google Cloud."
+      },
+      {
+        term: "Roll out / Roll back",
+        category: "cloud",
+        type: "Phrasal Verbs · Cloud & NetOps",
+        meaning: "Roll out é implantar/subir gradualmente; roll back é reverter a mudança.",
+        trap: "Essencial em janelas de mudança, automação e pipelines.",
+        example: "We tested the Ansible playbook in staging before rolling it out across production switches."
+      },
+      {
+        term: "Under the hood",
+        category: "cloud",
+        type: "Idiom · Cloud & NetOps",
+        meaning: "Por baixo dos panos; como uma tecnologia ou protocolo funciona internamente.",
+        trap: "Ótimo para explicar control plane / data plane além da interface.",
+        example: "Under the hood, EVPN-VXLAN uses BGP as the control plane to distribute MAC/IP reachability."
+      },
+      {
+        term: "Walk someone through",
+        category: "interviews",
+        type: "Phrasal Verb · Entrevistas & Reuniões",
+        meaning: "Explicar algo passo a passo de forma clara e guiada.",
+        trap: "Excelente em entrevista técnica ao explicar arquitetura ou um case.",
+        example: "Let me walk you through how we automated TACACS+ remediation across 400+ switches."
+      },
+      {
+        term: "Trade-off",
+        category: "interviews",
+        type: "Noun · Entrevistas & Reuniões",
+        meaning: "Relação de custo-benefício ou concessão técnica entre duas decisões.",
+        trap: "Em nível sênior/especialista, vale sempre explicitar os trade-offs da escolha.",
+        example: "There is a trade-off between strict WAF inspection latency and throughput at peak traffic."
+      },
+      {
+        term: "Bring up / Spin up",
+        category: "interviews",
+        type: "Phrasal Verbs · Entrevistas & Reuniões",
+        meaning: "Bring up é subir/ativar link ou serviço; spin up é provisionar rápido (VM, lab, ambiente).",
+        trap: "Muito natural no dia a dia de redes, labs e cloud.",
+        example: "I spun up a lab topology to reproduce the routing behavior before changing production."
+      }
+    ];
+  }
+
+  window.renderEnglishStudyGrid = function() {
+    var grid = document.getElementById("english-cards-grid");
+    if (!grid) return;
+    var cat = window.currentEngCategory || "all";
+    var hideMeanings = Boolean(window.hideEngMeanings);
+    var mastered = [];
+    try {
+      mastered = JSON.parse(localStorage.getItem("sysbrief_eng_mastered") || "[]");
+    } catch (e) {
+      mastered = [];
+    }
+    var masteredSet = new Set(mastered);
+    var list = window.ENGLISH_TIPS.filter(function(t) {
+      return cat === "all" || t.category === cat;
+    });
+
+    grid.innerHTML = list.map(function(t) {
+      var isDone = masteredSet.has(t.term);
+      var hiddenClass = hideMeanings ? "hidden-item" : "";
+      return (
+        '<div class="panel p-4 flex flex-col justify-between gap-3">' +
+          '<div class="space-y-1.5">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="text-sm font-bold strong-text">' + t.term + '</div>' +
+              '<button type="button" data-eng-term="' + t.term.replace(/"/g, "&quot;") + '" ' +
+                      'class="text-[10px] px-2 py-0.5 rounded cursor-pointer shrink-0" ' +
+                      'style="border: 1px solid var(--border); color: ' + (isDone ? "#22c55e" : "var(--muted)") + ';">' +
+                (isDone ? "Dominada ✓" : "Marcar ✓") +
+              '</button>' +
+            '</div>' +
+            '<div class="text-[10px] accent-text uppercase tracking-wider">' + t.type + '</div>' +
+            '<div class="text-xs leading-relaxed ' + hiddenClass + '">' + t.meaning + '</div>' +
+            (t.trap ? '<div class="text-[11px] muted-text leading-relaxed ' + hiddenClass + '">💡 ' + t.trap + '</div>' : '') +
+          '</div>' +
+          '<div class="p-2.5 rounded text-[11px] italic leading-relaxed" ' +
+               'style="background-color: var(--bg); border-left: 2px solid var(--accent); color: var(--text);">' +
+            '"' + t.example + '"' +
+          '</div>' +
+        '</div>'
+      );
+    }).join("");
+  };
+
+  window.setEnglishCategory = function(cat) {
+    window.currentEngCategory = cat;
+    document.querySelectorAll(".eng-cat-btn").forEach(function(b) {
+      b.classList.toggle("active-pill", b.getAttribute("data-eng-cat") === cat);
+    });
+    window.renderEnglishStudyGrid();
+  };
+
+  window.toggleEnglishMeanings = function() {
+    window.hideEngMeanings = !window.hideEngMeanings;
+    var btn = document.getElementById("btn-toggle-meanings");
+    if (btn) btn.textContent = window.hideEngMeanings ? "Mostrar traduções" : "Ocultar traduções";
+    window.renderEnglishStudyGrid();
+  };
+
+  document.addEventListener("click", function(e) {
+    var mBtn = e.target.closest("[data-eng-term]");
+    if (!mBtn) return;
+    e.preventDefault();
+    var term = mBtn.getAttribute("data-eng-term");
+    var arr = [];
+    try {
+      arr = JSON.parse(localStorage.getItem("sysbrief_eng_mastered") || "[]");
+    } catch (err) {
+      arr = [];
+    }
+    var idx = arr.indexOf(term);
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(term);
+    localStorage.setItem("sysbrief_eng_mastered", JSON.stringify(arr));
+    window.renderEnglishStudyGrid();
+  });
+
+  window.renderEnglishStudyGrid();
+})();
+</script>
+
+
   <div id="visual-popover" class="visual-popover space-y-3 text-xs" aria-label="Ajuste visual">
     <div class="flex items-center justify-between pb-1.5" style="border-bottom: 1px solid var(--border);">
       <span class="font-bold uppercase tracking-wider text-[11px]" style="color: var(--text-strong);">Ajuste Visual</span>
@@ -840,6 +3151,7 @@
       btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
       btn.style.color = active ? 'var(--bg)' : 'var(--text)';
     });
+  }
 
   function translateTextNodes(lang) {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
@@ -922,7 +3234,7 @@
   window.addEventListener('load', function() {
     applySavedLang();
     setTimeout(applySavedLang, 150);
-  });}
+  });
 })();
 </script>
 
