@@ -1304,7 +1304,6 @@
         btn.textContent = active ? '★' : '☆';
         btn.title = active ? 'Remover dos favoritos' : 'Salvar nos favoritos';
       });
-    }
 
     function renderFavoritesPanel() {
       const panel = document.getElementById('favorites-panel');
@@ -1352,7 +1351,6 @@
           source: item.source || 'SysBrief',
           savedAt
         });
-      }
 
       saveFavorites(favs);
       syncFavoriteStars();
@@ -1461,7 +1459,6 @@
         const el = document.getElementById(id);
         if (el) el.value = (kw[key] || []).join(', ');
       });
-    }
 
     function toggleJobFilterEditor() {
       const ed = document.getElementById('job-filter-editor');
@@ -1671,7 +1668,6 @@
           sel.appendChild(opt);
         }
       });
-    }
 
     function renderWeatherWidget() {
       const sel = document.getElementById('weather-region-select');
@@ -1761,7 +1757,6 @@
         setScratchStatus('Copiado ✓');
         setTimeout(() => setScratchStatus(''), 2000);
       });
-    }
 
     function clearScratchpad() {
       const ta = document.getElementById('scratchpad-input');
@@ -1794,7 +1789,6 @@
         setScratchStatus('Digitando...');
         scratchSaveTimer = setTimeout(() => persistScratchpad(ta.value), 600);
       });
-    }
 
     // --- BUSCA / FILTRO RAPIDO NAS NOTICIAS ---
     function filterVisibleFeeds(rawQuery) {
@@ -1900,7 +1894,6 @@
         btn.classList.toggle('active-tab', isMatch);
       });
 
-      }
       if (tabName === 'vagas' && typeof renderJobFilters === 'function') {
         renderJobFilters();
       }
@@ -1967,7 +1960,6 @@
     btn.classList.toggle("active-tab", btn.getAttribute("data-tab") === tabName);
   });
 
-  }
   if (tabName === "vagas" && typeof renderJobFilters === "function") {
     renderJobFilters();
   }
@@ -2011,7 +2003,6 @@
       btn.classList.toggle("active-tab", btn.getAttribute("data-tab") === tabName);
     });
 
-    }
     if (tabName === "vagas" && typeof renderJobFilters === "function") {
       renderJobFilters();
     }
@@ -2048,7 +2039,7 @@
     document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
       el.classList.toggle("active-tab", el.getAttribute("data-tab") === );
     });
-    }
+
     if (typeof closeSideDrawer === "function") {
       closeSideDrawer();
     }
@@ -2074,7 +2065,7 @@
           child.style.display = "none";
         }
       });
-    }
+
     }
   }
 
@@ -2087,7 +2078,6 @@
       el.style.display = "";
       delete el.dataset.engHidden;
     });
-  }
 
     document.querySelectorAll(".drawer-nav-btn").forEach(function(el) {
       el.classList.toggle("active-tab", el.getAttribute("data-tab") === );
@@ -2438,7 +2428,7 @@
       sel.addEventListener("input", function() {
         syncFontAttr(sel.value);
       });
-    }
+
   });
 })();
 </script>
@@ -3119,7 +3109,6 @@
       btn.style.backgroundColor = active ? 'var(--accent)' : 'transparent';
       btn.style.color = active ? 'var(--bg)' : 'var(--text)';
     });
-  }
 
   function translateTextNodes(lang) {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
