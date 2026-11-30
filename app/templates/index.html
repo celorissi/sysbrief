@@ -554,7 +554,7 @@
             <button type="button" onclick="toggleWorldClockSim()" class="text-[11px] accent-text hover:underline cursor-pointer">Simular hora</button>
           </div>
           <div class="panel p-3.5 space-y-3 text-xs">
-            <div id="wc-sim-box" class="hidden p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
+            <div id="wc-sim-box" class="p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
               <div class="flex items-center justify-between gap-2">
                 <label for="wc-base-time" class="muted-text text-[11px]">Base São Paulo (HH:MM):</label>
                 <input id="wc-base-time" type="time" onchange="renderWorldClocks()"
@@ -805,7 +805,7 @@
             <button type="button" onclick="toggleWorldClockSim()" class="text-[11px] accent-text hover:underline cursor-pointer">Simular hora</button>
           </div>
           <div class="panel p-3.5 space-y-3 text-xs">
-            <div id="wc-sim-box" class="hidden p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
+            <div id="wc-sim-box" class="p-2.5 rounded space-y-2" style="background-color: var(--bg); border: 1px solid var(--border);">
               <div class="flex items-center justify-between gap-2">
                 <label for="wc-base-time" class="muted-text text-[11px]">Base São Paulo (HH:MM):</label>
                 <input id="wc-base-time" type="time" onchange="renderWorldClocks()"
@@ -2839,10 +2839,21 @@
     lists.forEach(el => { el.innerHTML = html; });
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderWorldClocks);
-  } else {
+  function initWorldClock() {
+    document.querySelectorAll('#wc-base-time').forEach(inp => {
+      if (!inp.value) {
+        inp.value = new Intl.DateTimeFormat('pt-BR', {
+          timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date());
+      }
+    });
     renderWorldClocks();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWorldClock);
+  } else {
+    initWorldClock();
   }
   setInterval(function() {
     if (!simTimeStr) renderWorldClocks();
