@@ -1071,7 +1071,7 @@
               <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="min-w-[120px] font-semibold strong-text">{{ d.day }}</div>
                 <div class="muted-text flex-1">{{ d.condition }}</div>
-                <div class="muted-text" title="Chance e volume de chuva">💧 {{ d.rain ?? 0 }}% ({{ d.rain_mm ?? 0 }}mm)</div>
+                <div class="muted-text" title="Chance e volume de chuva">💧 {{ d.rain if d.rain is defined and d.rain is not none else 0 }}% ({{ d.rain_mm if d.rain_mm is defined and d.rain_mm is not none else 0 }}mm)</div>
                 <div class="strong-text font-semibold">{{ d.min }}° / {{ d.max }}°C</div>
               </div>
             {% endfor %}
