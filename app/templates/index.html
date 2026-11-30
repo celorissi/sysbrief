@@ -603,7 +603,7 @@
                 <option value="Asia/Dubai|Dubai (UAE)">Dubai (UAE)</option>
                 <option value="UTC|UTC (Padrão)">UTC (Padrão)</option>
               </select>
-              <button type="button" onclick="addWorldClockZone()"
+              <button type="button" onclick="addWorldClockZone(this)"
                       class="px-2.5 py-1 rounded text-[11px] font-semibold strong-text cursor-pointer"
                       style="background-color: var(--bg); border: 1px solid var(--border);">+ Add</button>
             </div>
@@ -854,7 +854,7 @@
                 <option value="Asia/Dubai|Dubai (UAE)">Dubai (UAE)</option>
                 <option value="UTC|UTC (Padrão)">UTC (Padrão)</option>
               </select>
-              <button type="button" onclick="addWorldClockZone()"
+              <button type="button" onclick="addWorldClockZone(this)"
                       class="px-2.5 py-1 rounded text-[11px] font-semibold strong-text cursor-pointer"
                       style="background-color: var(--bg); border: 1px solid var(--border);">+ Add</button>
             </div>
@@ -2799,8 +2799,9 @@
     renderWorldClocks();
   };
 
-  window.addWorldClockZone = function() {
-    const sel = document.getElementById('wc-tz-select');
+  window.addWorldClockZone = function(btn) {
+    const panel = btn ? btn.closest('[id="world-clock-panel"], .panel') : null;
+    const sel = (panel && panel.querySelector('select')) || document.getElementById('wc-tz-select');
     if (!sel || !sel.value) return;
     const [tz, label] = sel.value.split('|');
     const zones = getZones();
