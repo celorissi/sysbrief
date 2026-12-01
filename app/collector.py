@@ -338,20 +338,27 @@ def fetch_single_location_weather(loc):
         "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max"
         "&forecast_days=15&timezone=America%2FSao_Paulo"
     )
+    endpoints = [
+        url,
+        url.replace("https://api.open-meteo.com/v1/forecast?", "https://api.open-meteo.com/v1/gfs?"),
+    ]
     r = None
     last_err = None
-    for attempt in range(2):
-        try:
-            resp = requests.get(url, timeout=8)
-            resp.raise_for_status()
-            payload = resp.json()
-            if payload.get("error") or not payload.get("current"):
-                raise RuntimeError(payload.get("reason", "Open-Meteo sem dados"))
-            r = payload
+    for ep in endpoints:
+        for attempt in range(2):
+            try:
+                resp = requests.get(ep, timeout=8)
+                resp.raise_for_status()
+                payload = resp.json()
+                if payload.get("error") or not payload.get("current"):
+                    raise RuntimeError(payload.get("reason", "Open-Meteo sem dados"))
+                r = payload
+                break
+            except Exception as e:
+                last_err = e
+                time.sleep(0.5)
+        if r is not None:
             break
-        except Exception as e:
-            last_err = e
-            time.sleep(0.6)
     if r is None:
         print(f"[WARN] Open-Meteo indisponivel para {loc.get('name')} ({last_err}), tentando met.no...")
         try:
