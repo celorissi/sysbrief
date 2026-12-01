@@ -152,6 +152,112 @@ def run_checks(items):
             out.append({"name": c["name"], "ok": False, "status": "DOWN", "ms": None})
     return out
 
+def _fetch_metno_fallback(loc):
+    lat = round(float(loc.get("lat", -23.5505)), 4)
+    lon = round(float(loc.get("lon", -46.6333)), 4)
+    url = f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={lat}&lon={lon}"
+    hdrs = {"User-Agent": "SysBriefHomelab/1.0 github.com/celorissi/sysbrief"}
+    resp = requests.get(url, headers=hdrs, timeout=10)
+    resp.raise_for_status()
+    data = resp.json()
+    series = data.get("properties", {}).get("timeseries", [])
+    if not series:
+        raise RuntimeError("met.no sem timeseries")
+
+    sym_map = {
+        "clearsky": "Céu Limpo",
+        "fair": "Predom. Limpo",
+        "partlycloudy": "Parc. Nublado",
+        "cloudy": "Nublado",
+        "fog": "Neblina",
+        "lightrain": "Chuva Fraca",
+        "rain": "Chuva",
+        "heavyrain": "Chuva Forte",
+        "lightrainshowers": "Pancadas Leves",
+        "rainshowers": "Pancadas",
+        "heavyrainshowers": "Pancadas Fortes",
+        "thunderstorm": "Trovoadas",
+        "rainandthunder": "Chuva e Trovoadas"
+    }
+
+    def map_sym(code):
+        base = (code or "").split("_")[0]
+        return sym_map.get(base, "Parc. Nublado")
+
+    now_details = series[0].get("data", {}).get("instant", {}).get("details", {})
+    now_next = series[0].get("data", {}).get("next_1_hours", {}) or series[0].get("data", {}).get("next_6_hours", {})
+    now_cond = map_sym(now_next.get("summary", {}).get("symbol_code", ""))
+
+    # Agrupa por data local (-03:00)
+    by_day = {}
+    bars = []
+    for idx, item in enumerate(series):
+        t_utc = datetime.strptime(item["time"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        t_sp = t_utc.astimezone(timezone(timedelta(hours=-3)))
+        d_key = t_sp.strftime("%Y-%m-%d")
+        inst = item.get("data", {}).get("instant", {}).get("details", {})
+        temp = inst.get("air_temperature")
+        wind = inst.get("wind_speed", 0) * 3.6
+        n1 = item.get("data", {}).get("next_1_hours") or {}
+        n6 = item.get("data", {}).get("next_6_hours") or {}
+        precip = (n1.get("details") or {}).get("precipitation_amount")
+        if precip is None:
+            precip = (n6.get("details") or {}).get("precipitation_amount", 0.0)
+        sym = (n1.get("summary") or {}).get("symbol_code") or (n6.get("summary") or {}).get("symbol_code") or ""
+
+        if idx < 24 and idx % 2 == 0 and temp is not None:
+            bars.append(round(temp))
+
+        bucket = by_day.setdefault(d_key, {"temps": [], "winds": [], "precip": 0.0, "syms": []})
+        if temp is not None:
+            bucket["temps"].append(temp)
+        bucket["winds"].append(wind)
+        bucket["precip"] += float(precip or 0.0)
+        if sym:
+            bucket["syms"].append(sym)
+
+    weekdays_pt = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
+    forecast_days = []
+    for i, (d_str, b) in enumerate(sorted(by_day.items())[:15]):
+        if not b["temps"]:
+            continue
+        dt_obj = datetime.strptime(d_str, "%Y-%m-%d")
+        day_label = f"Hoje ({dt_obj.strftime('%d/%m')})" if i == 0 else f"{weekdays_pt[dt_obj.weekday()]} ({dt_obj.strftime('%d/%m')})"
+        mid_sym = b["syms"][len(b["syms"]) // 2] if b["syms"] else ""
+        rain_mm = round(b["precip"], 1)
+        rain_prob = min(95, int(rain_mm * 15)) if rain_mm > 0 else 5
+        forecast_days.append({
+            "day": day_label,
+            "condition": map_sym(mid_sym),
+            "min": round(min(b["temps"])),
+            "max": round(max(b["temps"])),
+            "rain": rain_prob,
+            "rain_mm": rain_mm,
+            "wind": round(max(b["winds"])) if b["winds"] else 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+        })
+
+    if len(bars) < 12:
+        t_cur = round(now_details.get("air_temperature", 23))
+        bars = (bars + [t_cur] * 12)[:12]
+
+    t_val = round(now_details.get("air_temperature", 23))
+    return {
+        "id": loc.get("id", "sp"),
+        "city": loc.get("name", "São Paulo, SP"),
+        "temp": t_val,
+        "feels_like": t_val,
+        "humidity": int(round(now_details.get("relative_humidity", 65))),
+        "wind": round(float(now_details.get("wind_speed", 3)) * 3.6),
+        "condition": now_cond,
+        "bars": bars,
+        "rain_prob": forecast_days[0]["rain"] if forecast_days else 0,
+        "rain_mm": forecast_days[0]["rain_mm"] if forecast_days else 0.0,
+        "daily": forecast_days
+    }
+
 def _fetch_wttr_fallback(loc):
     lat = loc.get("lat", -23.5505)
     lon = loc.get("lon", -46.6333)
@@ -247,8 +353,12 @@ def fetch_single_location_weather(loc):
             last_err = e
             time.sleep(0.6)
     if r is None:
-        print(f"[WARN] Open-Meteo indisponivel para {loc.get('name')} ({last_err}), usando fallback wttr.in")
-        return _fetch_wttr_fallback(loc)
+        print(f"[WARN] Open-Meteo indisponivel para {loc.get('name')} ({last_err}), tentando met.no...")
+        try:
+            return _fetch_metno_fallback(loc)
+        except Exception as e_met:
+            print(f"[WARN] met.no falhou para {loc.get('name')} ({e_met}), usando wttr.in")
+            return _fetch_wttr_fallback(loc)
     cur = r.get("current", {})
     code = cur.get("weather_code", 0)
     desc_map = {
