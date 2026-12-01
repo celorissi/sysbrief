@@ -152,6 +152,76 @@ def run_checks(items):
             out.append({"name": c["name"], "ok": False, "status": "DOWN", "ms": None})
     return out
 
+def _fetch_wttr_fallback(loc):
+    lat = loc.get("lat", -23.5505)
+    lon = loc.get("lon", -46.6333)
+    url = f"https://wttr.in/{lat},{lon}?format=j1&lang=pt"
+    resp = requests.get(url, headers=HEADERS, timeout=10)
+    resp.raise_for_status()
+    data = resp.json()
+    cur = (data.get("current_condition") or [{}])[0]
+    if not cur:
+        raise RuntimeError("wttr.in sem current_condition")
+    desc_pt = ""
+    if cur.get("lang_pt"):
+        desc_pt = cur["lang_pt"][0].get("value", "")
+    if not desc_pt and cur.get("weatherDesc"):
+        desc_pt = cur["weatherDesc"][0].get("value", "Nublado")
+
+    weekdays_pt = ["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"]
+    forecast_days = []
+    bars = []
+    for i, day_obj in enumerate(data.get("weather") or []):
+        d_str = day_obj.get("date", "")
+        try:
+            dt_obj = datetime.strptime(d_str, "%Y-%m-%d")
+            day_label = f"Hoje ({dt_obj.strftime('%d/%m')})" if i == 0 else f"{weekdays_pt[dt_obj.weekday()]} ({dt_obj.strftime('%d/%m')})"
+        except Exception:
+            day_label = d_str
+        hourly = day_obj.get("hourly") or []
+        if i == 0 and hourly:
+            bars = [int(float(h.get("tempC", 22))) for h in hourly]
+        mid_h = hourly[len(hourly)//2] if hourly else {}
+        h_desc = ""
+        if mid_h.get("lang_pt"):
+            h_desc = mid_h["lang_pt"][0].get("value", "")
+        if not h_desc and mid_h.get("weatherDesc"):
+            h_desc = mid_h["weatherDesc"][0].get("value", "Parc. Nublado")
+        rain_prob = max([int(float(h.get("chanceofrain", 0))) for h in hourly] or [0])
+        rain_mm = round(sum([float(h.get("precipMM", 0.0)) for h in hourly]), 1)
+        wind_max = max([int(float(h.get("windspeedKmph", 10))) for h in hourly] or [10])
+        astro = (day_obj.get("astronomy") or [{}])[0]
+        forecast_days.append({
+            "day": day_label,
+            "condition": h_desc or desc_pt or "Parc. Nublado",
+            "min": int(float(day_obj.get("mintempC", 18))),
+            "max": int(float(day_obj.get("maxtempC", 26))),
+            "rain": rain_prob,
+            "rain_mm": rain_mm,
+            "wind": wind_max,
+            "uv": float(day_obj.get("uvIndex", 0) or 0),
+            "sunrise": astro.get("sunrise", "--:--"),
+            "sunset": astro.get("sunset", "--:--")
+        })
+
+    if not bars:
+        t_cur = int(float(cur.get("temp_C", 22)))
+        bars = [t_cur] * 12
+
+    return {
+        "id": loc.get("id", "sp"),
+        "city": loc.get("name", "São Paulo, SP"),
+        "temp": int(float(cur.get("temp_C", 22))),
+        "feels_like": int(float(cur.get("FeelsLikeC", cur.get("temp_C", 22)))),
+        "humidity": int(float(cur.get("humidity", 60))),
+        "wind": int(float(cur.get("windspeedKmph", 10))),
+        "condition": desc_pt or "Parc. Nublado",
+        "bars": bars,
+        "rain_prob": forecast_days[0]["rain"] if forecast_days else 0,
+        "rain_mm": forecast_days[0]["rain_mm"] if forecast_days else 0.0,
+        "daily": forecast_days
+    }
+
 def fetch_single_location_weather(loc):
     lat = loc.get("lat", -23.5505)
     lon = loc.get("lon", -46.6333)
@@ -162,7 +232,23 @@ def fetch_single_location_weather(loc):
         "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max"
         "&forecast_days=15&timezone=America%2FSao_Paulo"
     )
-    r = requests.get(url, timeout=10).json()
+    r = None
+    last_err = None
+    for attempt in range(2):
+        try:
+            resp = requests.get(url, timeout=8)
+            resp.raise_for_status()
+            payload = resp.json()
+            if payload.get("error") or not payload.get("current"):
+                raise RuntimeError(payload.get("reason", "Open-Meteo sem dados"))
+            r = payload
+            break
+        except Exception as e:
+            last_err = e
+            time.sleep(0.6)
+    if r is None:
+        print(f"[WARN] Open-Meteo indisponivel para {loc.get('name')} ({last_err}), usando fallback wttr.in")
+        return _fetch_wttr_fallback(loc)
     cur = r.get("current", {})
     code = cur.get("weather_code", 0)
     desc_map = {
@@ -231,11 +317,22 @@ def fetch_single_location_weather(loc):
 def fetch_weather(cfg, locations=None):
     locs = locations or [{"id": "sp", "name": cfg.get("city", "São Paulo, SP"), "lat": cfg.get("lat", -23.5505), "lon": cfg.get("lon", -46.6333)}]
     by_id = {}
+    prev_regions = {}
+    try:
+        cache_file = os.path.join(os.path.dirname(CONFIG_PATH), "..", "data", "cache.json")
+        if os.path.exists(cache_file):
+            with open(cache_file, "r", encoding="utf-8") as cf:
+                prev_regions = (json.load(cf).get("weather") or {}).get("regions") or {}
+    except Exception:
+        prev_regions = {}
+
     for loc in locs:
         try:
             by_id[loc["id"]] = fetch_single_location_weather(loc)
         except Exception as e:
             print(f"[WARN] Weather {loc.get('name')}: {e}")
+            if loc["id"] in prev_regions and prev_regions[loc["id"]].get("daily"):
+                by_id[loc["id"]] = prev_regions[loc["id"]]
     if "sp" not in by_id:
         try:
             by_id["sp"] = fetch_single_location_weather({"id": "sp", "name": "São Paulo, SP", "lat": -23.5505, "lon": -46.6333})
