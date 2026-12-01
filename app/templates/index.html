@@ -1105,13 +1105,21 @@
 
             <div class="pt-2 border-t space-y-2 text-xs" style="border-color: var(--border);">
               <div class="sec-title mb-1">COMPARATIVO RAPIDO</div>
-              {% for rid, rinfo in (data.weather.regions or {}).items() %}
-                <button onclick="changeWeatherRegion('{{ rid }}')"
-                        class="w-full flex items-center justify-between py-1 px-1.5 rounded hover:opacity-80 cursor-pointer text-left"
-                        style="background-color: var(--bg);">
-                  <span class="truncate">{{ rinfo.city }}</span>
-                  <span class="strong-text font-semibold shrink-0 ml-2">{{ rinfo.temp }}°C</span>
-                </button>
+              {% set regions_dict = data.weather.regions or {} %}
+              {% for rid, rinfo in regions_dict.items() %}
+                <div class="w-full flex items-center justify-between py-1 px-1.5 rounded"
+                     style="background-color: var(--bg);">
+                  <button onclick="changeWeatherRegion('{{ rid }}')"
+                          class="flex-1 flex items-center justify-between hover:opacity-80 cursor-pointer text-left min-w-0">
+                    <span class="truncate">{{ rinfo.city }}</span>
+                    <span class="strong-text font-semibold shrink-0 ml-2">{{ rinfo.temp }}°C</span>
+                  </button>
+                  {% if regions_dict|length > 1 %}
+                    <button onclick="deleteWeatherLocation('{{ rid }}', '{{ rinfo.city }}')"
+                            title="Remover cidade"
+                            class="ml-2 px-1.5 text-xs opacity-60 hover:opacity-100 hover:text-red-400 cursor-pointer shrink-0">×</button>
+                  {% endif %}
+                </div>
               {% endfor %}
             </div>
           </div>
@@ -1609,55 +1617,48 @@
       const inp = document.getElementById('weather-city-input');
       const query = (inp?.value || '').trim();
       if (!query) return;
+      const btn = inp?.nextElementSibling;
+      if (btn) { btn.disabled = true; btn.textContent = '...'; }
       try {
-        const geo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=pt&format=json`).then(r => r.json());
-        if (!geo.results || !geo.results.length) {
-          alert('Cidade não encontrada.');
+        const res = await fetch('/api/weather/locations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Erro ao adicionar cidade.');
           return;
         }
-        const place = geo.results[0];
-        const label = `${place.name}${place.admin1 ? ', ' + place.admin1 : ''}`;
-        const fUrl = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&forecast_days=15&timezone=America%2FSao_Paulo`;
-        const w = await fetch(fUrl).then(r => r.json());
-        const descMap = {0:"Céu Limpo",1:"Predom. Limpo",2:"Parc. Nublado",3:"Nublado",45:"Neblina",51:"Garoa Leve",53:"Garoa",61:"Chuva Leve",63:"Chuva",80:"Pancadas",95:"Trovoadas"};
-        const weekdays = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
-        const daily = (w.daily?.time || []).map((d, i) => {
-          const dt = new Date(d + 'T12:00:00');
-          return {
-            day: i === 0 ? `Hoje (${d.slice(8,10)}/${d.slice(5,7)})` : `${weekdays[dt.getDay()]} (${d.slice(8,10)}/${d.slice(5,7)})`,
-            condition: descMap[w.daily.weather_code[i]] || 'Nublado',
-            min: Math.round(w.daily.temperature_2m_min[i]),
-            max: Math.round(w.daily.temperature_2m_max[i]),
-            rain: w.daily.precipitation_probability_max?.[i] || 0,
-            rain_mm: Number(w.daily.precipitation_sum?.[i] || 0).toFixed(1),
-            wind: Math.round(w.daily.wind_speed_10m_max?.[i] || 0),
-            uv: Number(w.daily.uv_index_max?.[i] || 0).toFixed(1),
-            sunrise: (w.daily.sunrise?.[i] || '').split('T')[1] || '--:--',
-            sunset: (w.daily.sunset?.[i] || '').split('T')[1] || '--:--'
-          };
-        });
-        const id = 'custom_' + place.id;
-        const entry = {
-          id,
-          city: label,
-          temp: Math.round(w.current.temperature_2m),
-          feels_like: Math.round(w.current.apparent_temperature),
-          humidity: Math.round(w.current.relative_humidity_2m || 60),
-          wind: Math.round(w.current.wind_speed_10m || 10),
-          condition: descMap[w.current.weather_code] || 'Nublado',
-          bars: (w.hourly?.temperature_2m || []).slice(0, 24).filter((_, idx) => idx % 2 === 0).map(Math.round),
-          daily
-        };
-        const customs = getCustomCities();
-        customs[id] = entry;
-        localStorage.setItem(CUSTOM_CITIES_KEY, JSON.stringify(customs));
-        syncCustomOptions();
-        currentRegionId = id;
-        localStorage.setItem(WEATHER_PREF_KEY, JSON.stringify({ region: currentRegionId, days: weatherDaysCount }));
-        renderWeatherWidget();
-        inp.value = '';
+        localStorage.setItem(WEATHER_PREF_KEY, JSON.stringify({ region: data.id, days: weatherDaysCount }));
+        window.location.href = '/?tab=clima';
       } catch (e) {
-        alert('Erro ao buscar previsão da cidade.');
+        alert('Erro de comunicação ao adicionar cidade.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'OK'; }
+      }
+    }
+
+    async function deleteWeatherLocation(locId, cityName) {
+      if (!confirm(`Remover "${cityName}" das cidades monitoradas?`)) return;
+      try {
+        const res = await fetch(`/api/weather/locations/${encodeURIComponent(locId)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'Não foi possível remover a cidade.');
+          return;
+        }
+        const customs = getCustomCities();
+        if (customs[locId]) {
+          delete customs[locId];
+          localStorage.setItem(CUSTOM_CITIES_KEY, JSON.stringify(customs));
+        }
+        if (currentRegionId === locId) {
+          localStorage.removeItem(WEATHER_PREF_KEY);
+        }
+        window.location.href = '/?tab=clima';
+      } catch (e) {
+        alert('Erro ao remover cidade.');
       }
     }
 

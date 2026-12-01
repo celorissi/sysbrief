@@ -55,6 +55,104 @@ def favicon_ico():
 def api_cache():
     return jsonify(load_cache())
 
+
+@app.route("/api/weather/locations", methods=["POST"])
+def api_add_weather_location():
+    import re, requests
+    from collector import CONFIG_PATH, fetch_single_location_weather
+
+    payload = request.get_json(silent=True) or {}
+    query = (payload.get("query") or "").strip()
+    if not query:
+        return jsonify({"error": "Informe o nome da cidade."}), 400
+
+    try:
+        geo = requests.get(
+            "https://geocoding-api.open-meteo.com/v1/search",
+            params={"name": query, "count": 1, "language": "pt", "format": "json"},
+            timeout=8,
+        ).json()
+    except Exception as e:
+        return jsonify({"error": f"Falha ao buscar coordenadas: {e}"}), 502
+
+    results = geo.get("results") or []
+    if not results:
+        return jsonify({"error": "Cidade não encontrada."}), 404
+
+    place = results[0]
+    label = f"{place['name']}{', ' + place['admin1'] if place.get('admin1') else ''}"
+    slug = re.sub(r"[^a-z0-9]+", "_", place["name"].lower()).strip("_") or "city"
+    loc_id = f"{slug}_{place['id']}"
+    loc_obj = {
+        "id": loc_id,
+        "name": label,
+        "lat": place["latitude"],
+        "lon": place["longitude"],
+    }
+
+    try:
+        weather_entry = fetch_single_location_weather(loc_obj)
+    except Exception as e:
+        return jsonify({"error": f"Não foi possível obter clima para {label}: {e}"}), 502
+
+    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+        cfg_data = json.load(f)
+
+    locs = cfg_data.get("weather_locations") or []
+    if not any(x.get("id") == loc_id for x in locs):
+        locs.append(loc_obj)
+        cfg_data["weather_locations"] = locs
+        tmp_cfg = f"{CONFIG_PATH}.{os.getpid()}.tmp"
+        with open(tmp_cfg, "w", encoding="utf-8") as f:
+            json.dump(cfg_data, f, ensure_ascii=False, indent=2)
+        os.replace(tmp_cfg, CONFIG_PATH)
+
+    cache_data = load_cache()
+    w_block = cache_data.setdefault("weather", {})
+    regions = w_block.setdefault("regions", {})
+    regions[loc_id] = weather_entry
+    tmp_cache = f"{CACHE_PATH}.{os.getpid()}.tmp"
+    with open(tmp_cache, "w", encoding="utf-8") as f:
+        json.dump(cache_data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_cache, CACHE_PATH)
+
+    return jsonify({"status": "ok", "id": loc_id, "location": loc_obj, "weather": weather_entry})
+
+
+@app.route("/api/weather/locations/<loc_id>", methods=["DELETE"])
+def api_delete_weather_location(loc_id):
+    from collector import CONFIG_PATH
+
+    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+        cfg_data = json.load(f)
+
+    locs = cfg_data.get("weather_locations") or []
+    if len(locs) <= 1:
+        return jsonify({"error": "Mantenha pelo menos uma cidade cadastrada."}), 400
+
+    new_locs = [x for x in locs if x.get("id") != loc_id]
+    cfg_data["weather_locations"] = new_locs
+    tmp_cfg = f"{CONFIG_PATH}.{os.getpid()}.tmp"
+    with open(tmp_cfg, "w", encoding="utf-8") as f:
+        json.dump(cfg_data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_cfg, CONFIG_PATH)
+
+    cache_data = load_cache()
+    w_block = cache_data.get("weather") or {}
+    regions = w_block.get("regions") or {}
+    regions.pop(loc_id, None)
+
+    if w_block.get("id") == loc_id and regions:
+        first_region = next(iter(regions.values()))
+        cache_data["weather"] = {**first_region, "regions": regions}
+
+    tmp_cache = f"{CACHE_PATH}.{os.getpid()}.tmp"
+    with open(tmp_cache, "w", encoding="utf-8") as f:
+        json.dump(cache_data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp_cache, CACHE_PATH)
+
+    return jsonify({"status": "ok", "remaining": len(new_locs)})
+
 @app.route("/api/refresh", methods=["POST"])
 def api_refresh():
     collect_all()

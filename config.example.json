@@ -1,0 +1,448 @@
+{
+  "weather": {
+    "city": "São Paulo, Brazil",
+    "lat": -23.5505,
+    "lon": -46.6333
+  },
+  "inicio": {
+    "quick_nav": {
+      "Operacao & Monitoramento": [
+        {
+          "name": "NOC & Incidentes Globais",
+          "url": "/?tab=noc"
+        },
+        {
+          "name": "Vagas Tech (Redes, NetOps & Cloud)",
+          "url": "/?tab=jobs"
+        }
+      ],
+      "Leitura & Mercados": [
+        {
+          "name": "Tech & IA",
+          "url": "/?tab=tech"
+        },
+        {
+          "name": "Mundo & Geopolitica",
+          "url": "/?tab=mundo"
+        },
+        {
+          "name": "Financas & Mercados",
+          "url": "/?tab=financas"
+        }
+      ]
+    },
+    "services": [
+      {
+        "name": "SysBrief Portal",
+        "url": "http://127.0.0.1:8090/api/cache"
+      },
+      {
+        "name": "Google Cloud (GCP)",
+        "url": "https://status.cloud.google.com"
+      },
+      {
+        "name": "Cloudflare Status",
+        "url": "https://www.cloudflarestatus.com"
+      },
+      {
+        "name": "GitHub Status",
+        "url": "https://www.githubstatus.com"
+      }
+    ],
+    "latency_checks": [
+      {
+        "name": "AWS Health",
+        "url": "https://health.aws.amazon.com"
+      },
+      {
+        "name": "Cloudflare Status",
+        "url": "https://www.cloudflarestatus.com"
+      },
+      {
+        "name": "GitHub Status",
+        "url": "https://www.githubstatus.com"
+      },
+      {
+        "name": "Google Cloud (GCP)",
+        "url": "https://status.cloud.google.com"
+      },
+      {
+        "name": "Microsoft Azure",
+        "url": "https://azure.status.microsoft"
+      },
+      {
+        "name": "Oracle Cloud (OCI)",
+        "url": "https://ocistatus.oraclecloud.com"
+      },
+      {
+        "name": "Cloudflare DNS (1.1.1.1)",
+        "url": "https://1.1.1.1"
+      },
+      {
+        "name": "Google DNS (8.8.8.8)",
+        "url": "https://dns.google"
+      },
+      {
+        "name": "Registro.br (IX.br SP)",
+        "url": "https://registro.br"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com"
+      },
+      {
+        "name": "SysBrief API",
+        "url": "http://127.0.0.1:8090/api/cache"
+      }
+    ],
+    "giro_rapido": [
+      {
+        "name": "G1 Destaques",
+        "url": "https://g1.globo.com/rss/g1/"
+      }
+    ]
+  },
+  "noc": {
+    "incident_feeds": [
+      {
+        "name": "Google Cloud",
+        "url": "https://status.cloud.google.com/en/feed.atom"
+      },
+      {
+        "name": "Cloudflare",
+        "url": "https://www.cloudflarestatus.com/history.rss"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://www.githubstatus.com/history.rss"
+      },
+      {
+        "name": "OpenAI",
+        "url": "https://status.openai.com/history.rss"
+      },
+      {
+        "name": "Discord",
+        "url": "https://discordstatus.com/history.rss"
+      }
+    ],
+    "security_feeds": [
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/feed/"
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://feeds.feedburner.com/TheHackersNews"
+      },
+      {
+        "name": "CISA Advisories",
+        "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+      },
+      {
+        "name": "Krebs on Security",
+        "url": "https://krebsonsecurity.com/feed/"
+      }
+    ],
+    "provider_checks": [
+      {
+        "name": "Cloudflare Status",
+        "url": "https://www.cloudflarestatus.com"
+      },
+      {
+        "name": "Google Cloud Status",
+        "url": "https://status.cloud.google.com"
+      },
+      {
+        "name": "GitHub Status",
+        "url": "https://www.githubstatus.com"
+      },
+      {
+        "name": "OpenAI Status",
+        "url": "https://status.openai.com"
+      }
+    ],
+    "diag_links": {
+      "Quedas, Rotas & BGP": [
+        {
+          "name": "DownDetector Brasil",
+          "url": "https://downdetector.com.br/"
+        },
+        {
+          "name": "ThousandEyes Outage Map",
+          "url": "https://www.thousandeyes.com/outages/"
+        },
+        {
+          "name": "Cloudflare Radar",
+          "url": "https://radar.cloudflare.com/"
+        },
+        {
+          "name": "Hurricane Electric BGP Toolkit",
+          "url": "https://bgp.he.net/"
+        },
+        {
+          "name": "IX.br Trafego Sao Paulo",
+          "url": "https://ix.br/trafego/agregado/sp"
+        }
+      ],
+      "Status Pages Oficiais": [
+        {
+          "name": "Google Cloud (GCP)",
+          "url": "https://status.cloud.google.com/"
+        },
+        {
+          "name": "Microsoft Azure",
+          "url": "https://azure.status.microsoft/"
+        },
+        {
+          "name": "AWS Health Dashboard",
+          "url": "https://health.aws.amazon.com/health/status"
+        },
+        {
+          "name": "Cloudflare Status",
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        {
+          "name": "Fortinet PSIRT",
+          "url": "https://www.fortiguard.com/psirt"
+        }
+      ]
+    }
+  },
+  "tech": {
+    "comunidade": [
+      {
+        "name": "TabNews",
+        "url": "https://www.tabnews.com.br/recentes/rss"
+      }
+    ],
+    "brasil": [
+      {
+        "name": "Canaltech",
+        "url": "https://canaltech.com.br/rss/"
+      },
+      {
+        "name": "Tecnoblog",
+        "url": "https://tecnoblog.net/feed/"
+      }
+    ],
+    "ia_cloud": [
+      {
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/index"
+      },
+      {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/rss/index.xml"
+      }
+    ],
+    "hacker_news": [
+      {
+        "name": "Hacker News",
+        "url": "https://hnrss.org/frontpage"
+      }
+    ]
+  },
+  "mundo": {
+    "politica_br": [
+      {
+        "name": "G1 Politica",
+        "url": "https://g1.globo.com/rss/g1/politica/"
+      },
+      {
+        "name": "Poder360",
+        "url": "https://www.poder360.com.br/feed/"
+      }
+    ],
+    "internacional": [
+      {
+        "name": "DW Brasil",
+        "url": "https://rss.dw.com/xml/rss-br-all"
+      },
+      {
+        "name": "BBC World",
+        "url": "http://feeds.bbci.co.uk/news/world/rss.xml"
+      },
+      {
+        "name": "G1 Mundo",
+        "url": "https://g1.globo.com/rss/g1/mundo/"
+      }
+    ],
+    "defesa_geo": [
+      {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/xml/rss/all.xml"
+      },
+      {
+        "name": "Breaking Defense",
+        "url": "https://breakingdefense.com/feed/"
+      }
+    ],
+    "fontes_estrategicas": [
+      {
+        "name": "Reuters World",
+        "url": "https://www.reuters.com/world/"
+      },
+      {
+        "name": "Foreign Affairs",
+        "url": "https://www.foreignaffairs.com/"
+      },
+      {
+        "name": "Council on Foreign Relations",
+        "url": "https://www.cfr.org/"
+      }
+    ]
+  },
+  "financas": {
+    "markets": [
+      {
+        "symbol": "USDBRL=X",
+        "label": "Dolar / Real"
+      },
+      {
+        "symbol": "EURBRL=X",
+        "label": "Euro / Real"
+      },
+      {
+        "symbol": "^BVSP",
+        "label": "Ibovespa"
+      },
+      {
+        "symbol": "^GSPC",
+        "label": "S&P 500"
+      },
+      {
+        "symbol": "BTC-USD",
+        "label": "Bitcoin (USD)"
+      },
+      {
+        "symbol": "ETH-USD",
+        "label": "Ethereum (USD)"
+      },
+      {
+        "symbol": "SOL-USD",
+        "label": "Solana (USD)"
+      }
+    ],
+    "economia_br": [
+      {
+        "name": "InfoMoney",
+        "url": "https://www.infomoney.com.br/feed/"
+      },
+      {
+        "name": "G1 Economia",
+        "url": "https://g1.globo.com/rss/g1/economia/"
+      },
+      {
+        "name": "Valor Investe",
+        "url": "https://valorinveste.globo.com/rss/valorinveste/"
+      }
+    ],
+    "cripto": [
+      {
+        "name": "Livecoins",
+        "url": "https://livecoins.com.br/feed/"
+      },
+      {
+        "name": "CoinDesk",
+        "url": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+      }
+    ],
+    "globais": [
+      {
+        "name": "CNBC Finance",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+      }
+    ]
+  },
+  "jobs": {
+    "oportunidades_br": [
+      {
+        "name": "Programathor - Infra & DevOps",
+        "url": "https://programathor.com.br/jobs.rss"
+      },
+      {
+        "name": "Remotive - DevOps & Sysadmin",
+        "url": "https://remotive.com/remote-jobs/feed/devops"
+      }
+    ],
+    "remoto_intl": [
+      {
+        "name": "RemoteOK - API Oficial",
+        "url": "https://remoteok.com/api",
+        "type": "remoteok_json"
+      },
+      {
+        "name": "Jobicy - DevOps & Cloud",
+        "url": "https://jobicy.com/feed/newjobs?category=devops"
+      },
+      {
+        "name": "We Work Remotely - DevOps/Sysadmin",
+        "url": "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss"
+      }
+    ],
+    "buscas_diretas": {
+      "Sao Paulo (Hibrido / Presencial)": [
+        {
+          "name": "LinkedIn - Especialista / Sr Redes & Firewall (SP)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Especialista%20Redes%20OR%20Fortinet%20OR%20Cisco&location=S%C3%A3o%20Paulo"
+        },
+        {
+          "name": "LinkedIn - Cloud Architect / Network Security (SP)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Cloud%20Architect%20OR%20Network%20Security&location=S%C3%A3o%20Paulo"
+        },
+        {
+          "name": "LinkedIn - NetOps / Automacao de Redes (SP)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=NetOps%20OR%20Automacao%20Redes%20OR%20Terraform&location=S%C3%A3o%20Paulo"
+        }
+      ],
+      "Brasil & LATAM (Remoto)": [
+        {
+          "name": "LinkedIn - Especialista Redes & Cloud (Remoto BR)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Redes%20Cloud%20OR%20Infraestrutura%20Senior&location=Brasil&f_WT=2"
+        },
+        {
+          "name": "LinkedIn - Network Engineer / NetOps (LATAM)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Network%20Engineer%20OR%20NetOps%20OR%20DevNetOps&f_WT=2"
+        },
+        {
+          "name": "Gupy - Redes, Cloud & Seguranca",
+          "url": "https://portal.gupy.io/job-search/term=redes%20cloud"
+        },
+        {
+          "name": "Programathor - DevOps & Infraestrutura",
+          "url": "https://programathor.com.br/jobs-devops"
+        }
+      ]
+    },
+    "portais_complementares": [
+      {
+        "name": "GeekHunter (Especialistas)",
+        "url": "https://www.geekhunter.com.br/"
+      },
+      {
+        "name": "Revelo (Tech Senior)",
+        "url": "https://www.revelo.com.br/"
+      },
+      {
+        "name": "Wellfound (Startups Remoto)",
+        "url": "https://wellfound.com/role/r/devops-engineer"
+      },
+      {
+        "name": "We Work Remotely (DevOps)",
+        "url": "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs"
+      },
+      {
+        "name": "RemoteOK (Network & Cloud)",
+        "url": "https://remoteok.com/remote-network-jobs"
+      }
+    ]
+  },
+  "weather_locations": [
+    {
+      "id": "sp",
+      "name": "São Paulo, SP",
+      "lat": -23.5505,
+      "lon": -46.6333
+    }
+  ]
+}

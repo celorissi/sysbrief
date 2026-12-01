@@ -443,24 +443,6 @@
       "name": "São Paulo, SP",
       "lat": -23.5505,
       "lon": -46.6333
-    },
-    {
-      "id": "interior",
-      "name": "Campinas, SP",
-      "lat": -22.9056,
-      "lon": -47.0608
-    },
-    {
-      "id": "litoral",
-      "name": "Santos, SP",
-      "lat": -23.9608,
-      "lon": -46.3336
-    },
-    {
-      "id": "osasco",
-      "name": "Osasco / Melicidade",
-      "lat": -23.5329,
-      "lon": -46.7915
     }
   ]
 }
