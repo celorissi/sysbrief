@@ -1115,7 +1115,10 @@
                     <span class="strong-text font-semibold shrink-0 ml-2">{{ rinfo.temp }}°C</span>
                   </button>
                   {% if regions_dict|length > 1 %}
-                    <button onclick="deleteWeatherLocation('{{ rid }}', '{{ rinfo.city }}')"
+                    <button type="button"
+                            data-loc-id="{{ rid }}"
+                            data-city-name="{{ rinfo.city | e }}"
+                            onclick="deleteWeatherLocation(this.dataset.locId, this.dataset.cityName)"
                             title="Remover cidade"
                             class="ml-2 px-1.5 text-xs opacity-60 hover:opacity-100 hover:text-red-400 cursor-pointer shrink-0">×</button>
                   {% endif %}

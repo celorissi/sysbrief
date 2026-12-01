@@ -66,16 +66,32 @@ def api_add_weather_location():
     if not query:
         return jsonify({"error": "Informe o nome da cidade."}), 400
 
-    try:
-        geo = requests.get(
-            "https://geocoding-api.open-meteo.com/v1/search",
-            params={"name": query, "count": 1, "language": "pt", "format": "json"},
-            timeout=8,
-        ).json()
-    except Exception as e:
-        return jsonify({"error": f"Falha ao buscar coordenadas: {e}"}), 502
+    results = []
+    for lang in ("pt", "en"):
+        try:
+            geo = requests.get(
+                "https://geocoding-api.open-meteo.com/v1/search",
+                params={"name": query, "count": 3, "language": lang, "format": "json"},
+                timeout=8,
+            ).json()
+            if geo.get("results"):
+                results = geo["results"]
+                break
+        except Exception:
+            continue
 
-    results = geo.get("results") or []
+    if not results and "," in query:
+        city_only = query.split(",")[0].strip()
+        try:
+            geo = requests.get(
+                "https://geocoding-api.open-meteo.com/v1/search",
+                params={"name": city_only, "count": 3, "language": "en", "format": "json"},
+                timeout=8,
+            ).json()
+            results = geo.get("results") or []
+        except Exception:
+            pass
+
     if not results:
         return jsonify({"error": "Cidade não encontrada."}), 404
 
@@ -130,7 +146,7 @@ def api_delete_weather_location(loc_id):
     if len(locs) <= 1:
         return jsonify({"error": "Mantenha pelo menos uma cidade cadastrada."}), 400
 
-    new_locs = [x for x in locs if x.get("id") != loc_id]
+    new_locs = [x for x in locs if x.get("id") != loc_id and not str(x.get("id", "")).endswith(f"_{loc_id}") and f"_{loc_id}" not in str(x.get("id", ""))]
     cfg_data["weather_locations"] = new_locs
     tmp_cfg = f"{CONFIG_PATH}.{os.getpid()}.tmp"
     with open(tmp_cfg, "w", encoding="utf-8") as f:
