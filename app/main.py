@@ -9,10 +9,19 @@ from collector import CACHE_PATH, collect_all
 app = Flask(__name__)
 
 def load_cache():
+    import time
     if not os.path.exists(CACHE_PATH):
         collect_all()
-    with open(CACHE_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    for _ in range(5):
+        try:
+            with open(CACHE_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and data.get("weather"):
+                return data
+        except Exception:
+            pass
+        time.sleep(0.15)
+    return collect_all()
 
 @app.route("/")
 def index():

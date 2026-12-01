@@ -1,1 +1,2694 @@
-null
+{
+  "updated_at": "01/12/2026 11:12:32",
+  "english_tip": {
+    "today": {
+      "term": "Bring up / Spin up",
+      "category": "interviews",
+      "type": "Phrasal Verbs · Entrevistas & Reuniões",
+      "meaning": "Bring up é subir/ativar um link, interface ou serviço; spin up é provisionar rápido (VM, lab, ambiente).",
+      "trap": "Muito natural no dia a dia de redes, labs e cloud.",
+      "example": "I spun up a lab topology to reproduce the routing behavior before changing production."
+    },
+    "all": [
+      {
+        "term": "Pinpoint the root cause",
+        "category": "incidents",
+        "type": "Verb Phrase · Incidentes & NOC",
+        "meaning": "Identificar com precisão a causa raiz de um incidente ou falha.",
+        "trap": "Evite traduzir literalmente 'pinpoint' como 'alfinetar'; em contexto técnico significa 'localizar/precisar com exatidão'.",
+        "example": "We isolated the BGP flap and pinpointed the root cause to a faulty optic on the core switch."
+      },
+      {
+        "term": "Rule out",
+        "category": "incidents",
+        "type": "Phrasal Verb · Incidentes & NOC",
+        "meaning": "Descartar uma hipótese ou possibilidade durante uma investigação.",
+        "trap": "Muito usado em bridge/call técnica quando você elimina uma camada ou causa suspeita.",
+        "example": "Packet captures helped us rule out packet loss on the Dedicated Interconnect link."
+      },
+      {
+        "term": "Narrow down",
+        "category": "incidents",
+        "type": "Phrasal Verb · Incidentes & NOC",
+        "meaning": "Restringir ou afunilar as possíveis causas de um problema.",
+        "trap": "Diferente de 'rule out' (descartar), 'narrow down' é afunilar até chegar no culpado.",
+        "example": "Checking the flow logs narrowed the issue down to an asymmetric routing path."
+      },
+      {
+        "term": "Mitigate vs. Remediate",
+        "category": "incidents",
+        "type": "Security & Blue Team · Incidentes & NOC",
+        "meaning": "Mitigar é conter o impacto imediato; remediar é corrigir a falha na raiz.",
+        "trap": "Em post-mortem e incident response, mostrar que você mitigou rápido e depois remediou conta muito.",
+        "example": "Cloud Armor mitigated the DDoS spike immediately while we remediated the exposed endpoint."
+      },
+      {
+        "term": "Blast radius",
+        "category": "cloud",
+        "type": "Noun · Cloud & NetOps",
+        "meaning": "Raio de impacto; o quanto de uma arquitetura é afetado se algo falhar.",
+        "trap": "É uma das expressões mais comuns em design review de rede, VPC, firewall e cloud.",
+        "example": "Segmenting the VPCs reduces the blast radius if a firewall rule misconfiguration happens."
+      },
+      {
+        "term": "Single point of failure (SPOF)",
+        "category": "cloud",
+        "type": "Architecture Term · Cloud & NetOps",
+        "meaning": "Ponto único de falha cuja queda derruba todo o serviço ou rota.",
+        "trap": "Costuma aparecer junto de 'active-passive', 'redundant' ou 'high availability'.",
+        "example": "Deploying active-passive FortiGate pairs eliminates any single point of failure at the perimeter."
+      },
+      {
+        "term": "Bottleneck",
+        "category": "cloud",
+        "type": "Noun · Cloud & NetOps",
+        "meaning": "Gargalo que limita a vazão, latência ou performance do sistema.",
+        "trap": "Pronuncia-se algo como 'bótl-nek' (gargalo de garrafa).",
+        "example": "The legacy firewall became a throughput bottleneck after migrating workloads to Google Cloud."
+      },
+      {
+        "term": "Roll out / Roll back",
+        "category": "cloud",
+        "type": "Phrasal Verbs · Cloud & NetOps",
+        "meaning": "Roll out é implantar/subir gradualmente; roll back é reverter a mudança.",
+        "trap": "Essencial em janelas de mudança (change window), automação e pipelines.",
+        "example": "We tested the Ansible playbook in staging before rolling it out across production switches."
+      },
+      {
+        "term": "Under the hood",
+        "category": "cloud",
+        "type": "Idiom · Cloud & NetOps",
+        "meaning": "Por baixo dos panos; como uma tecnologia ou protocolo funciona internamente.",
+        "trap": "Ótimo para explicar o que acontece no control plane/data plane além da interface.",
+        "example": "Under the hood, EVPN-VXLAN uses BGP as the control plane to distribute MAC/IP reachability."
+      },
+      {
+        "term": "Walk someone through",
+        "category": "interviews",
+        "type": "Phrasal Verb · Entrevistas & Reuniões",
+        "meaning": "Explicar algo passo a passo de forma clara e guiada.",
+        "trap": "Excelente em entrevista técnica quando pedem para você explicar sua arquitetura ou um case.",
+        "example": "Let me walk you through how we automated TACACS+ remediation across 400+ switches."
+      },
+      {
+        "term": "Trade-off",
+        "category": "interviews",
+        "type": "Noun · Entrevistas & Reuniões",
+        "meaning": "Relação de custo-benefício ou concessão técnica entre duas decisões.",
+        "trap": "Em nível sênior/especialista, sempre explique os trade-offs da sua escolha.",
+        "example": "There is a trade-off between strict WAF inspection latency and throughput at peak traffic."
+      },
+      {
+        "term": "Bring up / Spin up",
+        "category": "interviews",
+        "type": "Phrasal Verbs · Entrevistas & Reuniões",
+        "meaning": "Bring up é subir/ativar um link, interface ou serviço; spin up é provisionar rápido (VM, lab, ambiente).",
+        "trap": "Muito natural no dia a dia de redes, labs e cloud.",
+        "example": "I spun up a lab topology to reproduce the routing behavior before changing production."
+      }
+    ]
+  },
+  "weather": {
+    "id": "sp",
+    "city": "São Paulo, SP",
+    "temp": 25,
+    "feels_like": 25,
+    "humidity": 65,
+    "wind": 9,
+    "condition": "Nublado",
+    "bars": [
+      25,
+      26,
+      27,
+      26,
+      24,
+      23,
+      22,
+      21,
+      20,
+      20,
+      22,
+      27
+    ],
+    "rain_prob": 15,
+    "rain_mm": 1.0,
+    "daily": [
+      {
+        "day": "Hoje (01/12)",
+        "condition": "Pancadas",
+        "min": 22,
+        "max": 27,
+        "rain": 15,
+        "rain_mm": 1.0,
+        "wind": 9,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Quarta (02/12)",
+        "condition": "Pancadas Fortes",
+        "min": 20,
+        "max": 29,
+        "rain": 95,
+        "rain_mm": 7.0,
+        "wind": 20,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Quinta (03/12)",
+        "condition": "Chuva Fraca",
+        "min": 17,
+        "max": 22,
+        "rain": 95,
+        "rain_mm": 13.5,
+        "wind": 19,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Sexta (04/12)",
+        "condition": "Nublado",
+        "min": 16,
+        "max": 18,
+        "rain": 9,
+        "rain_mm": 0.6,
+        "wind": 14,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Sábado (05/12)",
+        "condition": "Nublado",
+        "min": 16,
+        "max": 20,
+        "rain": 95,
+        "rain_mm": 10.9,
+        "wind": 10,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Domingo (06/12)",
+        "condition": "Chuva Forte",
+        "min": 18,
+        "max": 22,
+        "rain": 95,
+        "rain_mm": 48.4,
+        "wind": 8,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Segunda (07/12)",
+        "condition": "Pancadas",
+        "min": 20,
+        "max": 27,
+        "rain": 95,
+        "rain_mm": 9.3,
+        "wind": 15,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Terça (08/12)",
+        "condition": "Chuva",
+        "min": 20,
+        "max": 29,
+        "rain": 94,
+        "rain_mm": 6.3,
+        "wind": 10,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Quarta (09/12)",
+        "condition": "Chuva",
+        "min": 20,
+        "max": 28,
+        "rain": 95,
+        "rain_mm": 7.3,
+        "wind": 12,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      },
+      {
+        "day": "Quinta (10/12)",
+        "condition": "Nublado",
+        "min": 21,
+        "max": 24,
+        "rain": 5,
+        "rain_mm": 0.0,
+        "wind": 16,
+        "uv": 0,
+        "sunrise": "--:--",
+        "sunset": "--:--"
+      }
+    ],
+    "regions": {
+      "sp": {
+        "id": "sp",
+        "city": "São Paulo, SP",
+        "temp": 25,
+        "feels_like": 25,
+        "humidity": 65,
+        "wind": 9,
+        "condition": "Nublado",
+        "bars": [
+          25,
+          26,
+          27,
+          26,
+          24,
+          23,
+          22,
+          21,
+          20,
+          20,
+          22,
+          27
+        ],
+        "rain_prob": 15,
+        "rain_mm": 1.0,
+        "daily": [
+          {
+            "day": "Hoje (01/12)",
+            "condition": "Pancadas",
+            "min": 22,
+            "max": 27,
+            "rain": 15,
+            "rain_mm": 1.0,
+            "wind": 9,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (02/12)",
+            "condition": "Pancadas Fortes",
+            "min": 20,
+            "max": 29,
+            "rain": 95,
+            "rain_mm": 7.0,
+            "wind": 20,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (03/12)",
+            "condition": "Chuva Fraca",
+            "min": 17,
+            "max": 22,
+            "rain": 95,
+            "rain_mm": 13.5,
+            "wind": 19,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sexta (04/12)",
+            "condition": "Nublado",
+            "min": 16,
+            "max": 18,
+            "rain": 9,
+            "rain_mm": 0.6,
+            "wind": 14,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sábado (05/12)",
+            "condition": "Nublado",
+            "min": 16,
+            "max": 20,
+            "rain": 95,
+            "rain_mm": 10.9,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Domingo (06/12)",
+            "condition": "Chuva Forte",
+            "min": 18,
+            "max": 22,
+            "rain": 95,
+            "rain_mm": 48.4,
+            "wind": 8,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Segunda (07/12)",
+            "condition": "Pancadas",
+            "min": 20,
+            "max": 27,
+            "rain": 95,
+            "rain_mm": 9.3,
+            "wind": 15,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Terça (08/12)",
+            "condition": "Chuva",
+            "min": 20,
+            "max": 29,
+            "rain": 94,
+            "rain_mm": 6.3,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (09/12)",
+            "condition": "Chuva",
+            "min": 20,
+            "max": 28,
+            "rain": 95,
+            "rain_mm": 7.3,
+            "wind": 12,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (10/12)",
+            "condition": "Nublado",
+            "min": 21,
+            "max": 24,
+            "rain": 5,
+            "rain_mm": 0.0,
+            "wind": 16,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          }
+        ]
+      },
+      "interior": {
+        "id": "interior",
+        "city": "Campinas, SP",
+        "temp": 26,
+        "feels_like": 26,
+        "humidity": 67,
+        "wind": 5,
+        "condition": "Parc. Nublado",
+        "bars": [
+          26,
+          28,
+          27,
+          27,
+          25,
+          23,
+          22,
+          22,
+          21,
+          21,
+          21,
+          25
+        ],
+        "rain_prob": 4,
+        "rain_mm": 0.3,
+        "daily": [
+          {
+            "day": "Hoje (01/12)",
+            "condition": "Nublado",
+            "min": 22,
+            "max": 28,
+            "rain": 4,
+            "rain_mm": 0.3,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (02/12)",
+            "condition": "Pancadas Fortes",
+            "min": 21,
+            "max": 29,
+            "rain": 95,
+            "rain_mm": 17.5,
+            "wind": 17,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (03/12)",
+            "condition": "Nublado",
+            "min": 19,
+            "max": 26,
+            "rain": 95,
+            "rain_mm": 8.9,
+            "wind": 24,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sexta (04/12)",
+            "condition": "Nublado",
+            "min": 18,
+            "max": 24,
+            "rain": 5,
+            "rain_mm": 0.0,
+            "wind": 23,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sábado (05/12)",
+            "condition": "Chuva Fraca",
+            "min": 18,
+            "max": 22,
+            "rain": 95,
+            "rain_mm": 12.1,
+            "wind": 14,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Domingo (06/12)",
+            "condition": "Chuva Forte",
+            "min": 19,
+            "max": 23,
+            "rain": 95,
+            "rain_mm": 65.2,
+            "wind": 11,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Segunda (07/12)",
+            "condition": "Pancadas",
+            "min": 20,
+            "max": 25,
+            "rain": 95,
+            "rain_mm": 14.6,
+            "wind": 12,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Terça (08/12)",
+            "condition": "Chuva",
+            "min": 20,
+            "max": 28,
+            "rain": 93,
+            "rain_mm": 6.2,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (09/12)",
+            "condition": "Chuva Forte",
+            "min": 20,
+            "max": 26,
+            "rain": 95,
+            "rain_mm": 12.2,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (10/12)",
+            "condition": "Nublado",
+            "min": 20,
+            "max": 24,
+            "rain": 3,
+            "rain_mm": 0.2,
+            "wind": 13,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          }
+        ]
+      },
+      "litoral": {
+        "id": "litoral",
+        "city": "Santos, SP",
+        "temp": 26,
+        "feels_like": 26,
+        "humidity": 81,
+        "wind": 8,
+        "condition": "Chuva Fraca",
+        "bars": [
+          26,
+          26,
+          26,
+          26,
+          25,
+          24,
+          23,
+          22,
+          23,
+          22,
+          24,
+          28
+        ],
+        "rain_prob": 3,
+        "rain_mm": 0.2,
+        "daily": [
+          {
+            "day": "Hoje (01/12)",
+            "condition": "Predom. Limpo",
+            "min": 23,
+            "max": 27,
+            "rain": 3,
+            "rain_mm": 0.2,
+            "wind": 12,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (02/12)",
+            "condition": "Pancadas Leves",
+            "min": 22,
+            "max": 32,
+            "rain": 39,
+            "rain_mm": 2.6,
+            "wind": 22,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (03/12)",
+            "condition": "Chuva Forte",
+            "min": 21,
+            "max": 25,
+            "rain": 95,
+            "rain_mm": 51.0,
+            "wind": 38,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sexta (04/12)",
+            "condition": "Chuva Fraca",
+            "min": 20,
+            "max": 22,
+            "rain": 31,
+            "rain_mm": 2.1,
+            "wind": 23,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sábado (05/12)",
+            "condition": "Chuva Fraca",
+            "min": 20,
+            "max": 21,
+            "rain": 95,
+            "rain_mm": 10.1,
+            "wind": 5,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Domingo (06/12)",
+            "condition": "Chuva Forte",
+            "min": 20,
+            "max": 22,
+            "rain": 95,
+            "rain_mm": 37.5,
+            "wind": 5,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Segunda (07/12)",
+            "condition": "Parc. Nublado",
+            "min": 21,
+            "max": 28,
+            "rain": 69,
+            "rain_mm": 4.6,
+            "wind": 9,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Terça (08/12)",
+            "condition": "Chuva",
+            "min": 22,
+            "max": 27,
+            "rain": 73,
+            "rain_mm": 4.9,
+            "wind": 8,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (09/12)",
+            "condition": "Chuva Forte",
+            "min": 22,
+            "max": 28,
+            "rain": 95,
+            "rain_mm": 11.5,
+            "wind": 4,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (10/12)",
+            "condition": "Parc. Nublado",
+            "min": 25,
+            "max": 30,
+            "rain": 5,
+            "rain_mm": 0.0,
+            "wind": 7,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          }
+        ]
+      },
+      "osasco": {
+        "id": "osasco",
+        "city": "Osasco / Melicidade",
+        "temp": 25,
+        "feels_like": 25,
+        "humidity": 64,
+        "wind": 10,
+        "condition": "Nublado",
+        "bars": [
+          25,
+          26,
+          27,
+          26,
+          23,
+          22,
+          21,
+          20,
+          19,
+          19,
+          22,
+          26
+        ],
+        "rain_prob": 27,
+        "rain_mm": 1.8,
+        "daily": [
+          {
+            "day": "Hoje (01/12)",
+            "condition": "Pancadas",
+            "min": 21,
+            "max": 27,
+            "rain": 27,
+            "rain_mm": 1.8,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (02/12)",
+            "condition": "Pancadas",
+            "min": 19,
+            "max": 29,
+            "rain": 95,
+            "rain_mm": 7.5,
+            "wind": 21,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (03/12)",
+            "condition": "Chuva Fraca",
+            "min": 17,
+            "max": 23,
+            "rain": 82,
+            "rain_mm": 5.5,
+            "wind": 19,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sexta (04/12)",
+            "condition": "Nublado",
+            "min": 17,
+            "max": 19,
+            "rain": 7,
+            "rain_mm": 0.5,
+            "wind": 16,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Sábado (05/12)",
+            "condition": "Nublado",
+            "min": 16,
+            "max": 20,
+            "rain": 95,
+            "rain_mm": 16.1,
+            "wind": 11,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Domingo (06/12)",
+            "condition": "Chuva Forte",
+            "min": 17,
+            "max": 22,
+            "rain": 95,
+            "rain_mm": 58.8,
+            "wind": 8,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Segunda (07/12)",
+            "condition": "Pancadas",
+            "min": 19,
+            "max": 27,
+            "rain": 95,
+            "rain_mm": 7.4,
+            "wind": 17,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Terça (08/12)",
+            "condition": "Chuva Forte",
+            "min": 20,
+            "max": 29,
+            "rain": 95,
+            "rain_mm": 12.7,
+            "wind": 10,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quarta (09/12)",
+            "condition": "Chuva Forte",
+            "min": 19,
+            "max": 28,
+            "rain": 95,
+            "rain_mm": 8.3,
+            "wind": 12,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          },
+          {
+            "day": "Quinta (10/12)",
+            "condition": "Nublado",
+            "min": 20,
+            "max": 24,
+            "rain": 3,
+            "rain_mm": 0.2,
+            "wind": 16,
+            "uv": 0,
+            "sunrise": "--:--",
+            "sunset": "--:--"
+          }
+        ]
+      }
+    }
+  },
+  "inicio": {
+    "quick_nav": {
+      "Operacao & Monitoramento": [
+        {
+          "name": "NOC & Incidentes Globais",
+          "url": "/?tab=noc"
+        },
+        {
+          "name": "Vagas Tech (Redes, NetOps & Cloud)",
+          "url": "/?tab=jobs"
+        }
+      ],
+      "Leitura & Mercados": [
+        {
+          "name": "Tech & IA",
+          "url": "/?tab=tech"
+        },
+        {
+          "name": "Mundo & Geopolitica",
+          "url": "/?tab=mundo"
+        },
+        {
+          "name": "Financas & Mercados",
+          "url": "/?tab=financas"
+        }
+      ]
+    },
+    "services": [
+      {
+        "name": "SysBrief Portal",
+        "ok": true,
+        "status": "OK",
+        "ms": 5
+      },
+      {
+        "name": "Google Cloud (GCP)",
+        "ok": true,
+        "status": "OK",
+        "ms": 148
+      },
+      {
+        "name": "Cloudflare Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 266
+      },
+      {
+        "name": "GitHub Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 221
+      }
+    ],
+    "latency_checks": [
+      {
+        "name": "AWS Health",
+        "ok": true,
+        "status": "OK",
+        "ms": 521
+      },
+      {
+        "name": "Cloudflare Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 97
+      },
+      {
+        "name": "GitHub Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 55
+      },
+      {
+        "name": "Google Cloud (GCP)",
+        "ok": true,
+        "status": "OK",
+        "ms": 189
+      },
+      {
+        "name": "Microsoft Azure",
+        "ok": true,
+        "status": "OK",
+        "ms": 1158
+      },
+      {
+        "name": "Oracle Cloud (OCI)",
+        "ok": true,
+        "status": "OK",
+        "ms": 113
+      },
+      {
+        "name": "Cloudflare DNS (1.1.1.1)",
+        "ok": true,
+        "status": "OK",
+        "ms": 136
+      },
+      {
+        "name": "Google DNS (8.8.8.8)",
+        "ok": true,
+        "status": "OK",
+        "ms": 98
+      },
+      {
+        "name": "Registro.br (IX.br SP)",
+        "ok": true,
+        "status": "OK",
+        "ms": 65
+      },
+      {
+        "name": "YouTube",
+        "ok": true,
+        "status": "OK",
+        "ms": 376
+      },
+      {
+        "name": "SysBrief API",
+        "ok": true,
+        "status": "OK",
+        "ms": 10
+      }
+    ],
+    "giro_rapido": [
+      {
+        "source": "G1 Destaques",
+        "title": "Após polêmica de espionagem chinesa, Huang diz que EUA precisam vencer corrida global da IA em depoimento ao Congresso",
+        "link": "https://g1.globo.com/tecnologia/noticia/2026/12/01/eua-china-huang-congresso.ghtml",
+        "timestamp": "2026-12-01T14:06:03+00:00",
+        "age": "6m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Ação na Justiça Eleitoral questiona cota de gênero do Republicanos e pode tirar vaga de Rodrigo Guedes na Aleam",
+        "link": "https://g1.globo.com/am/amazonas/noticia/2026/12/01/acao-na-justica-eleitoral-questiona-cota-de-genero-do-republicanos-e-pode-tirar-vaga-de-rodrigo-guedes-na-aleam.ghtml",
+        "timestamp": "2026-12-01T14:05:07+00:00",
+        "age": "7m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Blocos tradicionais de Juiz de Fora desistem de desfilar no carnaval 2027; veja quais confirmaram presença",
+        "link": "https://g1.globo.com/mg/zona-da-mata/noticia/2026/12/01/blocos-tradicionais-de-juiz-de-fora-desistem-de-desfilar-no-carnaval-2027-veja-quais-confirmaram-presenca.ghtml",
+        "timestamp": "2026-12-01T14:04:50+00:00",
+        "age": "8m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Falta de repasse para empresa de ônibus é por 'dificuldades orçamentárias momentâneas', diz GDF; rodoviários fazem paralisação",
+        "link": "https://g1.globo.com/df/distrito-federal/noticia/2026/12/01/falta-de-repasse-para-empresa-de-onibus-e-por-dificuldades-orcamentarias-momentaneas-diz-gdf-rodoviarios-fazem-paralisacao.ghtml",
+        "timestamp": "2026-12-01T14:02:55+00:00",
+        "age": "10m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Com terra até o peito, trabalhador é resgatado de fossa desmoronando em MS; VÍDEO",
+        "link": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/01/com-terra-ate-o-peito-trabalhador-e-resgatado-de-fossa-desmoronando-em-ms-video.ghtml",
+        "timestamp": "2026-12-01T14:00:52+00:00",
+        "age": "12m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Vídeos registram cópula de ave ameaçada no Brasil; ninho e filhotes foram filmados",
+        "link": "https://g1.globo.com/sp/campinas-regiao/terra-da-gente/noticia/2026/12/01/videos-registram-copula-de-ave-ameacada-no-brasil-ninho-e-filhotes-foram-registrados.ghtml",
+        "timestamp": "2026-12-01T14:00:35+00:00",
+        "age": "12m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Um passeio sem pressa pelo Sabiá até a Casa do Papai Noel",
+        "link": "https://g1.globo.com/mg/triangulo-mineiro/especial-publicitario/tv-integracao-casa-do-papai-noel-luzes-da-esperanca/noticia/2026/12/01/um-passeio-sem-pressa-pelo-sabia-ate-a-casa-do-papai-noel.ghtml",
+        "timestamp": "2026-12-01T14:00:00+00:00",
+        "age": "12m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Corpo de vítima do acidente de ônibus em Outeiro é velado em Belém",
+        "link": "https://g1.globo.com/pa/para/noticia/2026/12/01/corpo-de-vitima-do-acidente-de-onibus-em-outeiro-e-velado-em-belem.ghtml",
+        "timestamp": "2026-12-01T13:59:26+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Temporal deixa 3 mil pessoas afetadas e isola comunidades em Sumidouro",
+        "link": "https://g1.globo.com/rj/regiao-serrana/noticia/2026/12/01/temporal-deixa-3-mil-pessoas-afetadas-e-isola-comunidades-em-sumidouro.ghtml",
+        "timestamp": "2026-12-01T13:58:27+00:00",
+        "age": "14m"
+      },
+      {
+        "source": "G1 Destaques",
+        "title": "Mais de 100 pessoas morrem em naufrágio de barco com migrantes na costa da Mauritânia",
+        "link": "https://g1.globo.com/mundo/noticia/2026/12/01/mais-de-100-pessoas-morrem-em-naufragio-de-barco-com-migrantes-na-costa-da-mauritania-diz-agencia.ghtml",
+        "timestamp": "2026-12-01T13:58:02+00:00",
+        "age": "14m"
+      }
+    ]
+  },
+  "noc": {
+    "incidents": [
+      {
+        "source": "OpenAI",
+        "title": "Errors viewing API usage",
+        "link": "https://status.openai.com//incidents/01M8R1HB3Z8JBC95KCZCD4DBJA",
+        "timestamp": "2026-12-01T06:20:11+00:00",
+        "age": "7h"
+      },
+      {
+        "source": "OpenAI",
+        "title": "Elevated errors in ChatGPT",
+        "link": "https://status.openai.com//incidents/01M8Q3A3E2TK4QGQPWT2TBS7YZ",
+        "timestamp": "2026-11-30T21:37:34+00:00",
+        "age": "16h"
+      }
+    ],
+    "security": [
+      {
+        "source": "BleepingComputer",
+        "title": "CISA orders federal agencies to patch HFS servers by Thursday",
+        "link": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+        "timestamp": "2026-12-01T13:08:08+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "The Hacker News",
+        "title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+        "link": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+        "timestamp": "2026-12-01T12:36:27+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "BleepingComputer",
+        "title": "Microsoft rolls out Entra ID MFA checks to block automated fraud",
+        "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-entra-id-gets-mfa-anti-bot-checks-to-block-automated-fraud/",
+        "timestamp": "2026-12-01T11:56:28+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "The Hacker News",
+        "title": "3 Winning Moves to Grow MSSP Profits and Keep SOC Costs Under Control",
+        "link": "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html",
+        "timestamp": "2026-12-01T11:33:30+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "BleepingComputer",
+        "title": "CISA warns of hackers using AI tools to target federal agencies",
+        "link": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/",
+        "timestamp": "2026-12-01T10:47:28+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "The Hacker News",
+        "title": "ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets",
+        "link": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+        "timestamp": "2026-12-01T10:23:27+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "The Hacker News",
+        "title": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Political Prisoners",
+        "link": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
+        "timestamp": "2026-12-01T09:37:01+00:00",
+        "age": "4h"
+      },
+      {
+        "source": "The Hacker News",
+        "title": "USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login",
+        "link": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html",
+        "timestamp": "2026-12-01T07:38:25+00:00",
+        "age": "6h"
+      },
+      {
+        "source": "BleepingComputer",
+        "title": "Xerox replacing UK printer QR labels after old domain serves porn",
+        "link": "https://www.bleepingcomputer.com/news/security/xerox-replacing-uk-printer-qr-labels-after-old-domain-serves-porn/",
+        "timestamp": "2026-12-01T07:00:00+00:00",
+        "age": "7h"
+      },
+      {
+        "source": "BleepingComputer",
+        "title": "New Google Authenticator update locks iOS 27 users out of accounts",
+        "link": "https://www.bleepingcomputer.com/news/security/google-authenticator-app-crashes-on-ios-blocks-access-to-2fa-codes/",
+        "timestamp": "2026-11-30T23:16:29+00:00",
+        "age": "14h"
+      },
+      {
+        "source": "CISA Advisories",
+        "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+        "link": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        "timestamp": "2026-11-30T12:00:00+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "CISA Advisories",
+        "title": "Defending Against Malicious Use of Agentic Offensive Frameworks",
+        "link": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+        "timestamp": "2026-11-30T12:00:00+00:00",
+        "age": "1d"
+      }
+    ],
+    "provider_checks": [
+      {
+        "name": "Cloudflare Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 88
+      },
+      {
+        "name": "Google Cloud Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 154
+      },
+      {
+        "name": "GitHub Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 37
+      },
+      {
+        "name": "OpenAI Status",
+        "ok": true,
+        "status": "OK",
+        "ms": 1237
+      }
+    ],
+    "diag_links": {
+      "Quedas, Rotas & BGP": [
+        {
+          "name": "DownDetector Brasil",
+          "url": "https://downdetector.com.br/"
+        },
+        {
+          "name": "ThousandEyes Outage Map",
+          "url": "https://www.thousandeyes.com/outages/"
+        },
+        {
+          "name": "Cloudflare Radar",
+          "url": "https://radar.cloudflare.com/"
+        },
+        {
+          "name": "Hurricane Electric BGP Toolkit",
+          "url": "https://bgp.he.net/"
+        },
+        {
+          "name": "IX.br Trafego Sao Paulo",
+          "url": "https://ix.br/trafego/agregado/sp"
+        }
+      ],
+      "Status Pages Oficiais": [
+        {
+          "name": "Google Cloud (GCP)",
+          "url": "https://status.cloud.google.com/"
+        },
+        {
+          "name": "Microsoft Azure",
+          "url": "https://azure.status.microsoft/"
+        },
+        {
+          "name": "AWS Health Dashboard",
+          "url": "https://health.aws.amazon.com/health/status"
+        },
+        {
+          "name": "Cloudflare Status",
+          "url": "https://www.cloudflarestatus.com/"
+        },
+        {
+          "name": "Fortinet PSIRT",
+          "url": "https://www.fortiguard.com/psirt"
+        }
+      ]
+    }
+  },
+  "tech": {
+    "comunidade": [
+      {
+        "source": "TabNews",
+        "title": "Pitch: recalcular rótulo por porção é regra de três — o exemplo do arroz com feijão",
+        "link": "https://www.tabnews.com.br/basharin/pitch-recalcular-rotulo-por-porcao-e-regra-de-tres-o-exemplo-do-arroz-com-feijao",
+        "timestamp": "2026-12-01T13:47:25+00:00",
+        "age": "25m"
+      },
+      {
+        "source": "TabNews",
+        "title": "Como as IAs escolhem qual empresa indicar (e por que a maioria dos sites não ajuda)",
+        "link": "https://www.tabnews.com.br/omateussampaio/como-as-ias-escolhem-qual-empresa-indicar-e-por-que-a-maioria-dos-sites-nao-ajuda",
+        "timestamp": "2026-12-01T13:42:25+00:00",
+        "age": "30m"
+      },
+      {
+        "source": "TabNews",
+        "title": "Inventário multi-nuvem quando você é pequeno: comandos somente leitura antes de usar o Multicloud Placement Advisor da AWS",
+        "link": "https://www.tabnews.com.br/gonzalogjuka/inventario-multi-nuvem-quando-voce-e-pequeno-comandos-somente-leitura-antes-de-usar-o-multicloud-placement-advisor-da-aws",
+        "timestamp": "2026-12-01T13:25:50+00:00",
+        "age": "47m"
+      },
+      {
+        "source": "TabNews",
+        "title": "Pitch: como troquei a coleção do passe de um RPG de navegador sem mexer no mês que já estava rodando",
+        "link": "https://www.tabnews.com.br/realmfall/pitch-como-troquei-a-colecao-do-passe-de-um-rpg-de-navegador-sem-mexer-no-mes-que-ja-estava-rodando",
+        "timestamp": "2026-12-01T13:07:27+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "TabNews",
+        "title": "O chamado diz \"não chegou às 6h\": como achar essa hora no log do Linux",
+        "link": "https://www.tabnews.com.br/labdeinfra/o-chamado-diz-nao-chegou-as-6h-como-achar-essa-hora-no-log-do-linux",
+        "timestamp": "2026-12-01T13:02:24+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "TabNews",
+        "title": "Quem apertou «publicar» quando a IA terminou o texto?",
+        "link": "https://www.tabnews.com.br/HenriqueFMenezes/quem-apertou-publicar-quando-a-ia-terminou-o-texto",
+        "timestamp": "2026-12-01T12:26:51+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "TabNews",
+        "title": "Quem mais está fazendo jogo de navegador por aqui?",
+        "link": "https://www.tabnews.com.br/rossivictor/quem-mais-esta-fazendo-jogo-de-navegador-por-aqui",
+        "timestamp": "2026-12-01T12:24:04+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "TabNews",
+        "title": "DSH Bots: inspirado no Grok Bot, construí um ambiente multiagente para o DeepSeek Harness",
+        "link": "https://www.tabnews.com.br/GiliardeRP/dsh-bots-inspirado-no-grok-bot-construi-um-ambiente-multiagente-para-o-deepseek-harness",
+        "timestamp": "2026-12-01T11:34:32+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "TabNews",
+        "title": "Pitch: Fiz um servidor MCP para o Claude usar apps do Windows sem roubar meu mouse",
+        "link": "https://www.tabnews.com.br/jeanluyac/fiz-um-servidor-mcp-para-o-claude-usar-apps-do-windows-sem-roubar-meu-mouse",
+        "timestamp": "2026-12-01T11:17:56+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "TabNews",
+        "title": "Pitch: Como estruturei uma API de futebol brasileiro em tempo real (71 campeonatos) com Laravel, Spring Boot, RabbitMQ e Cloudflare R2",
+        "link": "https://www.tabnews.com.br/hjuniorbs/como-estruturei-uma-api-de-futebol-brasileiro-em-tempo-real-71-campeonatos-com-laravel-spring-boot-rabbitmq-e-cloudflare-r2",
+        "timestamp": "2026-12-01T10:59:32+00:00",
+        "age": "3h"
+      }
+    ],
+    "brasil": [
+      {
+        "source": "Canaltech",
+        "title": "GTA 6 deve ganhar expansões de história 'em breve', indica jornalista",
+        "link": "https://canaltech.com.br/games/gta-6-deve-ganhar-expansoes-de-historia-em-breve-indica-jason-schreier/",
+        "timestamp": "2026-12-01T14:01:00+00:00",
+        "age": "12m"
+      },
+      {
+        "source": "Canaltech",
+        "title": "Gemini ultrapassa Claude e ChatGPT para ser a nova IA \"queridinha\" dos devs",
+        "link": "https://canaltech.com.br/mercado/gemini-ultrapassa-claude-e-chatgpt-para-ser-a-nova-ia-queridinha-dos-devs/",
+        "timestamp": "2026-12-01T14:00:00+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "Tecnoblog",
+        "title": "Galaxy Z Fold 8 tem oferta melhor que a Black Friday na Amazon",
+        "link": "https://tecnoblog.net/achados/galaxy-z-fold-8-tem-oferta-melhor-que-a-black-friday-na-amazon/",
+        "timestamp": "2026-12-01T13:51:16+00:00",
+        "age": "21m"
+      },
+      {
+        "source": "Tecnoblog",
+        "title": "Melhor headset Edifier: 8 modelos para comprar em 2026",
+        "link": "https://tecnoblog.net/guias/melhor-headset-edifier/",
+        "timestamp": "2026-12-01T13:40:49+00:00",
+        "age": "32m"
+      },
+      {
+        "source": "Canaltech",
+        "title": "Starlink ganha rival no Brasil com internet que funciona até na estrada",
+        "link": "https://canaltech.com.br/telecom/starlink-ganha-rival-no-brasil-com-internet-que-funciona-ate-na-estrada/",
+        "timestamp": "2026-12-01T13:40:30+00:00",
+        "age": "32m"
+      },
+      {
+        "source": "Tecnoblog",
+        "title": "Bug no Google Authenticator impede acesso a códigos no iPhone",
+        "link": "https://tecnoblog.net/noticias/bug-no-google-authenticator-impede-acesso-a-codigos-no-iphone/",
+        "timestamp": "2026-12-01T13:35:06+00:00",
+        "age": "37m"
+      },
+      {
+        "source": "Tecnoblog",
+        "title": "Galaxy S26 Ultra (512 GB) despenca de preço com cupom e supera Black Week",
+        "link": "https://tecnoblog.net/achados/galaxy-s26-ultra-512-gb-despenca-de-preco-com-cupom-e-supera-black-week/",
+        "timestamp": "2026-12-01T13:31:21+00:00",
+        "age": "41m"
+      },
+      {
+        "source": "Canaltech",
+        "title": "Vazamento revela nomes dos futuros chips AMD Ryzen para notebooks",
+        "link": "https://canaltech.com.br/hardware/vazamento-revela-nomes-dos-futuros-chips-amd-ryzen-para-notebooks/",
+        "timestamp": "2026-12-01T13:03:00+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Canaltech",
+        "title": "Shopee derruba preço do Switch OLED com Mario Wonder: R$ 1.659 no PIX",
+        "link": "https://canaltech.com.br/games/shopee-derruba-preco-do-switch-oled-com-mario-wonder-r-1659-no-pix/",
+        "timestamp": "2026-12-01T13:02:38+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Canaltech",
+        "title": "Spyware governamental ficou seis meses na App Store e espionava até o WhatsApp",
+        "link": "https://canaltech.com.br/seguranca/spyware-governamental-ficou-seis-meses-na-app-store-e-espionava-ate-o-whatsapp/",
+        "timestamp": "2026-12-01T13:01:00+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Tecnoblog",
+        "title": "Apple pode renovar interface das notificações no iOS 28",
+        "link": "https://tecnoblog.net/noticias/apple-pode-renovar-interface-das-notificacoes-no-ios-28/",
+        "timestamp": "2026-12-01T10:46:54+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "Tecnoblog",
+        "title": "Lançamento: AirPods 5 surgem com 35% OFF na Cyber Monday 2026",
+        "link": "https://tecnoblog.net/achados/lancamento-airpods-5-surgem-com-35-off-na-cyber-monday-2026/",
+        "timestamp": "2026-11-30T21:51:04+00:00",
+        "age": "16h"
+      }
+    ],
+    "ia_cloud": [
+      {
+        "source": "The Verge",
+        "title": "YouTube’s yearly video Recap lets you look all the way back to 2020",
+        "link": "https://www.theverge.com/streaming/1047902/youtube-video-recap-2026-features",
+        "timestamp": "2026-12-01T14:00:00+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "The Verge",
+        "title": "This car really sucks",
+        "link": "https://www.theverge.com/transportation/1046365/mcmurtry-speirling-pure-tesla-roadster-fan-car-suction-downforce",
+        "timestamp": "2026-12-01T12:00:00+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "The Verge",
+        "title": "Valve cancels indie game showcase amid a deluge of AI slop",
+        "link": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop",
+        "timestamp": "2026-12-01T11:48:41+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "The Verge",
+        "title": "Is this working?",
+        "link": "https://www.theverge.com/cs/features/1038425/human-resources-conference-hr",
+        "timestamp": "2026-12-01T11:00:02+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "The Verge",
+        "title": "Ikea’s new Bluetooth speaker looks like a curvy sculpture wrapped in shiny chrome",
+        "link": "https://www.theverge.com/tech/1046778/ikea-kulturell-bluetooth-speaker-billy-kallax-shelf",
+        "timestamp": "2026-12-01T10:00:00+00:00",
+        "age": "4h"
+      },
+      {
+        "source": "The Verge",
+        "title": "Some of the best Sony, LG, and TCL TVs are still over 50 percent off for Cyber Monday",
+        "link": "https://www.theverge.com/gadgets/1042744/best-black-friday-tv-deals-2026",
+        "timestamp": "2026-12-01T06:08:37+00:00",
+        "age": "8h"
+      },
+      {
+        "source": "Ars Technica",
+        "title": "VMware migration reduces Romanoff Renovations' IT costs by 40 percent",
+        "link": "https://arstechnica.com/information-technology/2026/11/vmware-migration-reduces-romanoff-renovations-it-costs-by-40-percent/",
+        "timestamp": "2026-11-30T23:29:26+00:00",
+        "age": "14h"
+      },
+      {
+        "source": "Ars Technica",
+        "title": "February's Steam Next Fest is canceled as Valve is swamped by AI slop",
+        "link": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/",
+        "timestamp": "2026-11-30T22:19:21+00:00",
+        "age": "15h"
+      },
+      {
+        "source": "Ars Technica",
+        "title": "China’s new export rules may block US access to robotics hardware",
+        "link": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+        "timestamp": "2026-11-30T22:07:30+00:00",
+        "age": "16h"
+      },
+      {
+        "source": "Ars Technica",
+        "title": "Apple launches its first (RED) products in three years",
+        "link": "https://arstechnica.com/gadgets/2026/11/apple-launches-its-first-red-products-in-three-years/",
+        "timestamp": "2026-11-30T21:27:12+00:00",
+        "age": "16h"
+      },
+      {
+        "source": "Ars Technica",
+        "title": "Amazon takes another shot at productivity software, this time with AI agents",
+        "link": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/",
+        "timestamp": "2026-11-30T20:13:36+00:00",
+        "age": "17h"
+      },
+      {
+        "source": "Ars Technica",
+        "title": "The best Black Friday deals Ars could find, updated for Cyber Monday",
+        "link": "https://arstechnica.com/shopping/2026/11/the-best-black-friday-deals-ars-could-find/",
+        "timestamp": "2026-11-30T19:45:37+00:00",
+        "age": "18h"
+      }
+    ],
+    "hacker_news": [
+      {
+        "source": "Hacker News",
+        "title": "Advent of Code 2026",
+        "link": "https://adventofcode.com/2026",
+        "timestamp": "2026-12-01T13:47:57+00:00",
+        "age": "25m"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+        "link": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+        "timestamp": "2026-12-01T13:36:15+00:00",
+        "age": "36m"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Squashfs: Fix a lot of AI issues and AI style issues",
+        "link": "https://lkml.iu.edu/hypermail/linux/kernel/2611.2/22806.html",
+        "timestamp": "2026-12-01T12:13:00+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Baggins End",
+        "link": "https://www.bagginsend.net/",
+        "timestamp": "2026-12-01T11:48:09+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Show HN: A GUI for polishing the text your coding agent writes",
+        "link": "https://draftmux.raine.dev/",
+        "timestamp": "2026-12-01T11:29:50+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Goals don't work. Rely on your values",
+        "link": "https://adam.ci/train/goals-do-not-work/",
+        "timestamp": "2026-12-01T11:00:09+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Hetzner Inference API",
+        "link": "https://www.hetzner.com/ai/inference-api/",
+        "timestamp": "2026-12-01T08:51:47+00:00",
+        "age": "5h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Bob's Company",
+        "link": "https://lucumr.pocoo.org/2026/11/28/bob/",
+        "timestamp": "2026-12-01T08:46:34+00:00",
+        "age": "5h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+        "link": "https://blog.cloudflare.com/open-clairic/",
+        "timestamp": "2026-12-01T03:08:58+00:00",
+        "age": "11h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Post-quantum cryptography is still safe",
+        "link": "https://blog.cloudflare.com/pq-is-still-safe/",
+        "timestamp": "2026-12-01T01:34:31+00:00",
+        "age": "12h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Red heads are linked to a mutation that makes them resistant to anesthesia (2024)",
+        "link": "https://health.clevelandclinic.org/why-do-redheads-need-more-anesthesia",
+        "timestamp": "2026-12-01T00:50:51+00:00",
+        "age": "13h"
+      },
+      {
+        "source": "Hacker News",
+        "title": "Why is the keyboard and telephone numbers in a different order? (2020)",
+        "link": "https://retrocomputing.stackexchange.com/questions/15611",
+        "timestamp": "2026-12-01T00:27:51+00:00",
+        "age": "13h"
+      }
+    ]
+  },
+  "mundo": {
+    "politica_br": [
+      {
+        "source": "Poder360",
+        "title": "Com Edinho, Lula vai ao Congresso para velório de Eunício Oliveira",
+        "link": "https://www.poder360.com.br/poder-governo/com-edinho-lula-vai-ao-congresso-para-velorio-de-eunicio-oliveira/",
+        "timestamp": "2026-12-01T14:01:24+00:00",
+        "age": "11m"
+      },
+      {
+        "source": "Poder360",
+        "title": "PGR pede que Zanin aceite denúncia por venda de sentenças no STJ",
+        "link": "https://www.poder360.com.br/poder-justica/pgr-pede-que-zanin-aceite-denuncia-por-venda-de-sentencas-no-stj/",
+        "timestamp": "2026-12-01T14:00:06+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "Poder360",
+        "title": "Mega-Sena sorteia prêmio de R$ 88 milhões nesta 3ª feira",
+        "link": "https://www.poder360.com.br/poder-brasil/mega-sena-sorteia-premio-de-r-88-milhoes-nesta-3a-feira/",
+        "timestamp": "2026-12-01T13:57:30+00:00",
+        "age": "15m"
+      },
+      {
+        "source": "Poder360",
+        "title": "Justiça Federal rejeita recurso e mantém leilão de baterias na 4ª feira",
+        "link": "https://www.poder360.com.br/poder-energia/justica-federal-rejeita-recurso-e-mantem-leilao-de-baterias-na-4a-feira/",
+        "timestamp": "2026-12-01T13:48:43+00:00",
+        "age": "24m"
+      },
+      {
+        "source": "G1 Politica",
+        "title": "Lula, parlamentares e ministros participam de velório de Eunício no Congresso Nacional",
+        "link": "https://g1.globo.com/politica/noticia/2026/12/01/lula-parlamentares-e-ministros-participam-de-velorio-de-eunicio-no-congresso-nacional.ghtml",
+        "timestamp": "2026-12-01T13:46:58+00:00",
+        "age": "26m"
+      },
+      {
+        "source": "Poder360",
+        "title": "Alerta de poluição do ar começa a ser usado em aldeias indígenas",
+        "link": "https://www.poder360.com.br/poder-brasil/alerta-de-poluicao-do-ar-comeca-a-ser-usado-em-aldeias-indigenas/",
+        "timestamp": "2026-12-01T13:42:52+00:00",
+        "age": "30m"
+      },
+      {
+        "source": "Poder360",
+        "title": "Fim da 6 x 1 exige atualização no eSocial até 15 de janeiro",
+        "link": "https://www.poder360.com.br/poder-economia/fim-da-6-x-1-exige-atualizacao-no-esocial-ate-15-de-janeiro/",
+        "timestamp": "2026-12-01T13:24:01+00:00",
+        "age": "49m"
+      },
+      {
+        "source": "G1 Politica",
+        "title": "Pressionado e ouvindo coro por 'ministra negra' no STF, Lula pode deixar indicação para 2027; aliados ainda tentam emplacar homem",
+        "link": "https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/01/pressionado-e-ouvindo-coro-por-ministra-negra-no-stf-lula-pode-deixar-indicacao-para-2027-aliados-ainda-tentam-emplacar-homem.ghtml",
+        "timestamp": "2026-12-01T13:23:18+00:00",
+        "age": "49m"
+      },
+      {
+        "source": "G1 Politica",
+        "title": "Trabuco dará seus primeiros sinais de como vai atuar como ministro da Fazenda no Lula 4",
+        "link": "https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/01/trabuco-dara-seus-primeiros-sinais-de-como-vai-atuar-como-ministro-da-fazenda-no-lula-4.ghtml",
+        "timestamp": "2026-12-01T10:41:54+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "G1 Politica",
+        "title": "PF deflagra operação contra ataques cibernéticos a instituições financeiras",
+        "link": "https://g1.globo.com/politica/noticia/2026/12/01/pf-deflagra-operacao-contra-ataques-ciberneticos-a-instituicoes-financeiras.ghtml",
+        "timestamp": "2026-12-01T10:21:58+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "G1 Politica",
+        "title": "Vaga no STF está aberta há mais de 400 dias, e Senado ainda aguarda indicação de Lula",
+        "link": "https://g1.globo.com/politica/noticia/2026/12/01/vaga-no-stf-esta-aberta-ha-mais-de-400-dias-e-senado-ainda-aguarda-indicacao-de-lula.ghtml",
+        "timestamp": "2026-12-01T03:00:00+00:00",
+        "age": "11h"
+      },
+      {
+        "source": "G1 Politica",
+        "title": "Do avanço das facções à diversificação da atividade criminosa: os desafios de Alckmin na Segurança Pública",
+        "link": "https://g1.globo.com/politica/noticia/2026/12/01/do-avanco-das-faccoes-a-diversificacao-da-atividade-criminosa-os-desafios-de-alckmin-na-seguranca-publica.ghtml",
+        "timestamp": "2026-12-01T03:00:00+00:00",
+        "age": "11h"
+      }
+    ],
+    "internacional": [
+      {
+        "source": "BBC World",
+        "title": "Ex-president Duterte defence dismiss death squad accusations as 'folklore'",
+        "link": "https://www.bbc.co.uk/news/articles/ckjwjy312ql3o?at_medium=RSS&at_campaign=rss",
+        "timestamp": "2026-12-01T14:11:21+00:00",
+        "age": "1m"
+      },
+      {
+        "source": "G1 Mundo",
+        "title": "Mais de 100 pessoas morrem em naufrágio de barco com migrantes na costa da Mauritânia",
+        "link": "https://g1.globo.com/mundo/noticia/2026/12/01/mais-de-100-pessoas-morrem-em-naufragio-de-barco-com-migrantes-na-costa-da-mauritania-diz-agencia.ghtml",
+        "timestamp": "2026-12-01T13:58:02+00:00",
+        "age": "15m"
+      },
+      {
+        "source": "G1 Mundo",
+        "title": "É #FAKE vídeo de ondas gigantes atingindo Cidade do Cabo, na África do Sul; conteúdo foi criado com IA",
+        "link": "https://g1.globo.com/fato-ou-fake/noticia/2026/12/01/e-fake-video-de-ondas-gigantes-atingindo-cidade-do-cabo-na-africa-do-sul-conteudo-foi-criado-com-ia.ghtml",
+        "timestamp": "2026-12-01T13:57:21+00:00",
+        "age": "15m"
+      },
+      {
+        "source": "DW Brasil",
+        "title": "China prorroga isenção de visto para brasileiros até 2028",
+        "link": "https://www.dw.com/pt-br/china-prorroga-isenção-de-visto-para-brasileiros-até-2028/a-80107155?maca=bra-rss-br-all-1030-xml-mrss",
+        "timestamp": "2026-12-01T13:52:00+00:00",
+        "age": "21m"
+      },
+      {
+        "source": "BBC World",
+        "title": "Israeli extremists set fire to West Bank churches as US envoy condemns 'disgusting acts'",
+        "link": "https://www.bbc.co.uk/news/articles/cmn907005893o?at_medium=RSS&at_campaign=rss",
+        "timestamp": "2026-12-01T13:46:27+00:00",
+        "age": "26m"
+      },
+      {
+        "source": "G1 Mundo",
+        "title": "Jensen Huang diz que não sabia que amante era espiã em depoimento ao Congresso dos EUA",
+        "link": "https://g1.globo.com/mundo/noticia/2026/12/01/jensen-huang-chega-ao-congresso-dos-eua-para-depor-em-investigacao-sobre-espionagem-e-desvio-de-chips.ghtml",
+        "timestamp": "2026-12-01T13:29:44+00:00",
+        "age": "43m"
+      },
+      {
+        "source": "DW Brasil",
+        "title": "É possível recuperar uma internet mais democrática?",
+        "link": "https://www.dw.com/pt-br/é-possível-recuperar-uma-internet-mais-democrática/a-80102446?maca=bra-rss-br-all-1030-xml-mrss",
+        "timestamp": "2026-12-01T13:27:00+00:00",
+        "age": "46m"
+      },
+      {
+        "source": "BBC World",
+        "title": "China's Xi vows 'firm support' to Kim on first day of North Korean leader's state visit",
+        "link": "https://www.bbc.co.uk/news/articles/c6zjrp3lk84zo?at_medium=RSS&at_campaign=rss",
+        "timestamp": "2026-12-01T12:57:05+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "DW Brasil",
+        "title": "Juiz dos EUA suspende execução de ex-militar condenado por matar 13 em base do Exército",
+        "link": "https://www.dw.com/pt-br/juiz-dos-eua-suspende-execução-de-ex-militar-condenado-por-matar-13-em-base-do-exército/a-80105955?maca=bra-rss-br-all-1030-xml-mrss",
+        "timestamp": "2026-12-01T12:52:00+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "G1 Mundo",
+        "title": "Rival de Netanyahu anuncia acordo com oposição e se aproxima de formar novo governo em Israel",
+        "link": "https://g1.globo.com/mundo/noticia/2026/12/01/eisenkot-rival-netanyahu-acordo-blocos-oposicao-novo-governo-israel.ghtml",
+        "timestamp": "2026-12-01T12:46:32+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "G1 Mundo",
+        "title": "Colonos israelenses atacam duas igrejas na Cisjordânia ocupada",
+        "link": "https://g1.globo.com/mundo/noticia/2026/12/01/colonos-israelenses-atacam-duas-igrejas-na-cisjordania-ocupada.ghtml",
+        "timestamp": "2026-12-01T12:21:53+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "DW Brasil",
+        "title": "Ford abandona produção de carros na Alemanha e amplia crise do setor",
+        "link": "https://www.dw.com/pt-br/ford-abandona-produção-de-carros-na-alemanha-e-amplia-crise-do-setor/a-80106063?maca=bra-rss-br-all-1030-xml-mrss",
+        "timestamp": "2026-12-01T12:03:00+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "BBC World",
+        "title": "Los Angeles braces for 'life-threatening' storms and flash floods",
+        "link": "https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss",
+        "timestamp": "2026-12-01T11:19:10+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "BBC World",
+        "title": "French mother sentenced to 16 years for role as IS propagandist",
+        "link": "https://www.bbc.co.uk/news/articles/cj04wgw4z6zno?at_medium=RSS&at_campaign=rss",
+        "timestamp": "2026-12-01T11:16:35+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "DW Brasil",
+        "title": "A ameaça silenciosa da resistência aos antibióticos",
+        "link": "https://www.dw.com/pt-br/a-ameaça-silenciosa-da-resistência-aos-antibióticos/a-80067713?maca=bra-rss-br-all-1030-xml-mrss",
+        "timestamp": "2026-12-01T10:57:00+00:00",
+        "age": "3h"
+      }
+    ],
+    "defesa_geo": [
+      {
+        "source": "Breaking Defense",
+        "title": "Elbit unveils Iron Hawk drone interceptor for mobile forces and site defense",
+        "link": "https://breakingdefense.com/2026/12/elbit-unveils-iron-hawk-drone-interceptor-for-mobile-forces-and-site-defense/",
+        "timestamp": "2026-12-01T14:01:10+00:00",
+        "age": "12m"
+      },
+      {
+        "source": "Al Jazeera",
+        "title": "What Palestinians in Gaza say about the ‘stabilisation’ force",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/1/what-palestinians-in-gaza-say-about-the-stabilisation-force?traffic_source=rss",
+        "timestamp": "2026-12-01T13:42:27+00:00",
+        "age": "30m"
+      },
+      {
+        "source": "Al Jazeera",
+        "title": "More than 100 killed after boat carrying migrants capsizes off Mauritania",
+        "link": "https://www.aljazeera.com/news/2026/12/1/more-than-100-killed-after-boat-carrying-migrants-capsizes-off-mauritania?traffic_source=rss",
+        "timestamp": "2026-12-01T13:41:44+00:00",
+        "age": "31m"
+      },
+      {
+        "source": "Breaking Defense",
+        "title": "Leonardo DRS-Raft merger targets growing demand for integrated military systems",
+        "link": "https://breakingdefense.com/2026/12/leonardo-drs-raft-merger-targets-growing-demand-for-integrated-military-systems/",
+        "timestamp": "2026-12-01T13:30:00+00:00",
+        "age": "43m"
+      },
+      {
+        "source": "Al Jazeera",
+        "title": "Manchester United’s Jason Wilcox leaves role as football director",
+        "link": "https://www.aljazeera.com/sports/2026/12/1/manchester-uniteds-jason-wilcox-leaves-role-as-technical-director?traffic_source=rss",
+        "timestamp": "2026-12-01T13:28:39+00:00",
+        "age": "44m"
+      },
+      {
+        "source": "Breaking Defense",
+        "title": "Accelerating modern air defense for the Army’s light, maneuver forces",
+        "link": "https://breakingdefense.com/2026/12/accelerating-modern-air-defense-for-the-armys-light-maneuver-forces/",
+        "timestamp": "2026-12-01T13:22:00+00:00",
+        "age": "51m"
+      },
+      {
+        "source": "Al Jazeera",
+        "title": "A tent in Gaza offers children with autism a space to learn and connect",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/1/a-tent-in-gaza-offers-children-with-autism-a-space-to-learn-and-connect?traffic_source=rss",
+        "timestamp": "2026-12-01T13:13:22+00:00",
+        "age": "59m"
+      },
+      {
+        "source": "Al Jazeera",
+        "title": "Arsenal handball VAR controversy: Man City boss Maresca says answers needed",
+        "link": "https://www.aljazeera.com/sports/2026/12/1/arsenal-handball-var-controversy-man-city-boss-maresca-says-answers-needed?traffic_source=rss",
+        "timestamp": "2026-12-01T13:01:13+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Al Jazeera",
+        "title": "Kim Jong Un arrives in China for state visit",
+        "link": "https://www.aljazeera.com/video/newsfeed/2026/12/1/kim-jong-un-arrives-in-china-for-state-visit?traffic_source=rss",
+        "timestamp": "2026-12-01T12:54:20+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Breaking Defense",
+        "title": "Italy assessing the M-346F light fighter for drone warfare",
+        "link": "https://breakingdefense.com/2026/11/italy-assessing-the-m-346f-light-fighter-for-drone-warfare/",
+        "timestamp": "2026-11-30T18:47:28+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "Breaking Defense",
+        "title": "Navies shouldn’t watch the sea with their warships alone",
+        "link": "https://breakingdefense.com/2026/11/navies-shouldnt-watch-the-sea-with-their-warships-alone/",
+        "timestamp": "2026-11-30T18:19:41+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "Breaking Defense",
+        "title": "UK pumps extra $2.9B into troubled Ajax program, clears leaders of hiding safety problems",
+        "link": "https://breakingdefense.com/2026/11/uk-pumps-extra-2-9b-into-troubled-ajax-program-clears-leaders-of-hiding-safety-problems/",
+        "timestamp": "2026-11-30T17:47:00+00:00",
+        "age": "20h"
+      }
+    ],
+    "fontes_estrategicas": [
+      {
+        "name": "Reuters World",
+        "url": "https://www.reuters.com/world/"
+      },
+      {
+        "name": "Foreign Affairs",
+        "url": "https://www.foreignaffairs.com/"
+      },
+      {
+        "name": "Council on Foreign Relations",
+        "url": "https://www.cfr.org/"
+      }
+    ]
+  },
+  "financas": {
+    "markets": [
+      {
+        "symbol": "USDBRL=X",
+        "label": "Dolar / Real",
+        "price": "R$5.5593",
+        "pct": 1.11,
+        "points": "0.0,4.2 10.7,2.0 21.3,6.6 32.0,5.5 42.7,10.4 53.3,20.0 64.0,17.8"
+      },
+      {
+        "symbol": "EURBRL=X",
+        "label": "Euro / Real",
+        "price": "R$6.0563",
+        "pct": 0.53,
+        "points": "0.0,3.2 10.7,2.0 21.3,6.2 32.0,5.6 42.7,9.8 53.3,20.0 64.0,18.9"
+      },
+      {
+        "symbol": "^BVSP",
+        "label": "Ibovespa",
+        "price": "177,509.78",
+        "pct": -0.47,
+        "points": "0.0,8.9 16.0,9.6 32.0,20.0 48.0,2.0 64.0,18.3"
+      },
+      {
+        "symbol": "^GSPC",
+        "label": "S&P 500",
+        "price": "$7,344.73",
+        "pct": 0.65,
+        "points": "0.0,20.0 16.0,12.6 32.0,18.2 48.0,2.0 64.0,8.7"
+      },
+      {
+        "symbol": "BTC-USD",
+        "label": "Bitcoin (USD)",
+        "price": "$60,362.00",
+        "pct": 2.35,
+        "points": "0.0,11.3 4.3,15.2 8.5,10.9 12.8,6.3 17.1,7.2 21.3,6.8 25.6,2.0 29.9,11.3 34.1,11.0 38.4,13.3 42.7,13.9 46.9,11.9 51.2,10.3 55.5,14.0 59.7,20.0 64.0,8.1"
+      },
+      {
+        "symbol": "ETH-USD",
+        "label": "Ethereum (USD)",
+        "price": "$1,693.06",
+        "pct": 3.69,
+        "points": "0.0,10.0 4.3,16.4 8.5,9.0 12.8,7.2 17.1,7.6 21.3,6.1 25.6,2.0 29.9,12.7 34.1,13.6 38.4,16.0 42.7,16.3 46.9,14.5 51.2,14.1 55.5,15.3 59.7,20.0 64.0,6.6"
+      },
+      {
+        "symbol": "SOL-USD",
+        "label": "Solana (USD)",
+        "price": "$72.87",
+        "pct": 3.44,
+        "points": "0.0,13.7 4.3,20.0 8.5,11.6 12.8,9.7 17.1,9.4 21.3,8.1 25.6,2.9 29.9,6.6 34.1,8.7 38.4,11.7 42.7,11.5 46.9,7.5 51.2,8.4 55.5,8.7 59.7,11.6 64.0,2.0"
+      }
+    ],
+    "economia_br": [
+      {
+        "source": "InfoMoney",
+        "title": "PMI: retração da indústria do Brasil se aprofunda em novembro com queda da demanda",
+        "link": "https://www.infomoney.com.br/economia/pmi-retracao-da-industria-do-brasil-se-aprofunda-em-novembro-com-queda-da-demanda/",
+        "timestamp": "2026-12-01T14:01:37+00:00",
+        "age": "11m"
+      },
+      {
+        "source": "InfoMoney",
+        "title": "XP e Visa lançam valet cortesia em restaurantes na cidade de São Paulo",
+        "link": "https://www.infomoney.com.br/consumo/xp-e-visa-lancam-valet-cortesia-em-restaurantes-na-cidade-de-sao-paulo/",
+        "timestamp": "2026-12-01T14:00:00+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Ibovespa Hoje Ao Vivo: Bolsa vira para queda e tenta sustentar os 177 mil pontos",
+        "link": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-01122026/",
+        "timestamp": "2026-12-01T13:59:29+00:00",
+        "age": "13m"
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Sabesp (SBSP3): reajuste tarifário supera projeções e pode elevar Ebitda em 2027",
+        "link": "https://www.infomoney.com.br/mercados/sabesp-sbsp3-reajuste-tarifario-supera-projecoes-e-pode-elevar-ebitda-em-2027/",
+        "timestamp": "2026-12-01T13:56:30+00:00",
+        "age": "16m"
+      },
+      {
+        "source": "InfoMoney",
+        "title": "Boulos deve deixar PSOL para se filiar ao PT ainda neste ano, diz jornal",
+        "link": "https://www.infomoney.com.br/politica/boulos-deve-deixar-psol-para-se-filiar-ao-pt-ainda-neste-ano-diz-jornal/",
+        "timestamp": "2026-12-01T13:55:38+00:00",
+        "age": "17m"
+      },
+      {
+        "source": "G1 Economia",
+        "title": "Renda, educação e saúde: o que falta para o Brasil chegar ao grupo mais alto do IDH?",
+        "link": "https://g1.globo.com/economia/noticia/2026/12/01/o-que-falta-para-o-brasil-avancar-no-idh.ghtml",
+        "timestamp": "2026-12-01T13:48:54+00:00",
+        "age": "24m"
+      },
+      {
+        "source": "Valor Investe",
+        "title": "Operação Iznop: PF mira suspeita de pirâmide com criptoativos",
+        "link": "https://valorinveste.globo.com/produtos/servicos-financeiros/noticia/2026/12/01/operacao-iznop-pf-mira-suposta-piramide-com-criptoativos.ghtml",
+        "timestamp": "2026-12-01T13:32:00+00:00",
+        "age": "41m"
+      },
+      {
+        "source": "Valor Investe",
+        "title": "A próxima era da liderança em sustentabilidade",
+        "link": "https://valorinveste.globo.com/blogs/sonia-consiglio/coluna/a-proxima-era-da-lideranca-em-sustentabilidade.ghtml",
+        "timestamp": "2026-12-01T12:25:17+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "G1 Economia",
+        "title": "Petrobras aumenta preço do querosene de aviação em dezembro",
+        "link": "https://g1.globo.com/economia/noticia/2026/12/01/petrobras-preco-querosene-de-aviacao-dezembro.ghtml",
+        "timestamp": "2026-12-01T12:13:31+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "G1 Economia",
+        "title": "Dólar inverte e passa a subir, de olho em dados econômicos e evento com Durigan e Trabuco",
+        "link": "https://g1.globo.com/economia/noticia/2026/12/01/dolar-ibovespa.ghtml",
+        "timestamp": "2026-12-01T12:00:00+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "Valor Investe",
+        "title": "Vale (VALE3), Sabesp (SBSP3), Oncoclínicas (ONCO3) e mais: veja os destaques das empresas",
+        "link": "https://valorinveste.globo.com/mercados/renda-variavel/empresas/noticia/2026/12/01/vale-vale3-sabesp-sbsp3-oncoclinicas-onco3-e-mais-veja-os-destaques-das-empresas.ghtml",
+        "timestamp": "2026-12-01T11:23:17+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "G1 Economia",
+        "title": "Ford vai encerrar produção de carros na Alemanha após quase 100 anos",
+        "link": "https://g1.globo.com/carros/noticia/2026/12/01/ford-alemanha-encerrar-producao.ghtml",
+        "timestamp": "2026-12-01T11:20:27+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "Valor Investe",
+        "title": "Operação da PF mira grupo suspeito de invadir sistemas de bancos",
+        "link": "https://valorinveste.globo.com/produtos/servicos-financeiros/noticia/2026/12/01/operacao-da-pf-mira-grupo-suspeito-de-invadir-sistemas-de-bancos.ghtml",
+        "timestamp": "2026-12-01T10:53:01+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "G1 Economia",
+        "title": "Brasil sobe no ranking de desenvolvimento humano e fica mais próximo de países desenvolvidos",
+        "link": "https://g1.globo.com/economia/noticia/2026/12/01/brasil-no-ranking-global-de-desenvolvimento-humano.ghtml",
+        "timestamp": "2026-12-01T10:48:54+00:00",
+        "age": "3h"
+      },
+      {
+        "source": "Valor Investe",
+        "title": "Fala de Trabuco e emprego nos EUA testam apetite dos mercados",
+        "link": "https://valorinveste.globo.com/objetivo/de-olho-no-mercado/noticia/2026/12/01/fala-de-trabuco-e-emprego-nos-eua-testam-apetite-dos-mercados.ghtml",
+        "timestamp": "2026-12-01T10:37:55+00:00",
+        "age": "3h"
+      }
+    ],
+    "cripto": [
+      {
+        "source": "CoinDesk",
+        "title": "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
+        "link": "https://www.coindesk.com/policy/2026/12/01/las-vegas-fraudster-gets-12-years-in-prison-for-usd24-million-fake-ai-crypto-mining-scheme",
+        "timestamp": "2026-12-01T14:05:47+00:00",
+        "age": "7m"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Uphold buys DLT Finance to expand into regulated tokenized securities in Europe",
+        "link": "https://www.coindesk.com/business/2026/12/01/uphold-buys-dlt-finance-to-expand-into-regulated-tokenized-securities-in-europe",
+        "timestamp": "2026-12-01T13:00:00+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
+        "link": "https://www.coindesk.com/tech/2026/12/01/ethereum-researcher-says-anthropic-s-ai-finding-vindicates-bitcoin-s-bet-on-hashes",
+        "timestamp": "2026-12-01T12:55:42+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Live updates: Bitcoin bounces after disastrous November",
+        "link": "https://www.coindesk.com/tech/2026/12/01/live-updates-bitcoin-bounces-after-disastrous-november",
+        "timestamp": "2026-12-01T12:51:11+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Livecoins",
+        "title": "PF deflagra operação contra OnilX após captação irregular e prende fundador de possível esquema ponzi",
+        "link": "https://livecoins.com.br/pf-deflagra-operacao-contra-onilx-apos-captacao-irregular-e-prende-fundador-de-possivel-esquema-ponzi/",
+        "timestamp": "2026-12-01T12:32:28+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks",
+        "link": "https://www.coindesk.com/business/2026/12/01/bitcoin-investor-s-caribbean-enclave-would-allow-only-crypto-focused-banks",
+        "timestamp": "2026-12-01T12:29:12+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "CoinDesk",
+        "title": "Bitcoin rebound on thin ice as corporate accumulation stalls, ETFs bleed",
+        "link": "https://www.coindesk.com/daybook-us/2026/12/01/bitcoin-rebound-on-thin-ice-as-corporate-accumulation-stalls-etfs-bleed",
+        "timestamp": "2026-12-01T12:22:36+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "Livecoins",
+        "title": "Hacker de ataque à rede Liquid movimenta 598,5 BTC e apaga rastro de 20 bitcoins em coinjoin",
+        "link": "https://livecoins.com.br/hacker-de-ataque-a-rede-liquid-movimenta-5985-btc-e-apaga-rastro-de-20-bitcoins-em-coinjoin/",
+        "timestamp": "2026-12-01T11:23:03+00:00",
+        "age": "2h"
+      },
+      {
+        "source": "Livecoins",
+        "title": "Deputado aciona Ministério da Fazenda e cobra explicações do Banco Central sobre fala de stablecoins e lavagem de dinheiro",
+        "link": "https://livecoins.com.br/deputado-aciona-ministerio-da-fazenda-e-cobra-explicacoes-do-banco-central-sobre-fala-de-stablecoins-e-lavagem-de-dinheiro/",
+        "timestamp": "2026-12-01T10:00:52+00:00",
+        "age": "4h"
+      },
+      {
+        "source": "Livecoins",
+        "title": "Bitcoin supera bancos e fintechs ao enviar US$ 1.000 de Nova York a São Paulo e economiza até R$ 332",
+        "link": "https://livecoins.com.br/bitcoin-supera-bancos-e-fintechs-ao-enviar-us-1-000-de-nova-york-a-sao-paulo-e-economiza-ate-r-332/",
+        "timestamp": "2026-11-30T21:25:34+00:00",
+        "age": "16h"
+      },
+      {
+        "source": "Livecoins",
+        "title": "Como a Coinbase protege criptoativos em carteiras e busca autorização do Banco Central no Brasil",
+        "link": "https://livecoins.com.br/como-a-coinbase-protege-criptoativos-em-carteiras-e-busca-autorizacao-do-banco-central-no-brasil/",
+        "timestamp": "2026-11-30T20:49:16+00:00",
+        "age": "17h"
+      },
+      {
+        "source": "Livecoins",
+        "title": "Mineradora de Bitcoin ligada ao caso Master é alvo de bloqueio de R$ 316 milhões",
+        "link": "https://livecoins.com.br/mineradora-de-bitcoin-ligada-ao-caso-master-e-alvo-de-bloqueio-de-r-316-milhoes/",
+        "timestamp": "2026-11-30T19:58:20+00:00",
+        "age": "18h"
+      }
+    ],
+    "globais": [
+      {
+        "source": "CNBC Finance",
+        "title": "Gen Z is more likely to bet on sports than invest, poll finds",
+        "link": "https://www.cnbc.com/2026/12/01/gen-z-sports-betting-investing.html",
+        "timestamp": "2026-12-01T13:03:57+00:00",
+        "age": "1h"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "China restricts exports of humanoid robots — and underlying tech",
+        "link": "https://www.cnbc.com/2026/12/01/china-humanoid-robot-export-controls.html",
+        "timestamp": "2026-12-01T02:56:04+00:00",
+        "age": "11h"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "Bill Ackman sees a ‘bull run’ to end 2026",
+        "link": "https://www.cnbc.com/2026/11/30/bill-ackman-sees-a-bull-run-to-end-2026.html",
+        "timestamp": "2026-11-30T13:39:19+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "Liesman: Nvidia whiplash tests Kevin Warsh’s push to read market signals",
+        "link": "https://www.cnbc.com/2026/11/25/nvidia-kevin-warsh-fed-market-signals.html",
+        "timestamp": "2026-11-27T13:29:43+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
+        "link": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+        "timestamp": "2026-11-27T13:21:56+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "Semiconductor chips are the new oil. Here's why",
+        "link": "https://www.cnbc.com/2026/11/26/semiconductor-chips-are-the-new-oil-heres-why.html",
+        "timestamp": "2026-11-26T17:52:15+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "CNBC Finance",
+        "title": "Buyer beware? Nvidia's volatile swings expose risks of single-stock ETFs",
+        "link": "https://www.cnbc.com/2026/11/26/nvidias-volatile-swings-expose-risks-of-single-stock-etfs.html",
+        "timestamp": "2026-11-26T16:00:01+00:00",
+        "age": "4d"
+      }
+    ]
+  },
+  "jobs": {
+    "oportunidades_br": [
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Software Engineer Python + Java + Node.js (USD-based pay) #Júnior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33950-software-engineer-python-java-node-js-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T19:08:03+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: AI Trainer (Life Sciences) Python + PyTorch + Pandas (USD-based pay) #Pleno #Full Stack",
+        "link": "http://programathor.com.br/jobs/33949-ai-trainer-life-sciences-python-pytorch-pandas-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T19:04:21+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Software Engineer Claude + AI Agents (USD-based pay) #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33948-software-engineer-claude-ai-agents-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T19:04:04+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: AI Engineer LLM + AI Agents + RAG (USD-based pay) #Pleno #Full Stack",
+        "link": "http://programathor.com.br/jobs/33947-ai-engineer-llm-ai-agents-rag-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T19:03:33+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Engenheiro Eletrônico (Qucs-S) Treinamento de IA Pleno #Pleno #Back-End",
+        "link": "http://programathor.com.br/jobs/33872-engenheiro-eletronico-qucs-s-treinamento-de-ia-pleno?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T17:57:59+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Desenvolvedor de Jogos Python (Panda3D) Treinamento de IA Pleno #Pleno #Back-End",
+        "link": "http://programathor.com.br/jobs/33873-desenvolvedor-de-jogos-python-panda3d-treinamento-de-ia-pleno?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T17:55:12+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Especialista SolidWorks (Treinamento de IA) + Sênior #Pleno #Back-End",
+        "link": "http://programathor.com.br/jobs/33871-especialista-solidworks-treinamento-de-ia-senior?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-26T17:51:56+00:00",
+        "age": "4d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Desenvolvedor(a) Full Stack #Pleno #Full Stack",
+        "link": "http://programathor.com.br/jobs/33938-desenvolvedor-a-full-stack?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-25T22:47:26+00:00",
+        "age": "5d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Senior React & Node Developer #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33946-senior-react-node-developer?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-25T15:46:00+00:00",
+        "age": "5d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Senior React & Python Developer #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33945-senior-react-python-developer?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-25T15:45:40+00:00",
+        "age": "5d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Senior React & Ruby Developer #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33942-senior-react-ruby-developer?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-25T15:44:44+00:00",
+        "age": "5d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Full-stack Developer Angular + SQL Server + Azure (USD-based pay) #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33936-full-stack-developer-angular-sql-server-azure-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-25T00:38:51+00:00",
+        "age": "6d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: QA Engineer (Manual and Automation) Azure + TypeScript + JavaScript (USD-based pay) #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33937-qa-engineer-manual-and-automation-azure-typescript-javascript-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-25T00:38:38+00:00",
+        "age": "6d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Desenvolvedor(a) Python Júnior #Júnior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33935-desenvolvedor-a-python-junior?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-24T17:01:28+00:00",
+        "age": "6d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Full-stack Engineer Kafka + MySQL + Node.js (USD-based pay) #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33931-full-stack-engineer-kafka-mysql-node-js-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-23T16:59:35+00:00",
+        "age": "7d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Integration Engineer Python + AWS Lambda + JavaScript (USD-based pay) #Pleno #Back-End",
+        "link": "http://programathor.com.br/jobs/33930-integration-engineer-python-aws-lambda-javascript-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-23T16:59:15+00:00",
+        "age": "7d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Full-stack Engineer Python + Docker + PostgreSQL (USD-based pay) #Pleno #Full Stack",
+        "link": "http://programathor.com.br/jobs/33929-full-stack-engineer-python-docker-postgresql-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-23T16:59:08+00:00",
+        "age": "7d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Lead Database & Data Platform Engineer MySQL + AWS + Snowflake (USD-based pay) #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33928-lead-database-data-platform-engineer-mysql-aws-snowflake-usd-based-pay?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-23T16:54:29+00:00",
+        "age": "7d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Desenvolvedor(a) Júnior · Sustentação #Júnior #Back-End",
+        "link": "http://programathor.com.br/jobs/33925-desenvolvedor-a-junior-sustentacao?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-22T00:19:20+00:00",
+        "age": "9d"
+      },
+      {
+        "source": "Programathor - Infra & DevOps",
+        "title": "Vaga: Desenvolvedor(a) Sênior #Sênior #Full Stack",
+        "link": "http://programathor.com.br/jobs/33926-desenvolvedor-a-senior?utm_source=social&utm_campaign=flux-rss",
+        "timestamp": "2026-11-22T00:15:23+00:00",
+        "age": "9d"
+      }
+    ],
+    "remoto_intl": [
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Keeper Security: Manager, GTM Governance",
+        "link": "https://weworkremotely.com/remote-jobs/keeper-security-manager-gtm-governance",
+        "timestamp": "2026-12-01T06:03:30+00:00",
+        "age": "8h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Upstart: Senior Data Platform Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/upstart-senior-data-platform-engineer",
+        "timestamp": "2026-12-01T06:01:51+00:00",
+        "age": "8h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "MANTECH: DevOps Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/mantech-devops-engineer",
+        "timestamp": "2026-12-01T01:20:44+00:00",
+        "age": "12h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Maven Clinic: Staff Security Engineer, Detection & Response",
+        "link": "https://weworkremotely.com/remote-jobs/maven-clinic-staff-security-engineer-detection-response",
+        "timestamp": "2026-11-30T18:33:26+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Ping Identity: Senior Engineering Manager - Developer Platform (DevEx)",
+        "link": "https://weworkremotely.com/remote-jobs/ping-identity-senior-engineering-manager-developer-platform-devex",
+        "timestamp": "2026-11-30T18:33:23+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Sezzle: Principal Infrastructure Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/sezzle-principal-infrastructure-engineer",
+        "timestamp": "2026-11-30T18:32:46+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Sezzle: Principal Infrastructure Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/sezzle-principal-infrastructure-engineer",
+        "timestamp": "2026-11-30T18:32:46+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Dropbox: Security Engineer, Offensive Security",
+        "link": "https://weworkremotely.com/remote-jobs/dropbox-security-engineer-offensive-security-1",
+        "timestamp": "2026-11-30T18:31:38+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Dropbox: Security Engineer, Offensive Security",
+        "link": "https://weworkremotely.com/remote-jobs/dropbox-security-engineer-offensive-security",
+        "timestamp": "2026-11-30T18:31:33+00:00",
+        "age": "19h"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Coupa: VP, Software Engineering, Quality and Developer Experience - 11981",
+        "link": "https://weworkremotely.com/remote-jobs/coupa-vp-software-engineering-quality-and-developer-experience-11981",
+        "timestamp": "2026-11-30T15:20:33+00:00",
+        "age": "22h"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Vonage: Mid-Market Account Manager (German Speaking) [customer support]",
+        "link": "https://remoteOK.com/remote-jobs/remote-mid-market-account-manager-german-speaking-vonage-1138361",
+        "timestamp": "2026-11-30T11:20:42+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Keeper Security: Lead QA Engineer, Enterprise Platform",
+        "link": "https://weworkremotely.com/remote-jobs/keeper-security-lead-qa-engineer-enterprise-platform",
+        "timestamp": "2026-11-30T06:04:16+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Vercel: Security Software Engineer, Detection & Response",
+        "link": "https://weworkremotely.com/remote-jobs/vercel-security-software-engineer-detection-response",
+        "timestamp": "2026-11-30T06:03:24+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Zscaler: Insider Risk Security Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/zscaler-insider-risk-security-engineer",
+        "timestamp": "2026-11-30T06:02:34+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Maven Clinic: Senior Security Engineer, Detection & Response",
+        "link": "https://weworkremotely.com/remote-jobs/maven-clinic-senior-security-engineer-detection-response",
+        "timestamp": "2026-11-30T06:02:02+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Dropbox: Security Engineer, IAM",
+        "link": "https://weworkremotely.com/remote-jobs/dropbox-security-engineer-iam",
+        "timestamp": "2026-11-30T06:01:42+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "ElevenLabs: GTM Lead - Outbound & Prospecting [sales]",
+        "link": "https://remoteOK.com/remote-jobs/remote-gtm-lead-outbound-prospecting-elevenlabs-1138360",
+        "timestamp": "2026-11-30T04:40:38+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "M3USA: Vice President, Technology and Product (Remote) [other]",
+        "link": "https://remoteOK.com/remote-jobs/remote-vice-president-technology-and-product-remote-m3usa-1138359",
+        "timestamp": "2026-11-30T03:40:43+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Fortune Brands: Cyber Security Manager (Governance, Risk and Compliance) [devops]",
+        "link": "https://remoteOK.com/remote-jobs/remote-cyber-security-manager-governance-risk-and-compliance-fortune-brands-1138358",
+        "timestamp": "2026-11-30T03:20:55+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Turner & Townsend: Architectural Design Coordinator - EV Construction [other]",
+        "link": "https://remoteOK.com/remote-jobs/remote-architectural-design-coordinator-ev-construction-turner-townsend-1138357",
+        "timestamp": "2026-11-30T03:00:55+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "M3USA: Regional Director of Clinical Operations (West Coast) - Remote [exec]",
+        "link": "https://remoteOK.com/remote-jobs/remote-regional-director-of-clinical-operations-west-coast-remote-m3usa-1138356",
+        "timestamp": "2026-11-30T02:40:45+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Intuitive: Endoluminal Market Access Manager UK [exec]",
+        "link": "https://remoteOK.com/remote-jobs/remote-endoluminal-market-access-manager-uk-intuitive-1138355",
+        "timestamp": "2026-11-30T02:20:42+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Travoom: Principal AI Architect â OleOle [other]",
+        "link": "https://remoteOK.com/remote-jobs/remote-principal-ai-architect-oleole-travoom-1138353",
+        "timestamp": "2026-11-30T01:40:44+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Cielo: Senior Brand & Digital Consultant [other]",
+        "link": "https://remoteOK.com/remote-jobs/remote-senior-brand-digital-consultant-cielo-1138352",
+        "timestamp": "2026-11-30T01:20:45+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "M3USA: Senior Project Manager, Market Research (Remote) [exec]",
+        "link": "https://remoteOK.com/remote-jobs/remote-senior-project-manager-market-research-remote-m3usa-1138351",
+        "timestamp": "2026-11-30T01:00:52+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Turner & Townsend: Risk Manager - Aviation - Construction",
+        "link": "https://weworkremotely.com/remote-jobs/turner-townsend-risk-manager-aviation-construction",
+        "timestamp": "2026-11-29T20:40:50+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Turner & Townsend: Project Administrative Office Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/turner-townsend-project-administrative-office-engineer",
+        "timestamp": "2026-11-29T20:00:50+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "TRM Labs: Leadership Recruiter, R&D [exec]",
+        "link": "https://remoteOK.com/remote-jobs/remote-leadership-recruiter-rd-trm-labs-1138347",
+        "timestamp": "2026-11-29T19:40:47+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Ping Identity: Senior Director, Site Reliability Engineering",
+        "link": "https://weworkremotely.com/remote-jobs/ping-identity-senior-director-site-reliability-engineering",
+        "timestamp": "2026-11-29T18:32:54+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Ping Identity: Senior Director, GTM Solutions",
+        "link": "https://weworkremotely.com/remote-jobs/ping-identity-senior-director-gtm-solutions",
+        "timestamp": "2026-11-29T18:32:49+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Keeper Security: IT Support Specialist, Tier 2",
+        "link": "https://weworkremotely.com/remote-jobs/keeper-security-it-support-specialist-tier-2",
+        "timestamp": "2026-11-29T18:32:14+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Keeper Security: Inside Sales Representative MM, EMEA (PAM)",
+        "link": "https://weworkremotely.com/remote-jobs/keeper-security-inside-sales-representative-mm-emea-pam",
+        "timestamp": "2026-11-29T18:32:14+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "NielsenIQ: Principal Software Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/nielseniq-principal-software-engineer",
+        "timestamp": "2026-11-29T16:40:49+00:00",
+        "age": "1d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "John Snow Labs: Healthcare Data Scientist (Remote, International)",
+        "link": "https://weworkremotely.com/remote-jobs/john-snow-labs-healthcare-data-scientist-remote-international",
+        "timestamp": "2026-11-29T13:00:58+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Keeper Security: Implementation Specialist",
+        "link": "https://weworkremotely.com/remote-jobs/keeper-security-implementation-specialist",
+        "timestamp": "2026-11-29T06:03:03+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "We Work Remotely - DevOps/Sysadmin",
+        "title": "Keeper Security: Implementation Engineer",
+        "link": "https://weworkremotely.com/remote-jobs/keeper-security-implementation-engineer",
+        "timestamp": "2026-11-29T06:02:58+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Allegis Global Solutions: Fieldglass/Beeline/VNDLY Technology Consultant [programming]",
+        "link": "https://remoteOK.com/remote-jobs/remote-fieldglass-beeline-vndly-technology-consultant-allegis-global-solutions-1138343",
+        "timestamp": "2026-11-29T03:40:44+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "NielsenIQ: Regional Payroll Director, Americas [programming]",
+        "link": "https://remoteOK.com/remote-jobs/remote-regional-payroll-director-americas-nielseniq-1138342",
+        "timestamp": "2026-11-29T03:20:43+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Veremark: Data Analyst - Platform Migration [programming]",
+        "link": "https://remoteOK.com/remote-jobs/remote-data-analyst-platform-migration-veremark-1138339",
+        "timestamp": "2026-11-29T02:20:43+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Travoom: Principal Backend Architect â Rust & Distributed Systems [programming]",
+        "link": "https://remoteOK.com/remote-jobs/remote-principal-backend-architect-rust-distributed-systems-travoom-1138338",
+        "timestamp": "2026-11-29T02:00:51+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Truelogic Software: Senior Full-Stack Engineer (React/Next.js) - Media Production [exec]",
+        "link": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-react-next-js-media-production-truelogic-software-1138333",
+        "timestamp": "2026-11-29T00:20:38+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Truelogic Software: Senior Full-stack Engineer (Python/React) - Advertising [exec]",
+        "link": "https://remoteOK.com/remote-jobs/remote-senior-full-stack-engineer-python-react-advertising-truelogic-software-1138332",
+        "timestamp": "2026-11-29T00:00:47+00:00",
+        "age": "2d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Convertros: Appointment Setter [education, marketing, sales, full time]",
+        "link": "https://remoteOK.com/remote-jobs/remote-appointment-setter-convertros-1138257",
+        "timestamp": "2026-11-28T08:00:06+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Veremark: Account Manager [sales]",
+        "link": "https://remoteOK.com/remote-jobs/remote-account-manager-veremark-1138253",
+        "timestamp": "2026-11-28T06:40:39+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Intuitive: Endoluminal Sales Representative [sales]",
+        "link": "https://remoteOK.com/remote-jobs/remote-endoluminal-sales-representative-intuitive-1138251",
+        "timestamp": "2026-11-28T06:00:45+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Travoom: Principal AI translation architect 200 languages Rust [marketing]",
+        "link": "https://remoteOK.com/remote-jobs/remote-principal-ai-translation-architect-200-languages-rust-travoom-1138249",
+        "timestamp": "2026-11-28T05:20:44+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "EVERSANA: Virtual Sales Representative - Dermatology - Remote [sales]",
+        "link": "https://remoteOK.com/remote-jobs/remote-virtual-sales-representative-dermatology-remote-eversana-1138248",
+        "timestamp": "2026-11-28T05:00:46+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "The Nielsen Company: Pricing & Monetization Strategist / Manager [sales]",
+        "link": "https://remoteOK.com/remote-jobs/remote-pricing-monetization-strategist-manager-the-nielsen-company-1138247",
+        "timestamp": "2026-11-28T04:40:52+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "Gerresheimer: Commercial Business Development Manager - Syringes [sales]",
+        "link": "https://remoteOK.com/remote-jobs/remote-commercial-business-development-manager-syringes-gerresheimer-1138246",
+        "timestamp": "2026-11-28T04:20:40+00:00",
+        "age": "3d"
+      },
+      {
+        "source": "RemoteOK - API Oficial",
+        "title": "NielsenIQ: Senior Research Director, Customer Success [customer support]",
+        "link": "https://remoteOK.com/remote-jobs/remote-senior-research-director-customer-success-nielseniq-1138245",
+        "timestamp": "2026-11-28T04:00:45+00:00",
+        "age": "3d"
+      }
+    ],
+    "buscas_diretas": {
+      "Sao Paulo (Hibrido / Presencial)": [
+        {
+          "name": "LinkedIn - Especialista / Sr Redes & Firewall (SP)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Especialista%20Redes%20OR%20Fortinet%20OR%20Cisco&location=S%C3%A3o%20Paulo"
+        },
+        {
+          "name": "LinkedIn - Cloud Architect / Network Security (SP)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Cloud%20Architect%20OR%20Network%20Security&location=S%C3%A3o%20Paulo"
+        },
+        {
+          "name": "LinkedIn - NetOps / Automacao de Redes (SP)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=NetOps%20OR%20Automacao%20Redes%20OR%20Terraform&location=S%C3%A3o%20Paulo"
+        }
+      ],
+      "Brasil & LATAM (Remoto)": [
+        {
+          "name": "LinkedIn - Especialista Redes & Cloud (Remoto BR)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Redes%20Cloud%20OR%20Infraestrutura%20Senior&location=Brasil&f_WT=2"
+        },
+        {
+          "name": "LinkedIn - Network Engineer / NetOps (LATAM)",
+          "url": "https://www.linkedin.com/jobs/search/?keywords=Network%20Engineer%20OR%20NetOps%20OR%20DevNetOps&f_WT=2"
+        },
+        {
+          "name": "Gupy - Redes, Cloud & Seguranca",
+          "url": "https://portal.gupy.io/job-search/term=redes%20cloud"
+        },
+        {
+          "name": "Programathor - DevOps & Infraestrutura",
+          "url": "https://programathor.com.br/jobs-devops"
+        }
+      ]
+    },
+    "portais_complementares": [
+      {
+        "name": "GeekHunter (Especialistas)",
+        "url": "https://www.geekhunter.com.br/"
+      },
+      {
+        "name": "Revelo (Tech Senior)",
+        "url": "https://www.revelo.com.br/"
+      },
+      {
+        "name": "Wellfound (Startups Remoto)",
+        "url": "https://wellfound.com/role/r/devops-engineer"
+      },
+      {
+        "name": "We Work Remotely (DevOps)",
+        "url": "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs"
+      },
+      {
+        "name": "RemoteOK (Network & Cloud)",
+        "url": "https://remoteok.com/remote-network-jobs"
+      }
+    ]
+  }
+}
