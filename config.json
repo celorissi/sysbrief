@@ -306,6 +306,16 @@
         "name": "Manual do Usuário",
         "url": "https://manualdousuario.net/feed/",
         "enabled": false
+      },
+      {
+        "name": "Olhar Digital",
+        "url": "https://olhardigital.com.br/feed/",
+        "enabled": true
+      },
+      {
+        "name": "Hardware.com.br",
+        "url": "https://www.hardware.com.br/feed/",
+        "enabled": false
       }
     ],
     "ia_cloud": [
@@ -353,12 +363,12 @@
       {
         "name": "G1 Politica",
         "url": "https://g1.globo.com/rss/g1/politica/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Poder360",
         "url": "https://www.poder360.com.br/feed/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Folha - Poder",
@@ -368,14 +378,14 @@
       {
         "name": "CNN Brasil",
         "url": "https://www.cnnbrasil.com.br/feed/",
-        "enabled": false
+        "enabled": true
       }
     ],
     "internacional": [
       {
         "name": "DW Brasil",
         "url": "https://rss.dw.com/xml/rss-br-all",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "BBC World",
@@ -385,7 +395,7 @@
       {
         "name": "G1 Mundo",
         "url": "https://g1.globo.com/rss/g1/mundo/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "The Guardian World",
@@ -402,7 +412,7 @@
       {
         "name": "Al Jazeera",
         "url": "https://www.aljazeera.com/xml/rss/all.xml",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Breaking Defense",
@@ -470,44 +480,44 @@
       {
         "name": "InfoMoney",
         "url": "https://www.infomoney.com.br/feed/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "G1 Economia",
         "url": "https://g1.globo.com/rss/g1/economia/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Valor Investe",
         "url": "https://valorinveste.globo.com/rss/valorinveste/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Folha - Mercado",
         "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Money Times",
         "url": "https://www.moneytimes.com.br/feed/",
-        "enabled": true
+        "enabled": false
       }
     ],
     "cripto": [
       {
         "name": "Livecoins",
         "url": "https://livecoins.com.br/feed/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "CoinDesk",
         "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Cointelegraph Brasil",
         "url": "https://br.cointelegraph.com/rss",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Portal do Bitcoin",
@@ -519,17 +529,17 @@
       {
         "name": "CNBC Finance",
         "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "MarketWatch Top Stories",
         "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Yahoo Finance",
         "url": "https://finance.yahoo.com/news/rssindex",
-        "enabled": true
+        "enabled": false
       }
     ]
   },
