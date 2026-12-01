@@ -1,5 +1,7 @@
 # SysBrief
 
+![Tela Inicial do SysBrief](docs/preview-inicio.png)
+
 Dashboard de briefing diário para monitoramento de incidentes, tecnologia, notícias, finanças, vagas e clima. A aplicação usa Flask, Gunicorn e Docker e foi projetada para execução contínua em servidores e dispositivos ARM, como o Raspberry Pi.
 
 ## Recursos
