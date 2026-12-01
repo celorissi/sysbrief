@@ -8,10 +8,15 @@
   <title>SysBrief</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    html, body {
+      background-color: var(--bg) !important;
+      color: var(--text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
     :root, [data-theme="glance"] {
-      --bg: #15151e;
-      --panel: #191924;
-      --border: #262636;
+      --bg: #0f131c;
+      --panel: #171d2b;
+      --border: #263045;
       --text: #c8cad8;
       --text-strong: #eef0fa;
       --muted: #7c8098;
@@ -20,9 +25,9 @@
       --accent: #7ba3f5;
     }
     [data-theme="emerald"] {
-      --bg: #0b1210;
-      --panel: #101a17;
-      --border: #1d302a;
+      --bg: #081814;
+      --panel: #0f2620;
+      --border: #1b3f35;
       --text: #c6ded6;
       --text-strong: #ecfdf5;
       --muted: #6b9084;
@@ -31,23 +36,23 @@
       --accent: #10b981;
     }
     [data-theme="dracula"] {
-      --bg: #181825;
-      --panel: #1e1e2e;
-      --border: #313244;
+      --bg: #171326;
+      --panel: #221c38;
+      --border: #362d57;
       --text: #cdd6f4;
       --text-strong: #f5e0dc;
-      --muted: #7f849c;
+      --muted: #8a84a8;
       --link: #cba6f7;
       --link-hover: #f5c2e7;
       --accent: #cba6f7;
     }
     [data-theme="amber"] {
-      --bg: #161412;
-      --panel: #1e1b18;
-      --border: #332d27;
+      --bg: #1c1610;
+      --panel: #271f17;
+      --border: #3f3225;
       --text: #dfd5c7;
       --text-strong: #fef3c7;
-      --muted: #8c7e6d;
+      --muted: #9a8975;
       --link: #fbbf24;
       --link-hover: #fde68a;
       --accent: #f59e0b;
@@ -374,12 +379,20 @@
       --text: #c9d1d9 !important; --text-main: #c9d1d9 !important;
       --text-strong: #f0f6fc !important; --muted: #8b949e !important; --accent: #38bdf8 !important;
     }
-    html[data-sb-pal="paper"], body[data-sb-pal="paper"] {
+    html[data-sb-pal="paper"], body[data-sb-pal="paper"],
+    html[data-sb-pal="light"], body[data-sb-pal="light"] {
       --bg: #f4f1ea !important; --bg-main: #f4f1ea !important; --bg-body: #f4f1ea !important;
       --panel: #fbfaf7 !important; --surface: #fbfaf7 !important; --card: #fbfaf7 !important;
       --border: #ddd7ca !important; --border-color: #ddd7ca !important;
       --text: #2c2a27 !important; --text-main: #2c2a27 !important;
       --text-strong: #141312 !important; --muted: #6b665e !important; --accent: #8b2635 !important;
+    }
+    html[data-sb-pal="dracula"], body[data-sb-pal="dracula"] {
+      --bg: #171326 !important; --bg-main: #171326 !important; --bg-body: #171326 !important;
+      --panel: #221c38 !important; --surface: #221c38 !important; --card: #221c38 !important;
+      --border: #362d57 !important; --border-color: #362d57 !important;
+      --text: #cdd6f4 !important; --text-main: #cdd6f4 !important;
+      --text-strong: #f5e0dc !important; --muted: #8a84a8 !important; --accent: #cba6f7 !important;
     }
     html[data-sb-pal="nord"], body[data-sb-pal="nord"] {
       --bg: #141923 !important; --bg-main: #141923 !important; --bg-body: #141923 !important;
@@ -1320,13 +1333,31 @@
 
     // --- TEMA ---
     (function initTheme() {
-      const saved = localStorage.getItem(THEME_KEY) || 'glance';
-      document.documentElement.setAttribute('data-theme', saved);
+      const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem('sb_pal') || 'glance';
+      try {
+        localStorage.setItem(THEME_KEY, saved);
+        localStorage.setItem('sb_pal', saved === 'light' ? 'paper' : saved);
+      } catch (e) {}
+      applyThemeAttrs(saved);
     })();
 
-    function setTheme(name) {
+    function applyThemeAttrs(name) {
+      const pal = (name === 'light') ? 'paper' : name;
       document.documentElement.setAttribute('data-theme', name);
-      localStorage.setItem(THEME_KEY, name);
+      document.documentElement.setAttribute('data-sb-pal', pal);
+      if (document.body) {
+        document.body.setAttribute('data-theme', name);
+        document.body.setAttribute('data-sb-pal', pal);
+        document.body.setAttribute('data-palette', pal);
+      }
+    }
+
+    function setTheme(name) {
+      applyThemeAttrs(name);
+      try {
+        localStorage.setItem(THEME_KEY, name);
+        localStorage.setItem('sb_pal', name === 'light' ? 'paper' : name);
+      } catch (e) {}
     }
 
     // --- NOTICIAS LIDAS ---

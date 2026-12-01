@@ -104,12 +104,12 @@
       {
         "name": "UOL Notícias",
         "url": "https://rss.uol.com.br/feed/noticias.xml",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Agência Brasil",
         "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
-        "enabled": false
+        "enabled": true
       }
     ]
   },
@@ -273,7 +273,7 @@
       {
         "name": "TabNews",
         "url": "https://www.tabnews.com.br/recentes/rss",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Lobsters",
@@ -290,12 +290,12 @@
       {
         "name": "Canaltech",
         "url": "https://canaltech.com.br/rss/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Tecnoblog",
         "url": "https://tecnoblog.net/feed/",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Convergência Digital",
@@ -322,12 +322,12 @@
       {
         "name": "Ars Technica",
         "url": "https://feeds.arstechnica.com/arstechnica/index",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "The Verge",
         "url": "https://www.theverge.com/rss/index.xml",
-        "enabled": true
+        "enabled": false
       },
       {
         "name": "Google Cloud Blog",
@@ -354,7 +354,7 @@
       {
         "name": "Hacker News",
         "url": "https://hnrss.org/frontpage",
-        "enabled": true
+        "enabled": false
       }
     ]
   },
