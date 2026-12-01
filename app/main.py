@@ -46,6 +46,11 @@ def index():
     }
     return render_template("index.html", data=data, active_tab=tab, t=time_info)
 
+
+@app.route("/favicon.ico")
+def favicon_ico():
+    return app.send_static_file("favicon.png")
+
 @app.route("/api/cache")
 def api_cache():
     return jsonify(load_cache())
