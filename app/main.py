@@ -8,6 +8,30 @@ from collector import CACHE_PATH, collect_all
 
 app = Flask(__name__)
 
+
+def _write_json_safe(target_path, payload):
+    import time
+    tmp_path = f"{target_path}.{os.getpid()}.tmp"
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2)
+    with open(tmp_path, "w", encoding="utf-8") as tf:
+        tf.write(serialized)
+    try:
+        os.replace(tmp_path, target_path)
+        return
+    except OSError:
+        for _ in range(5):
+            try:
+                with open(target_path, "w", encoding="utf-8") as df:
+                    df.write(serialized)
+                break
+            except OSError:
+                time.sleep(0.1)
+        try:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        except Exception:
+            pass
+
 def load_cache():
     import time
     if not os.path.exists(CACHE_PATH):
@@ -118,19 +142,13 @@ def api_add_weather_location():
     if not any(x.get("id") == loc_id for x in locs):
         locs.append(loc_obj)
         cfg_data["weather_locations"] = locs
-        tmp_cfg = f"{CONFIG_PATH}.{os.getpid()}.tmp"
-        with open(tmp_cfg, "w", encoding="utf-8") as f:
-            json.dump(cfg_data, f, ensure_ascii=False, indent=2)
-        os.replace(tmp_cfg, CONFIG_PATH)
+        _write_json_safe(CONFIG_PATH, cfg_data)
 
     cache_data = load_cache()
     w_block = cache_data.setdefault("weather", {})
     regions = w_block.setdefault("regions", {})
     regions[loc_id] = weather_entry
-    tmp_cache = f"{CACHE_PATH}.{os.getpid()}.tmp"
-    with open(tmp_cache, "w", encoding="utf-8") as f:
-        json.dump(cache_data, f, ensure_ascii=False, indent=2)
-    os.replace(tmp_cache, CACHE_PATH)
+    _write_json_safe(CACHE_PATH, cache_data)
 
     return jsonify({"status": "ok", "id": loc_id, "location": loc_obj, "weather": weather_entry})
 
@@ -162,10 +180,7 @@ def api_delete_weather_location(loc_id):
         first_region = next(iter(regions.values()))
         cache_data["weather"] = {**first_region, "regions": regions}
 
-    tmp_cache = f"{CACHE_PATH}.{os.getpid()}.tmp"
-    with open(tmp_cache, "w", encoding="utf-8") as f:
-        json.dump(cache_data, f, ensure_ascii=False, indent=2)
-    os.replace(tmp_cache, CACHE_PATH)
+    _write_json_safe(CACHE_PATH, cache_data)
 
     return jsonify({"status": "ok", "remaining": len(new_locs)})
 
