@@ -161,28 +161,44 @@ def api_delete_weather_location(loc_id):
         cfg_data = json.load(f)
 
     locs = cfg_data.get("weather_locations") or []
-    if len(locs) <= 1:
-        return jsonify({"error": "Mantenha pelo menos uma cidade cadastrada."}), 400
-
-    new_locs = [x for x in locs if x.get("id") != loc_id and not str(x.get("id", "")).endswith(f"_{loc_id}") and f"_{loc_id}" not in str(x.get("id", ""))]
-    cfg_data["weather_locations"] = new_locs
-    tmp_cfg = f"{CONFIG_PATH}.{os.getpid()}.tmp"
-    with open(tmp_cfg, "w", encoding="utf-8") as f:
-        json.dump(cfg_data, f, ensure_ascii=False, indent=2)
-    os.replace(tmp_cfg, CONFIG_PATH)
-
     cache_data = load_cache()
     w_block = cache_data.get("weather") or {}
     regions = w_block.get("regions") or {}
-    regions.pop(loc_id, None)
 
-    if w_block.get("id") == loc_id and regions:
+    matched_keys = [
+        k for k in regions.keys()
+        if k == loc_id or k.endswith(f"_{loc_id}") or f"_{loc_id}" in k
+    ]
+    matches_cfg = any(
+        x.get("id") == loc_id
+        or str(x.get("id", "")).endswith(f"_{loc_id}")
+        or f"_{loc_id}" in str(x.get("id", ""))
+        for x in locs
+    )
+
+    total_items = max(len(locs), len(regions))
+    if total_items <= 1:
+        return jsonify({"error": "Mantenha pelo menos uma cidade cadastrada."}), 400
+
+    if matches_cfg and len(locs) > 1:
+        cfg_data["weather_locations"] = [
+            x for x in locs
+            if x.get("id") != loc_id
+            and not str(x.get("id", "")).endswith(f"_{loc_id}")
+            and f"_{loc_id}" not in str(x.get("id", ""))
+        ]
+        _write_json_safe(CONFIG_PATH, cfg_data)
+
+    for k in matched_keys:
+        regions.pop(k, None)
+
+    if w_block.get("id") in matched_keys and regions:
         first_region = next(iter(regions.values()))
         cache_data["weather"] = {**first_region, "regions": regions}
 
     _write_json_safe(CACHE_PATH, cache_data)
 
-    return jsonify({"status": "ok", "remaining": len(new_locs)})
+    return jsonify({"status": "ok", "remaining": len(regions or cfg_data.get("weather_locations") or [])})
 
 @app.route("/api/refresh", methods=["POST"])
 def api_refresh():
