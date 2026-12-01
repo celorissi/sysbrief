@@ -87,6 +87,8 @@ def fetch_feeds(feeds, max_age_hours=None, strict_time=False, skip_maintenance=F
     items = []
 
     for f in feeds:
+        if f.get("enabled") is False:
+            continue
         try:
             if f.get("type") == "remoteok_json":
                 items.extend(fetch_remoteok_json(f, max_age_hours=max_age_hours or 360, limit=limit_per_feed))

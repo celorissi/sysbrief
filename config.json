@@ -98,7 +98,18 @@
     "giro_rapido": [
       {
         "name": "G1 Destaques",
-        "url": "https://g1.globo.com/rss/g1/"
+        "url": "https://g1.globo.com/rss/g1/",
+        "enabled": true
+      },
+      {
+        "name": "UOL Notícias",
+        "url": "https://rss.uol.com.br/feed/noticias.xml",
+        "enabled": false
+      },
+      {
+        "name": "Agência Brasil",
+        "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+        "enabled": false
       }
     ]
   },
@@ -106,41 +117,90 @@
     "incident_feeds": [
       {
         "name": "Google Cloud",
-        "url": "https://status.cloud.google.com/en/feed.atom"
+        "url": "https://status.cloud.google.com/en/feed.atom",
+        "enabled": true
       },
       {
         "name": "Cloudflare",
-        "url": "https://www.cloudflarestatus.com/history.rss"
+        "url": "https://www.cloudflarestatus.com/history.rss",
+        "enabled": true
       },
       {
         "name": "GitHub",
-        "url": "https://www.githubstatus.com/history.rss"
+        "url": "https://www.githubstatus.com/history.rss",
+        "enabled": true
       },
       {
         "name": "OpenAI",
-        "url": "https://status.openai.com/history.rss"
+        "url": "https://status.openai.com/history.rss",
+        "enabled": true
       },
       {
         "name": "Discord",
-        "url": "https://discordstatus.com/history.rss"
+        "url": "https://discordstatus.com/history.rss",
+        "enabled": true
+      },
+      {
+        "name": "AWS Health (Service Events)",
+        "url": "https://status.aws.amazon.com/rss/all.rss",
+        "enabled": false
+      },
+      {
+        "name": "Azure Status",
+        "url": "https://azurestatuscdn.azureedge.net/en-us/status/feed/",
+        "enabled": false
+      },
+      {
+        "name": "Atlassian Status",
+        "url": "https://status.atlassian.com/history.rss",
+        "enabled": false
+      },
+      {
+        "name": "Datadog Status",
+        "url": "https://status.datadoghq.com/history.rss",
+        "enabled": false
       }
     ],
     "security_feeds": [
       {
         "name": "BleepingComputer",
-        "url": "https://www.bleepingcomputer.com/feed/"
+        "url": "https://www.bleepingcomputer.com/feed/",
+        "enabled": true
       },
       {
         "name": "The Hacker News",
-        "url": "https://feeds.feedburner.com/TheHackersNews"
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "enabled": true
       },
       {
         "name": "CISA Advisories",
-        "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+        "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+        "enabled": true
       },
       {
         "name": "Krebs on Security",
-        "url": "https://krebsonsecurity.com/feed/"
+        "url": "https://krebsonsecurity.com/feed/",
+        "enabled": true
+      },
+      {
+        "name": "Dark Reading",
+        "url": "https://www.darkreading.com/rss.xml",
+        "enabled": false
+      },
+      {
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/feed/atom/",
+        "enabled": false
+      },
+      {
+        "name": "SANS Internet Storm Center",
+        "url": "https://isc.sans.edu/rssfeed.xml",
+        "enabled": false
+      },
+      {
+        "name": "CERT.br / NIC.br",
+        "url": "https://www.nic.br/rss/",
+        "enabled": false
       }
     ],
     "provider_checks": [
@@ -212,33 +272,79 @@
     "comunidade": [
       {
         "name": "TabNews",
-        "url": "https://www.tabnews.com.br/recentes/rss"
+        "url": "https://www.tabnews.com.br/recentes/rss",
+        "enabled": true
+      },
+      {
+        "name": "Lobsters",
+        "url": "https://lobste.rs/rss",
+        "enabled": false
+      },
+      {
+        "name": "Dev.to - DevOps & Infra",
+        "url": "https://dev.to/feed/tag/devops",
+        "enabled": false
       }
     ],
     "brasil": [
       {
         "name": "Canaltech",
-        "url": "https://canaltech.com.br/rss/"
+        "url": "https://canaltech.com.br/rss/",
+        "enabled": true
       },
       {
         "name": "Tecnoblog",
-        "url": "https://tecnoblog.net/feed/"
+        "url": "https://tecnoblog.net/feed/",
+        "enabled": true
+      },
+      {
+        "name": "Convergência Digital",
+        "url": "https://www.convergenciadigital.com.br/rss.xml",
+        "enabled": false
+      },
+      {
+        "name": "Manual do Usuário",
+        "url": "https://manualdousuario.net/feed/",
+        "enabled": false
       }
     ],
     "ia_cloud": [
       {
         "name": "Ars Technica",
-        "url": "https://feeds.arstechnica.com/arstechnica/index"
+        "url": "https://feeds.arstechnica.com/arstechnica/index",
+        "enabled": true
       },
       {
         "name": "The Verge",
-        "url": "https://www.theverge.com/rss/index.xml"
+        "url": "https://www.theverge.com/rss/index.xml",
+        "enabled": true
+      },
+      {
+        "name": "Google Cloud Blog",
+        "url": "https://cloudblog.withgoogle.com/rss/",
+        "enabled": false
+      },
+      {
+        "name": "AWS Architecture Blog",
+        "url": "https://aws.amazon.com/blogs/architecture/feed/",
+        "enabled": false
+      },
+      {
+        "name": "Cloudflare Blog",
+        "url": "https://blog.cloudflare.com/rss/",
+        "enabled": false
+      },
+      {
+        "name": "Packet Pushers (Networking)",
+        "url": "https://packetpushers.net/feed/",
+        "enabled": false
       }
     ],
     "hacker_news": [
       {
         "name": "Hacker News",
-        "url": "https://hnrss.org/frontpage"
+        "url": "https://hnrss.org/frontpage",
+        "enabled": true
       }
     ]
   },
@@ -246,35 +352,72 @@
     "politica_br": [
       {
         "name": "G1 Politica",
-        "url": "https://g1.globo.com/rss/g1/politica/"
+        "url": "https://g1.globo.com/rss/g1/politica/",
+        "enabled": true
       },
       {
         "name": "Poder360",
-        "url": "https://www.poder360.com.br/feed/"
+        "url": "https://www.poder360.com.br/feed/",
+        "enabled": true
+      },
+      {
+        "name": "Folha - Poder",
+        "url": "https://feeds.folha.uol.com.br/poder/rss091.xml",
+        "enabled": false
+      },
+      {
+        "name": "CNN Brasil",
+        "url": "https://www.cnnbrasil.com.br/feed/",
+        "enabled": false
       }
     ],
     "internacional": [
       {
         "name": "DW Brasil",
-        "url": "https://rss.dw.com/xml/rss-br-all"
+        "url": "https://rss.dw.com/xml/rss-br-all",
+        "enabled": true
       },
       {
         "name": "BBC World",
-        "url": "http://feeds.bbci.co.uk/news/world/rss.xml"
+        "url": "http://feeds.bbci.co.uk/news/world/rss.xml",
+        "enabled": true
       },
       {
         "name": "G1 Mundo",
-        "url": "https://g1.globo.com/rss/g1/mundo/"
+        "url": "https://g1.globo.com/rss/g1/mundo/",
+        "enabled": true
+      },
+      {
+        "name": "The Guardian World",
+        "url": "https://www.theguardian.com/world/rss",
+        "enabled": false
+      },
+      {
+        "name": "NPR World",
+        "url": "https://feeds.npr.org/1004/rss.xml",
+        "enabled": false
       }
     ],
     "defesa_geo": [
       {
         "name": "Al Jazeera",
-        "url": "https://www.aljazeera.com/xml/rss/all.xml"
+        "url": "https://www.aljazeera.com/xml/rss/all.xml",
+        "enabled": true
       },
       {
         "name": "Breaking Defense",
-        "url": "https://breakingdefense.com/feed/"
+        "url": "https://breakingdefense.com/feed/",
+        "enabled": true
+      },
+      {
+        "name": "Defense One",
+        "url": "https://www.defenseone.com/rss/all/",
+        "enabled": false
+      },
+      {
+        "name": "War on the Rocks",
+        "url": "https://warontherocks.com/feed/",
+        "enabled": false
       }
     ],
     "fontes_estrategicas": [
@@ -326,31 +469,67 @@
     "economia_br": [
       {
         "name": "InfoMoney",
-        "url": "https://www.infomoney.com.br/feed/"
+        "url": "https://www.infomoney.com.br/feed/",
+        "enabled": true
       },
       {
         "name": "G1 Economia",
-        "url": "https://g1.globo.com/rss/g1/economia/"
+        "url": "https://g1.globo.com/rss/g1/economia/",
+        "enabled": true
       },
       {
         "name": "Valor Investe",
-        "url": "https://valorinveste.globo.com/rss/valorinveste/"
+        "url": "https://valorinveste.globo.com/rss/valorinveste/",
+        "enabled": true
+      },
+      {
+        "name": "Folha - Mercado",
+        "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml",
+        "enabled": true
+      },
+      {
+        "name": "Money Times",
+        "url": "https://www.moneytimes.com.br/feed/",
+        "enabled": true
       }
     ],
     "cripto": [
       {
         "name": "Livecoins",
-        "url": "https://livecoins.com.br/feed/"
+        "url": "https://livecoins.com.br/feed/",
+        "enabled": true
       },
       {
         "name": "CoinDesk",
-        "url": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+        "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+        "enabled": true
+      },
+      {
+        "name": "Cointelegraph Brasil",
+        "url": "https://br.cointelegraph.com/rss",
+        "enabled": true
+      },
+      {
+        "name": "Portal do Bitcoin",
+        "url": "https://portaldobitcoin.uol.com.br/feed/",
+        "enabled": true
       }
     ],
     "globais": [
       {
         "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "enabled": true
+      },
+      {
+        "name": "MarketWatch Top Stories",
+        "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+        "enabled": true
+      },
+      {
+        "name": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/news/rssindex",
+        "enabled": true
       }
     ]
   },
@@ -358,26 +537,76 @@
     "oportunidades_br": [
       {
         "name": "Programathor - Infra & DevOps",
-        "url": "https://programathor.com.br/jobs.rss"
+        "url": "https://programathor.com.br/jobs.rss",
+        "enabled": false
       },
       {
         "name": "Remotive - DevOps & Sysadmin",
-        "url": "https://remotive.com/remote-jobs/feed/devops"
+        "url": "https://remotive.com/remote-jobs/feed/devops",
+        "enabled": false
+      },
+      {
+        "name": "APInfo - Infraestrutura",
+        "url": "https://www.apinfo.com/apinfo/rss.cfm",
+        "enabled": true
+      },
+      {
+        "name": "LinkedIn Jobs BR - Redes, Cloud & Sec (Google RSS)",
+        "url": "https://news.google.com/rss/search?q=site:linkedin.com/jobs+(Network+OR+Redes+OR+Cloud+OR+Cybersecurity+OR+DevOps)+Brazil+OR+Brasil&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+        "enabled": true
+      },
+      {
+        "name": "Gupy - Infra, Cloud & Segurança (Google RSS)",
+        "url": "https://news.google.com/rss/search?q=site:gupy.io+(Redes+OR+Cloud+OR+Seguran%C3%A7a+OR+DevOps+OR+SRE)&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+        "enabled": true
+      },
+      {
+        "name": "LinkedIn Jobs - Sr Systems / Network Engineer BR",
+        "url": "https://news.google.com/rss/search?q=site:linkedin.com/jobs+(%22Systems+Engineer%22+OR+%22Network+Engineer%22+OR+%22Security+Engineer%22)+S%C3%A3o+Paulo&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+        "enabled": true
       }
     ],
     "remoto_intl": [
       {
         "name": "RemoteOK - API Oficial",
         "url": "https://remoteok.com/api",
-        "type": "remoteok_json"
+        "type": "remoteok_json",
+        "enabled": false
       },
       {
         "name": "Jobicy - DevOps & Cloud",
-        "url": "https://jobicy.com/feed/newjobs?category=devops"
+        "url": "https://jobicy.com/feed/newjobs?category=devops",
+        "enabled": false
       },
       {
         "name": "We Work Remotely - DevOps/Sysadmin",
-        "url": "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss"
+        "url": "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss",
+        "enabled": false
+      },
+      {
+        "name": "We Work Remotely - Programming",
+        "url": "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+        "enabled": false
+      },
+      {
+        "name": "Himalayas - DevOps & Cloud",
+        "url": "https://himalayas.app/jobs/rss?q=devops",
+        "enabled": false
+      },
+      {
+        "name": "LinkedIn Jobs Remote - Network & Cloud Security",
+        "url": "https://news.google.com/rss/search?q=site:linkedin.com/jobs+(%22Network+Engineer%22+OR+%22Cloud+Security%22+OR+%22Infrastructure+Engineer%22)+Remote&hl=en-US&gl=US&ceid=US:en",
+        "enabled": false
+      },
+      {
+        "name": "Greenhouse Boards - Infra & Security Remote",
+        "url": "https://news.google.com/rss/search?q=site:boards.greenhouse.io+(%22Network+Engineer%22+OR+%22Cloud+Security%22+OR+%22DevOps%22)+Remote&hl=en-US&gl=US&ceid=US:en",
+        "enabled": false
+      },
+      {
+        "name": "Himalayas - Security & Network",
+        "url": "https://himalayas.app/jobs/rss?q=security",
+        "enabled": false
       }
     ],
     "buscas_diretas": {

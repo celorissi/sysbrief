@@ -6,6 +6,35 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from flask import Flask, jsonify, render_template, request
 from collector import CACHE_PATH, collect_all
 
+def format_source_badge(raw_source):
+    if not raw_source:
+        return {"label": "", "bg": "rgba(148,163,184,0.12)", "fg": "var(--text)", "border": "rgba(148,163,184,0.28)"}
+    s = str(raw_source).strip()
+    low = s.lower()
+    if "linkedin" in low:
+        return {"label": "LinkedIn Jobs", "bg": "rgba(10,102,194,0.18)", "fg": "#60a5fa", "border": "rgba(59,130,246,0.38)"}
+    if "gupy" in low:
+        return {"label": "Gupy", "bg": "rgba(16,185,129,0.16)", "fg": "#34d399", "border": "rgba(16,185,129,0.35)"}
+    if "greenhouse" in low:
+        return {"label": "Greenhouse", "bg": "rgba(34,197,94,0.15)", "fg": "#4ade80", "border": "rgba(34,197,94,0.32)"}
+    if "remoteok" in low:
+        return {"label": "RemoteOK", "bg": "rgba(244,63,94,0.15)", "fg": "#fb7185", "border": "rgba(244,63,94,0.32)"}
+    if "we work remotely" in low:
+        return {"label": "We Work Remotely", "bg": "rgba(239,68,68,0.15)", "fg": "#f87171", "border": "rgba(239,68,68,0.32)"}
+    if "programathor" in low:
+        return {"label": "Programathor", "bg": "rgba(168,85,247,0.16)", "fg": "#c084fc", "border": "rgba(168,85,247,0.35)"}
+    if "remotive" in low:
+        return {"label": "Remotive", "bg": "rgba(99,102,241,0.16)", "fg": "#818cf8", "border": "rgba(99,102,241,0.35)"}
+    if "jobicy" in low:
+        return {"label": "Jobicy", "bg": "rgba(245,158,11,0.15)", "fg": "#fbbf24", "border": "rgba(245,158,11,0.32)"}
+    if "himalayas" in low:
+        return {"label": "Himalayas", "bg": "rgba(14,165,233,0.15)", "fg": "#38bdf8", "border": "rgba(14,165,233,0.32)"}
+    if "apinfo" in low:
+        return {"label": "APInfo", "bg": "rgba(234,179,8,0.15)", "fg": "#facc15", "border": "rgba(234,179,8,0.32)"}
+    short = s.split(" - ")[0].split(" (")[0].strip()
+    return {"label": short or s, "bg": "rgba(148,163,184,0.12)", "fg": "var(--text)", "border": "rgba(148,163,184,0.26)"}
+
+
 app = Flask(__name__)
 
 
@@ -19,12 +48,18 @@ def _write_json_safe(target_path, payload):
         os.replace(tmp_path, target_path)
         return
     except OSError:
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+        last_err = None
         for _ in range(5):
             try:
                 with open(target_path, "w", encoding="utf-8") as df:
                     df.write(serialized)
-                break
-            except OSError:
+                return
+            except OSError as exc:
+                last_err = exc
                 time.sleep(0.1)
         try:
             if os.path.exists(tmp_path):
@@ -68,6 +103,7 @@ def index():
         "today": now_sp.day,
         "weeks": month_days
     }
+    app.jinja_env.globals['source_badge'] = format_source_badge
     return render_template("index.html", data=data, active_tab=tab, t=time_info)
 
 
@@ -199,6 +235,172 @@ def api_delete_weather_location(loc_id):
     _write_json_safe(CACHE_PATH, cache_data)
 
     return jsonify({"status": "ok", "remaining": len(regions or cfg_data.get("weather_locations") or [])})
+
+FEED_SECTIONS_META = [
+    ("inicio", "Início", [("giro_rapido", "Giro Rápido (Capa)")]),
+    ("noc", "NOC & Segurança", [("incident_feeds", "Status & Incidentes"), ("security_feeds", "Alertas & Threat Intel")]),
+    ("tech", "Tech", [("comunidade", "Comunidade"), ("brasil", "Brasil"), ("ia_cloud", "IA, Cloud & Infra"), ("hacker_news", "Hacker News")]),
+    ("mundo", "Mundo", [("politica_br", "Política Brasil"), ("internacional", "Internacional"), ("defesa_geo", "Defesa & Geopolítica")]),
+    ("financas", "Finanças", [("economia_br", "Economia Brasil"), ("cripto", "Cripto"), ("globais", "Mercados Globais")]),
+    ("jobs", "Vagas", [("oportunidades_br", "Brasil & DevOps"), ("remoto_intl", "Remoto Internacional")]),
+]
+
+
+@app.route("/api/feeds/catalog", methods=["GET"])
+def api_feeds_catalog():
+    from collector import CONFIG_PATH
+    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+        cfg_data = json.load(f)
+
+    sections = []
+    for sec_key, sec_label, subs in FEED_SECTIONS_META:
+        sec_obj = cfg_data.get(sec_key, {})
+        sub_list = []
+        for sub_key, sub_label in subs:
+            items = sec_obj.get(sub_key, [])
+            feeds_out = []
+            for idx, item in enumerate(items):
+                if not isinstance(item, dict):
+                    continue
+                feeds_out.append({
+                    "index": idx,
+                    "name": item.get("name") or item.get("title") or item.get("url", f"Feed {idx+1}"),
+                    "url": item.get("url", ""),
+                    "enabled": item.get("enabled", True) is not False,
+                })
+            if feeds_out:
+                sub_list.append({
+                    "key": sub_key,
+                    "label": sub_label,
+                    "feeds": feeds_out,
+                })
+        if sub_list:
+            sections.append({
+                "key": sec_key,
+                "label": sec_label,
+                "groups": sub_list,
+            })
+
+    return jsonify({"status": "ok", "sections": sections})
+
+
+@app.route("/api/feeds/toggle", methods=["POST"])
+def api_feeds_toggle():
+    from collector import CONFIG_PATH
+    payload = request.get_json(silent=True) or {}
+    updates = payload.get("updates") or []
+    do_refresh = bool(payload.get("refresh", True))
+
+    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+        cfg_data = json.load(f)
+
+    changed = 0
+    for u in updates:
+        sec = u.get("section")
+        grp = u.get("group")
+        idx = u.get("index")
+        url = u.get("url")
+        enabled = bool(u.get("enabled", True))
+        items = cfg_data.get(sec, {}).get(grp)
+        if not isinstance(items, list):
+            continue
+        if isinstance(idx, int) and 0 <= idx < len(items) and isinstance(items[idx], dict):
+            if not url or items[idx].get("url") == url:
+                items[idx]["enabled"] = enabled
+                changed += 1
+                continue
+        if url:
+            for item in items:
+                if isinstance(item, dict) and item.get("url") == url:
+                    item["enabled"] = enabled
+                    changed += 1
+                    break
+
+    _write_json_safe(CONFIG_PATH, cfg_data)
+    if do_refresh and changed > 0:
+        import threading
+        threading.Thread(target=collect_all, daemon=True).start()
+
+    return jsonify({"status": "ok", "changed": changed, "collecting_async": bool(do_refresh and changed > 0)})
+
+
+PRESETS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "feed_presets.json")
+
+
+def _load_feed_presets():
+    if not os.path.exists(PRESETS_PATH):
+        return []
+    try:
+        with open(PRESETS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+@app.route("/api/feeds/add", methods=["POST"])
+def api_feeds_add():
+    from collector import CONFIG_PATH
+    payload = request.get_json(silent=True) or {}
+    sec = (payload.get("section") or "").strip()
+    grp = (payload.get("group") or "").strip()
+    name = (payload.get("name") or "").strip()
+    url = (payload.get("url") or "").strip()
+    enabled = bool(payload.get("enabled", True))
+
+    if not sec or not grp or not name or not url:
+        return jsonify({"status": "error", "error": "Campos section, group, name e url sao obrigatorios"}), 400
+    if not (url.startswith("http://") or url.startswith("https://")):
+        return jsonify({"status": "error", "error": "URL invalida (use http:// ou https://)"}), 400
+
+    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+        cfg_data = json.load(f)
+
+    items = cfg_data.get(sec, {}).get(grp)
+    if not isinstance(items, list):
+        return jsonify({"status": "error", "error": "Categoria ou grupo invalido"}), 400
+
+    for item in items:
+        if isinstance(item, dict) and item.get("url") == url:
+            item["name"] = name
+            item["enabled"] = enabled
+            _write_json_safe(CONFIG_PATH, cfg_data)
+            return jsonify({"status": "ok", "updated": True})
+
+    items.append({
+        "name": name,
+        "url": url,
+        "enabled": enabled
+    })
+    _write_json_safe(CONFIG_PATH, cfg_data)
+    return jsonify({"status": "ok", "created": True})
+
+
+@app.route("/api/feeds/presets", methods=["GET", "POST", "DELETE"])
+def api_feeds_presets():
+    presets = _load_feed_presets()
+    if request.method == "GET":
+        return jsonify({"status": "ok", "presets": presets})
+
+    payload = request.get_json(silent=True) or {}
+    name = (payload.get("name") or "").strip()
+    if not name:
+        return jsonify({"status": "error", "error": "Nome do perfil obrigatorio"}), 400
+
+    if request.method == "DELETE":
+        presets = [p for p in presets if p.get("name") != name]
+        _write_json_safe(PRESETS_PATH, presets)
+        return jsonify({"status": "ok", "presets": presets})
+
+    active_urls = payload.get("active_urls") or []
+    presets = [p for p in presets if p.get("name") != name]
+    presets.append({
+        "name": name,
+        "active_urls": list(dict.fromkeys(active_urls))
+    })
+    _write_json_safe(PRESETS_PATH, presets)
+    return jsonify({"status": "ok", "presets": presets})
+
 
 @app.route("/api/refresh", methods=["POST"])
 def api_refresh():

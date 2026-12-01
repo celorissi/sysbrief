@@ -507,6 +507,13 @@
                    class="w-36 sm:w-48 px-2.5 py-1 rounded text-xs pr-12 focus:outline-none" />
             <span id="feed-search-count" class="absolute right-2 text-[10px] muted-text pointer-events-none"></span>
           </div>
+          <button onclick="openFeedsManager()" id="btn-manage-feeds"
+              style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text);"
+              class="px-2.5 py-1 rounded text-[11px] hover:opacity-80 cursor-pointer flex items-center gap-1.5"
+              title="Gerenciar fontes e feeds ativos">
+        <span>⚙</span>
+        <span>Fontes</span>
+      </button>
           <button onclick="forceRefresh()" id="btn-refresh"
                 style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text);"
                 class="px-2.5 py-1 rounded text-[11px] hover:opacity-80 cursor-pointer flex items-center gap-1.5"
@@ -535,7 +542,15 @@
           {% for item in items %}
             <div class="{{ 'hidden-item extra-' ~ box_id if loop.index > limit else '' }}">
               <div class="flex items-start justify-between gap-2" data-has-star="1"><a href="{{ item.link }}" target="_blank" rel="noopener" class="feed-link">{{ item.title }}</a><button type="button" class="fav-btn text-xs shrink-0 leading-snug" data-link="{{ item.link }}" data-title="{{ item.title }}" data-source="SysBrief" onclick="onStarClick(this)">☆</button></div>
-              <div class="feed-meta">{{ item.age }}{% if item.age %} · {% endif %}{{ item.source }}</div>
+              {% set sb = source_badge(item.source) %}
+              <div class="feed-meta flex items-center gap-1.5 mt-1 flex-wrap">
+                {% if item.age %}<span>{{ item.age }}</span>{% endif %}
+                {% if sb.label %}
+                  <span class="px-1.5 py-0.2 rounded text-[10px] font-medium leading-tight"
+                        style="background-color: {{ sb.bg }}; color: {{ sb.fg }}; border: 1px solid {{ sb.border }};"
+                        title="{{ item.source }}">{{ sb.label }}</span>
+                {% endif %}
+              </div>
             </div>
           {% endfor %}
         </div>
@@ -706,7 +721,15 @@
                       <div>
                         <div class="flex items-start justify-between gap-2" data-has-star="1"><a href="{{ item.link }}" target="_blank" rel="noopener"
                            class="feed-link text-xs leading-snug block">{{ item.title }}</a><button type="button" class="fav-btn text-xs shrink-0 leading-snug" data-link="{{ item.link }}" data-title="{{ item.title }}" data-source="SysBrief" onclick="onStarClick(this)">☆</button></div>
-                        <div class="text-[10px] muted-text mt-0.5">{{ item.age }} · {{ item.source }}</div>
+                        {% set sb = source_badge(item.source) %}
+                        <div class="text-[10px] muted-text mt-1 flex items-center gap-1.5 flex-wrap">
+                          <span>{{ item.age }}</span>
+                          {% if sb.label %}
+                            <span class="px-1.5 py-0.2 rounded text-[10px] font-medium leading-tight"
+                                  style="background-color: {{ sb.bg }}; color: {{ sb.fg }}; border: 1px solid {{ sb.border }};"
+                                  title="{{ item.source }}">{{ sb.label }}</span>
+                          {% endif %}
+                        </div>
                       </div>
                     {% else %}
                       <div class="text-[11px] muted-text">Sem manchetes no momento.</div>
@@ -1019,6 +1042,35 @@
             </div>
             <span id="job-match-count" class="text-[11px] muted-text"></span>
           </div>
+          <div id="dynamic-job-filter-box" class="mt-2.5 pt-2.5 border-t space-y-2"
+               style="border-color: var(--border);">
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="job-custom-keywords" type="text"
+                     placeholder="Palavras na hora (ex: redes, cloud, security, bgp, firewall)..."
+                     oninput="applyDynamicJobFilter()"
+                     style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                     class="flex-1 min-w-[220px] px-2.5 py-1 rounded text-xs focus:outline-none" />
+              <select id="job-keyword-mode" onchange="applyDynamicJobFilter()"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text);"
+                      class="px-2 py-1 rounded text-[11px] focus:outline-none cursor-pointer"
+                      title="Modo de correspondência">
+                <option value="any">Qualquer palavra (OR)</option>
+                <option value="all">Todas (AND)</option>
+              </select>
+              <button type="button" onclick="addKeywordChipFromInput()"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--accent, #7ba3f5);"
+                      class="px-2.5 py-1 rounded text-[11px] font-medium hover:opacity-85 cursor-pointer">
+                + Salvar palavra
+              </button>
+              <button type="button" onclick="clearDynamicJobFilter()"
+                      style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text);"
+                      class="px-2 py-1 rounded text-[11px] hover:opacity-85 cursor-pointer">
+                Limpar
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" id="job-keyword-chips"></div>
+          </div>
+          
 
           <div id="job-filter-editor" class="hidden-item mt-3 pt-3 border-t space-y-2.5 text-xs" style="border-color: var(--border);">
             <div class="text-[11px] muted-text">Palavras-chave separadas por vírgula (salvo no navegador):</div>
@@ -3283,6 +3335,581 @@
   });
 })();
 </script>
+
+
+  <!-- Modal Gerenciador de Fontes -->
+  <div id="feeds-manager-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+       style="background-color: rgba(0, 0, 0, 0.72); backdrop-filter: blur(2px);"
+       onclick="if(event.target===this) closeFeedsManager()">
+    <div class="w-full max-w-3xl rounded-lg shadow-2xl flex flex-col max-h-[88vh]"
+         style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text);">
+      <div class="flex items-center justify-between px-4 py-3 border-b" style="border-color: var(--border);">
+        <div>
+          <h3 class="text-sm font-semibold" style="color: var(--text-strong);">Gerenciar Fontes & Feeds</h3>
+          <p class="text-[11px] muted-text">Ative fontes, adicione novos RSS ou alterne perfis salvos para o dia/semana.</p>
+        </div>
+        <button onclick="closeFeedsManager()" class="px-2 py-1 text-xs rounded hover:opacity-80 cursor-pointer"
+                style="border: 1px solid var(--border); color: var(--text);">✕</button>
+      </div>
+
+      <!-- Barra de Perfis / Listas Rápidas -->
+      <div class="px-4 py-2 border-b flex flex-wrap items-center justify-between gap-2 text-xs"
+           style="background-color: var(--bg); border-color: var(--border);">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-medium muted-text">Perfil / Lista:</span>
+          <select id="feeds-preset-select"
+                  style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                  class="px-2 py-1 rounded text-xs focus:outline-none min-w-[160px]">
+            <option value="">-- Selecionar perfil --</option>
+          </select>
+          <button onclick="applySelectedPreset()"
+                  style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                  class="px-2.5 py-1 rounded text-[11px] hover:opacity-80 cursor-pointer">
+            Aplicar
+          </button>
+          <button onclick="deleteSelectedPreset()" title="Excluir perfil selecionado"
+                  style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text);"
+                  class="px-2 py-1 rounded text-[11px] hover:opacity-80 cursor-pointer">
+            🗑
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="saveCurrentAsPreset()"
+                  style="background-color: var(--panel); border: 1px solid var(--border); color: var(--accent, #7ba3f5);"
+                  class="px-2.5 py-1 rounded text-[11px] font-medium hover:opacity-85 cursor-pointer">
+            + Salvar seleção como perfil
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas, Busca e Botão Nova Fonte -->
+      <div class="px-4 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+        <div id="feeds-manager-tabs" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center gap-1.5">
+          <input id="feeds-manager-filter" type="text" placeholder="Buscar fonte..."
+                 oninput="renderFeedsManagerBody()"
+                 style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                 class="px-2.5 py-1 rounded text-xs w-36 sm:w-44 focus:outline-none" />
+          <button onclick="toggleNewFeedForm()"
+                  style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);"
+                  class="px-2.5 py-1 rounded text-[11px] font-medium hover:opacity-85 cursor-pointer">
+            + Nova fonte
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulário Expansível para Adicionar Novo Feed -->
+      <div id="new-feed-form" class="hidden px-4 py-3 border-b text-xs space-y-2"
+           style="background-color: var(--bg); border-color: var(--border);">
+        <div class="font-semibold" style="color: var(--text-strong);">Adicionar novo feed RSS/Atom na aba atual</div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <select id="new-feed-group"
+                  style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                  class="sm:col-span-3 px-2 py-1.5 rounded text-xs focus:outline-none"></select>
+          <input id="new-feed-name" type="text" placeholder="Nome do site (ex: Cisco Blog)"
+                 style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                 class="sm:col-span-3 px-2.5 py-1.5 rounded text-xs focus:outline-none" />
+          <input id="new-feed-url" type="url" placeholder="https://exemplo.com/rss.xml"
+                 style="background-color: var(--panel); border: 1px solid var(--border); color: var(--text-strong);"
+                 class="sm:col-span-4 px-2.5 py-1.5 rounded text-xs focus:outline-none" />
+          <button onclick="submitNewFeed()" id="btn-add-feed"
+                  style="background-color: var(--accent, #7ba3f5); color: #0b0f17;"
+                  class="sm:col-span-2 px-3 py-1.5 rounded text-xs font-semibold hover:opacity-90 cursor-pointer">
+            Adicionar
+          </button>
+        </div>
+      </div>
+
+      <div id="feeds-manager-body" class="p-4 overflow-y-auto space-y-4 flex-1 text-xs">
+        <div class="muted-text">Carregando catálogo...</div>
+      </div>
+
+      <div class="px-4 py-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border);">
+        <span id="feeds-manager-summary" class="text-[11px] muted-text"></span>
+        <div class="flex items-center gap-2">
+          <button onclick="closeFeedsManager()"
+                  style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text);"
+                  class="px-3 py-1.5 rounded text-xs hover:opacity-80 cursor-pointer">Cancelar</button>
+          <button onclick="saveFeedsManager()" id="btn-save-feeds"
+                  style="background-color: var(--accent, #7ba3f5); color: #0b0f17;"
+                  class="px-3.5 py-1.5 rounded text-xs font-semibold hover:opacity-90 cursor-pointer">
+            Salvar e Atualizar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let _feedsCatalog = [];
+    let _feedsPresets = [];
+    let _feedsActiveSec = null;
+
+    async function openFeedsManager() {
+      const modal = document.getElementById("feeds-manager-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      const body = document.getElementById("feeds-manager-body");
+      body.innerHTML = `<div class="muted-text">Carregando catálogo de fontes...</div>`;
+      try {
+        const [catRes, preRes] = await Promise.all([
+          fetch("/api/feeds/catalog"),
+          fetch("/api/feeds/presets")
+        ]);
+        const catData = await catRes.json();
+        const preData = await preRes.json();
+        _feedsCatalog = catData.sections || [];
+        _feedsPresets = preData.presets || [];
+        const currentTab = "{{ active_tab }}";
+        const match = _feedsCatalog.find(s => s.key === currentTab);
+        if (!_feedsActiveSec) {
+          _feedsActiveSec = match ? match.key : (_feedsCatalog[0]?.key || null);
+        }
+        renderFeedsPresets();
+        renderFeedsManagerTabs();
+        renderFeedsManagerBody();
+        populateNewFeedGroups();
+      } catch (e) {
+        body.innerHTML = `<div class="text-red-400">Erro ao carregar catálogo de feeds.</div>`;
+      }
+    }
+
+    function closeFeedsManager() {
+      const modal = document.getElementById("feeds-manager-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function selectFeedsSec(secKey) {
+      _feedsActiveSec = secKey;
+      renderFeedsManagerTabs();
+      renderFeedsManagerBody();
+      populateNewFeedGroups();
+    }
+
+    function renderFeedsPresets() {
+      const sel = document.getElementById("feeds-preset-select");
+      if (!sel) return;
+      const currentVal = sel.value;
+      sel.innerHTML = `<option value="">-- Selecionar perfil (${_feedsPresets.length}) --</option>` +
+        _feedsPresets.map(p => `<option value="${p.name.replace(/"/g, "&quot;")}">${p.name} (${(p.active_urls || []).length} fontes)</option>`).join("");
+      if (_feedsPresets.some(p => p.name === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function applySelectedPreset() {
+      const sel = document.getElementById("feeds-preset-select");
+      const name = sel?.value;
+      if (!name) return;
+      const preset = _feedsPresets.find(p => p.name === name);
+      if (!preset) return;
+      const activeSet = new Set(preset.active_urls || []);
+      _feedsCatalog.forEach(sec => {
+        sec.groups.forEach(grp => {
+          grp.feeds.forEach(f => {
+            f.enabled = activeSet.has(f.url);
+          });
+        });
+      });
+      renderFeedsManagerTabs();
+      renderFeedsManagerBody();
+    }
+
+    async function saveCurrentAsPreset() {
+      const name = prompt("Nome deste perfil (ex: Foco Infra & NOC, Semana Vagas):");
+      if (!name || !name.trim()) return;
+      const activeUrls = [];
+      _feedsCatalog.forEach(sec => {
+        sec.groups.forEach(grp => {
+          grp.feeds.forEach(f => {
+            if (f.enabled && f.url) activeUrls.push(f.url);
+          });
+        });
+      });
+      try {
+        const res = await fetch("/api/feeds/presets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name.trim(), active_urls: activeUrls })
+        });
+        const data = await res.json();
+        _feedsPresets = data.presets || [];
+        renderFeedsPresets();
+        const sel = document.getElementById("feeds-preset-select");
+        if (sel) sel.value = name.trim();
+      } catch (e) {
+        alert("Erro ao salvar perfil.");
+      }
+    }
+
+    async function deleteSelectedPreset() {
+      const sel = document.getElementById("feeds-preset-select");
+      const name = sel?.value;
+      if (!name) return;
+      if (!confirm(`Excluir o perfil "${name}"?`)) return;
+      try {
+        const res = await fetch("/api/feeds/presets", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name })
+        });
+        const data = await res.json();
+        _feedsPresets = data.presets || [];
+        renderFeedsPresets();
+      } catch (e) {
+        alert("Erro ao excluir perfil.");
+      }
+    }
+
+    function toggleNewFeedForm() {
+      const box = document.getElementById("new-feed-form");
+      if (!box) return;
+      box.classList.toggle("hidden");
+      populateNewFeedGroups();
+    }
+
+    function populateNewFeedGroups() {
+      const sel = document.getElementById("new-feed-group");
+      if (!sel) return;
+      const sec = _feedsCatalog.find(s => s.key === _feedsActiveSec);
+      if (!sec) {
+        sel.innerHTML = "";
+        return;
+      }
+      sel.innerHTML = sec.groups.map(g => `<option value="${g.key}">${g.label}</option>`).join("");
+    }
+
+    async function submitNewFeed() {
+      const grp = document.getElementById("new-feed-group")?.value;
+      const nameInput = document.getElementById("new-feed-name");
+      const urlInput = document.getElementById("new-feed-url");
+      const btn = document.getElementById("btn-add-feed");
+      const name = (nameInput?.value || "").trim();
+      const url = (urlInput?.value || "").trim();
+      if (!name || !url) {
+        alert("Preencha o nome e a URL do feed RSS/Atom.");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
+      try {
+        const res = await fetch("/api/feeds/add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            section: _feedsActiveSec,
+            group: grp,
+            name,
+            url,
+            enabled: true
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== "ok") {
+          alert(data.error || "Erro ao adicionar feed.");
+        } else {
+          nameInput.value = "";
+          urlInput.value = "";
+          document.getElementById("new-feed-form")?.classList.add("hidden");
+          await openFeedsManager();
+        }
+      } catch (e) {
+        alert("Erro de comunicação ao adicionar feed.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Adicionar";
+      }
+    }
+
+    function renderFeedsManagerTabs() {
+      const tabsEl = document.getElementById("feeds-manager-tabs");
+      tabsEl.innerHTML = _feedsCatalog.map(sec => {
+        const active = sec.key === _feedsActiveSec;
+        const countOn = sec.groups.reduce((acc, g) => acc + g.feeds.filter(f => f.enabled).length, 0);
+        const countAll = sec.groups.reduce((acc, g) => acc + g.feeds.length, 0);
+        return `<button onclick="selectFeedsSec('${sec.key}')"
+                  style="background-color: ${active ? "var(--accent, #7ba3f5)" : "var(--bg)"}; color: ${active ? "#0b0f17" : "var(--text)"}; border: 1px solid var(--border);"
+                  class="px-2.5 py-1 rounded text-[11px] font-medium cursor-pointer">
+                  ${sec.label} <span class="opacity-75">(${countOn}/${countAll})</span>
+                </button>`;
+      }).join("");
+      updateFeedsSummary();
+    }
+
+    function toggleFeedItem(secKey, grpKey, idx, checked) {
+      const sec = _feedsCatalog.find(s => s.key === secKey);
+      const grp = sec?.groups.find(g => g.key === grpKey);
+      const item = grp?.feeds.find(f => f.index === idx);
+      if (item) item.enabled = checked;
+      renderFeedsManagerTabs();
+    }
+
+    function toggleFeedGroup(secKey, grpKey, state) {
+      const sec = _feedsCatalog.find(s => s.key === secKey);
+      const grp = sec?.groups.find(g => g.key === grpKey);
+      if (!grp) return;
+      grp.feeds.forEach(f => { f.enabled = state; });
+      renderFeedsManagerTabs();
+      renderFeedsManagerBody();
+    }
+
+    function updateFeedsSummary() {
+      let totalOn = 0, totalAll = 0;
+      _feedsCatalog.forEach(s => s.groups.forEach(g => {
+        totalAll += g.feeds.length;
+        totalOn += g.feeds.filter(f => f.enabled).length;
+      }));
+      const el = document.getElementById("feeds-manager-summary");
+      if (el) el.textContent = `${totalOn} de ${totalAll} fontes ativas no portal`;
+    }
+
+    function renderFeedsManagerBody() {
+      const body = document.getElementById("feeds-manager-body");
+      const q = (document.getElementById("feeds-manager-filter")?.value || "").trim().toLowerCase();
+      const sec = _feedsCatalog.find(s => s.key === _feedsActiveSec);
+      if (!sec) {
+        body.innerHTML = `<div class="muted-text">Nenhuma fonte encontrada.</div>`;
+        return;
+      }
+      body.innerHTML = sec.groups.map(grp => {
+        const filtered = grp.feeds.filter(f => !q || f.name.toLowerCase().includes(q) || f.url.toLowerCase().includes(q));
+        if (!filtered.length) return "";
+        return `
+          <div class="rounded p-3" style="background-color: var(--bg); border: 1px solid var(--border);">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-xs" style="color: var(--text-strong);">${grp.label}</span>
+              <div class="flex gap-2 text-[10px]">
+                <button onclick="toggleFeedGroup('${sec.key}', '${grp.key}', true)" class="hover:underline cursor-pointer" style="color: var(--accent, #7ba3f5);">Marcar todos</button>
+                <span class="muted-text">|</span>
+                <button onclick="toggleFeedGroup('${sec.key}', '${grp.key}', false)" class="hover:underline cursor-pointer muted-text">Desmarcar</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${filtered.map(f => `
+                <label class="flex items-start gap-2 p-1.5 rounded cursor-pointer hover:opacity-90"
+                       style="border: 1px solid var(--border);">
+                  <input type="checkbox" ${f.enabled ? "checked" : ""}
+                         onchange="toggleFeedItem('${sec.key}', '${grp.key}', ${f.index}, this.checked)"
+                         class="mt-0.5 cursor-pointer" />
+                  <div class="min-w-0 flex-1">
+                    <div class="font-medium truncate" style="color: var(--text-strong);">${f.name}</div>
+                    <div class="text-[10px] muted-text truncate">${f.url}</div>
+                  </div>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("") || `<div class="muted-text">Nenhuma fonte corresponde ao filtro.</div>`;
+    }
+
+    async function saveFeedsManager() {
+      const btn = document.getElementById("btn-save-feeds");
+      btn.disabled = true;
+      btn.textContent = "Salvando e coletando...";
+      const updates = [];
+      _feedsCatalog.forEach(sec => {
+        sec.groups.forEach(grp => {
+          grp.feeds.forEach(f => {
+            updates.push({
+              section: sec.key,
+              group: grp.key,
+              index: f.index,
+              url: f.url,
+              enabled: f.enabled
+            });
+          });
+        });
+      });
+      try {
+        const res = await fetch("/api/feeds/toggle", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ updates, refresh: true })
+        });
+        const data = await res.json();
+        closeFeedsManager();
+        btn.disabled = false;
+        btn.textContent = "Salvar e Atualizar";
+        const refreshTxt = document.getElementById("refresh-text");
+        const refreshIcon = document.getElementById("refresh-icon");
+        if (refreshTxt) refreshTxt.textContent = "Coletando...";
+        if (refreshIcon) refreshIcon.classList.add("spinning");
+        if (data.collecting_async) {
+          let attempts = 0;
+          const poll = setInterval(async () => {
+            attempts++;
+            try {
+              const r = await fetch("/api/cache", { cache: "no-store" });
+              if (r.ok || attempts >= 5) {
+                clearInterval(poll);
+                window.location.reload();
+              }
+            } catch (e) {
+              if (attempts >= 5) {
+                clearInterval(poll);
+                window.location.reload();
+              }
+            }
+          }, 1500);
+          setTimeout(() => { clearInterval(poll); window.location.reload(); }, 8000);
+        } else {
+          setTimeout(() => window.location.reload(), 400);
+        }
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = "Salvar e Atualizar";
+        alert("Erro ao salvar fontes.");
+      }
+    }
+  </script>
+
+
+  <script>
+    (function() {
+      const STORAGE_KEY = "sysbrief_job_keyword_chips_v1";
+      const DEFAULT_CHIPS = ["redes", "cloud", "security", "network", "devops", "sre", "firewall"];
+      let activeChips = new Set();
+
+      function loadChips() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [...DEFAULT_CHIPS];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_CHIPS];
+        } catch (e) {
+          return [...DEFAULT_CHIPS];
+        }
+      }
+
+      function saveChips(list) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+
+      function getJobCards() {
+        const links = Array.from(document.querySelectorAll("a.feed-link"));
+        const cards = [];
+        links.forEach(a => {
+          const card = a.closest("#jobs-feed-list > div, .job-item, .feed-item, .space-y-3\\.5 > div, li, article") || a.parentElement?.parentElement;
+          if (card && !cards.includes(card) && !card.closest("#feeds-manager-modal")) {
+            cards.push(card);
+          }
+        });
+        return cards;
+      }
+
+      function renderChips() {
+        const box = document.getElementById("job-keyword-chips");
+        if (!box) return;
+        const chips = loadChips();
+        box.innerHTML = `<span class="text-[10px] muted-text mr-1">Atalhos:</span>` + chips.map(kw => {
+          const isOn = activeChips.has(kw.toLowerCase());
+          const safeAttr = kw.replace(/"/g, "&quot;");
+          const safeJs = kw.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+          return `
+            <span class="inline-flex items-center rounded text-[11px] overflow-hidden"
+                  style="border: 1px solid ${isOn ? "var(--accent, #7ba3f5)" : "var(--border)"}; background-color: ${isOn ? "var(--accent, #7ba3f5)" : "var(--bg)"}; color: ${isOn ? "#0b0f17" : "var(--text)"};">
+              <button type="button" onclick="toggleJobKeywordChip('${safeJs}')"
+                      class="px-2 py-0.5 cursor-pointer font-medium">${safeAttr}</button>
+              <button type="button" onclick="removeJobKeywordChip('${safeJs}')"
+                      title="Remover palavra"
+                      class="px-1 py-0.5 opacity-70 hover:opacity-100 cursor-pointer text-[10px]">×</button>
+            </span>
+          `;
+        }).join("");
+      }
+
+      window.toggleJobKeywordChip = function(kw) {
+        const k = kw.toLowerCase();
+        if (activeChips.has(k)) activeChips.delete(k);
+        else activeChips.add(k);
+        renderChips();
+        applyDynamicJobFilter();
+      };
+
+      window.removeJobKeywordChip = function(kw) {
+        const k = kw.toLowerCase();
+        activeChips.delete(k);
+        const updated = loadChips().filter(x => x.toLowerCase() !== k);
+        saveChips(updated);
+        renderChips();
+        applyDynamicJobFilter();
+      };
+
+      function addSingleChip(word) {
+        const clean = word.trim();
+        if (!clean) return;
+        const list = loadChips();
+        if (!list.some(x => x.toLowerCase() === clean.toLowerCase())) {
+          list.push(clean);
+          saveChips(list);
+        }
+        activeChips.add(clean.toLowerCase());
+        renderChips();
+        applyDynamicJobFilter();
+      }
+
+      window.addKeywordChipFromInput = function() {
+        const inp = document.getElementById("job-custom-keywords");
+        const raw = (inp?.value || "").trim();
+        if (!raw) {
+          const nova = prompt("Digite uma palavra-chave para salvar nos atalhos (ex: kubernetes, bgp, appsec):");
+          if (nova) addSingleChip(nova);
+          return;
+        }
+        raw.split(/[,;]+/).forEach(addSingleChip);
+      };
+
+      window.clearDynamicJobFilter = function() {
+        activeChips.clear();
+        const inp = document.getElementById("job-custom-keywords");
+        if (inp) inp.value = "";
+        renderChips();
+        applyDynamicJobFilter();
+      };
+
+      window.applyDynamicJobFilter = function() {
+        const inp = document.getElementById("job-custom-keywords");
+        const mode = document.getElementById("job-keyword-mode")?.value || "any";
+        const typedTerms = (inp?.value || "")
+          .toLowerCase()
+          .split(/[\s,;]+/)
+          .map(t => t.trim())
+          .filter(Boolean);
+
+        const terms = Array.from(new Set([...typedTerms, ...Array.from(activeChips)]));
+        const cards = getJobCards();
+        if (!cards.length) return;
+
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const text = (card.innerText || "").toLowerCase();
+          if (!terms.length) {
+            card.style.display = "";
+            visibleCount++;
+            return;
+          }
+          const matched = mode === "all"
+            ? terms.every(t => text.includes(t))
+            : terms.some(t => text.includes(t));
+          card.style.display = matched ? "" : "none";
+          if (matched) visibleCount++;
+        });
+
+        const countEl = document.getElementById("job-match-count");
+        if (countEl && terms.length) {
+          countEl.textContent = `${visibleCount} vaga(s) · filtro: ${terms.join(", ")}`;
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", function() {
+        if (document.getElementById("dynamic-job-filter-box")) {
+          renderChips();
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>

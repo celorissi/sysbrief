@@ -6,5 +6,5 @@ services:
     ports:
       - "8090:8090"
     volumes:
-      - ./config.json:/app/config.json:ro
+      - ./config.json:/app/config.json
       - ./data:/app/data
