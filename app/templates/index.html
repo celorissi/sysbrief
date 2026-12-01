@@ -1714,8 +1714,11 @@
 
       const dEl = document.getElementById('w-daily-list');
       if (dEl) {
-        const list = (info.daily || []).slice(0, weatherDaysCount);
-        dEl.innerHTML = list.map(d => `
+        const list = (info.daily || []).slice(0, Number(weatherDaysCount) || 15);
+        if (!list.length) {
+          dEl.innerHTML = '<div class="py-3 text-xs muted-text">Sem dados diários disponíveis no momento.</div>';
+        } else {
+          dEl.innerHTML = list.map(d => `
           <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="w-36 font-semibold strong-text">${d.day}</div>
             <div class="flex-1 muted-text">${d.condition}</div>
@@ -1726,6 +1729,7 @@
             </div>
           </div>
         `).join('');
+        }
       }
     }
 
@@ -1905,6 +1909,9 @@
       }
       if (tabName === 'vagas' && typeof renderJobFilters === 'function') {
         renderJobFilters();
+      }
+      if (tabName === 'clima' && typeof renderWeatherWidget === 'function') {
+        renderWeatherWidget();
       }
       if (typeof filterVisibleFeeds === 'function') {
         const q = document.getElementById('global-feed-search')?.value || '';
