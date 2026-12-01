@@ -619,9 +619,9 @@
             <a href="/?tab=clima" class="text-[11px] accent-text hover:underline">Detalhes ↗</a>
           </div>
           <div class="panel p-4 text-center">
-            <div class="text-lg font-bold strong-text">{{ data.weather.temp }}°C · <span class="text-sm font-semibold">{{ data.weather.condition }}</span></div>
-            <div class="text-xs muted-text mt-0.5">Sensação {{ data.weather.feels_like }}°C · Umidade {{ data.weather.humidity }}%</div>
-            <div class="mt-4 mb-2 flex items-end justify-between gap-1.5 h-14 px-2">
+            <div class="text-lg font-bold strong-text"><span id="wb-temp">{{ data.weather.temp }}</span>°C · <span id="wb-cond" class="text-sm font-semibold">{{ data.weather.condition }}</span></div>
+            <div class="text-xs muted-text mt-0.5">Sensação <span id="wb-feels">{{ data.weather.feels_like }}</span>°C · Umidade <span id="wb-hum">{{ data.weather.humidity }}</span>%</div>
+            <div id="wb-bars" class="mt-4 mb-2 flex items-end justify-between gap-1.5 h-14 px-2">
               {% for b in data.weather.bars %}
                 <div class="flex-1 flex flex-col items-center">
                   <div class="w-1.5 rounded-t" style="background-color: var(--accent); height: {{ [10, (b * 2)] | max }}px"></div>
@@ -631,7 +631,7 @@
             <div class="flex justify-between text-[10px] muted-text px-2">
               <span>06:00</span><span>14:00</span><span>22:00</span>
             </div>
-            <div class="text-xs muted-text mt-3">📍 {{ data.weather.city }}</div>
+            <div class="text-xs muted-text mt-3">📍 <span id="wb-city">{{ data.weather.city }}</span></div>
           </div>
         </div>
 
@@ -1679,13 +1679,45 @@
       });
     }
 
+    function getActiveWeatherInfo() {
+      const activeRegions = WEATHER_DATA.regions || {};
+      const activeKeys = Object.keys(activeRegions);
+      if (activeKeys.length > 0) {
+        if (!activeRegions[currentRegionId]) {
+          currentRegionId = activeKeys[0];
+          localStorage.setItem(WEATHER_PREF_KEY, JSON.stringify({ region: currentRegionId, days: weatherDaysCount }));
+        }
+        return activeRegions[currentRegionId];
+      }
+      return WEATHER_DATA;
+    }
+
+    function renderWeatherBrief() {
+      const cityEl = document.getElementById('wb-city');
+      if (!cityEl) return;
+      const info = getActiveWeatherInfo();
+      if (!info) return;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('wb-temp', info.temp ?? '--');
+      setTxt('wb-cond', info.condition || '');
+      setTxt('wb-feels', info.feels_like ?? '--');
+      setTxt('wb-hum', info.humidity ?? '--');
+      setTxt('wb-city', info.city || '');
+      const barsEl = document.getElementById('wb-bars');
+      if (barsEl && Array.isArray(info.bars)) {
+        barsEl.innerHTML = info.bars.map(b => {
+          const h = Math.max(10, Math.round(Number(b || 0) * 2));
+          return `<div class="flex-1 flex flex-col items-center"><div class="w-1.5 rounded-t" style="background-color: var(--accent); height: ${h}px"></div></div>`;
+        }).join('');
+      }
+    }
+
     function renderWeatherWidget() {
+      renderWeatherBrief();
       const sel = document.getElementById('weather-region-select');
       if (!sel) return;
-      syncCustomOptions();
 
-      const allRegions = { ...(WEATHER_DATA.regions || {}), ...getCustomCities() };
-      const info = allRegions[currentRegionId] || WEATHER_DATA;
+      const info = getActiveWeatherInfo();
       if (sel.value !== info.id && sel.querySelector(`option[value="${info.id}"]`)) {
         sel.value = info.id;
       }
