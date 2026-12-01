@@ -143,22 +143,22 @@
       {
         "name": "AWS Health (Service Events)",
         "url": "https://status.aws.amazon.com/rss/all.rss",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Azure Status",
         "url": "https://azurestatuscdn.azureedge.net/en-us/status/feed/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Atlassian Status",
         "url": "https://status.atlassian.com/history.rss",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Datadog Status",
         "url": "https://status.datadoghq.com/history.rss",
-        "enabled": false
+        "enabled": true
       }
     ],
     "security_feeds": [
@@ -185,22 +185,22 @@
       {
         "name": "Dark Reading",
         "url": "https://www.darkreading.com/rss.xml",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Schneier on Security",
         "url": "https://www.schneier.com/feed/atom/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "SANS Internet Storm Center",
         "url": "https://isc.sans.edu/rssfeed.xml",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "CERT.br / NIC.br",
         "url": "https://www.nic.br/rss/",
-        "enabled": false
+        "enabled": true
       }
     ],
     "provider_checks": [
@@ -363,17 +363,17 @@
       {
         "name": "G1 Politica",
         "url": "https://g1.globo.com/rss/g1/politica/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Poder360",
         "url": "https://www.poder360.com.br/feed/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Folha - Poder",
         "url": "https://feeds.folha.uol.com.br/poder/rss091.xml",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "CNN Brasil",
@@ -385,7 +385,7 @@
       {
         "name": "DW Brasil",
         "url": "https://rss.dw.com/xml/rss-br-all",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "BBC World",
@@ -395,24 +395,24 @@
       {
         "name": "G1 Mundo",
         "url": "https://g1.globo.com/rss/g1/mundo/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "The Guardian World",
         "url": "https://www.theguardian.com/world/rss",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "NPR World",
         "url": "https://feeds.npr.org/1004/rss.xml",
-        "enabled": false
+        "enabled": true
       }
     ],
     "defesa_geo": [
       {
         "name": "Al Jazeera",
         "url": "https://www.aljazeera.com/xml/rss/all.xml",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Breaking Defense",
@@ -422,12 +422,42 @@
       {
         "name": "Defense One",
         "url": "https://www.defenseone.com/rss/all/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "War on the Rocks",
         "url": "https://warontherocks.com/feed/",
-        "enabled": false
+        "enabled": true
+      },
+      {
+        "name": "Foreign Affairs",
+        "url": "https://www.foreignaffairs.com/rss.xml",
+        "enabled": true
+      },
+      {
+        "name": "The Diplomat",
+        "url": "https://thediplomat.com/feed/",
+        "enabled": true
+      },
+      {
+        "name": "Chatham House",
+        "url": "https://www.chathamhouse.org/rss/whatsnew",
+        "enabled": true
+      },
+      {
+        "name": "International Crisis Group",
+        "url": "https://www.crisisgroup.org/rss.xml",
+        "enabled": true
+      },
+      {
+        "name": "RFE/RL (Eurásia)",
+        "url": "https://www.rferl.org/api/z$pqpiev-qpp",
+        "enabled": true
+      },
+      {
+        "name": "E-International Relations",
+        "url": "https://www.e-ir.info/feed/",
+        "enabled": true
       }
     ],
     "fontes_estrategicas": [
@@ -480,44 +510,44 @@
       {
         "name": "InfoMoney",
         "url": "https://www.infomoney.com.br/feed/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "G1 Economia",
         "url": "https://g1.globo.com/rss/g1/economia/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Valor Investe",
         "url": "https://valorinveste.globo.com/rss/valorinveste/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Folha - Mercado",
         "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Money Times",
         "url": "https://www.moneytimes.com.br/feed/",
-        "enabled": false
+        "enabled": true
       }
     ],
     "cripto": [
       {
         "name": "Livecoins",
         "url": "https://livecoins.com.br/feed/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "CoinDesk",
         "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Cointelegraph Brasil",
         "url": "https://br.cointelegraph.com/rss",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Portal do Bitcoin",
@@ -529,17 +559,17 @@
       {
         "name": "CNBC Finance",
         "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "MarketWatch Top Stories",
         "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Yahoo Finance",
         "url": "https://finance.yahoo.com/news/rssindex",
-        "enabled": false
+        "enabled": true
       }
     ]
   },
@@ -606,7 +636,7 @@
       {
         "name": "LinkedIn Jobs Remote - Network & Cloud Security",
         "url": "https://news.google.com/rss/search?q=site:linkedin.com/jobs+(%22Network+Engineer%22+OR+%22Cloud+Security%22+OR+%22Infrastructure+Engineer%22)+Remote&hl=en-US&gl=US&ceid=US:en",
-        "enabled": false
+        "enabled": true
       },
       {
         "name": "Greenhouse Boards - Infra & Security Remote",

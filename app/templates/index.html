@@ -489,11 +489,25 @@
           <span class="inline-flex items-center justify-center w-5 h-5 rounded text-[11px] font-bold" style="background-color: var(--accent); color: var(--bg);">S</span>
           <span>SysBrief</span>
         </a>
-        <span id="current-page-badge"
-              class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded"
-              style="background-color: var(--bg); border: 1px solid var(--border); color: var(--accent);">
-          {{ (active_tab or 'inicio') | upper }}
-        </span>
+        <div id="page-pager" class="inline-flex items-center gap-1">
+          <button type="button" id="btn-prev-tab" onclick="stepTab(-1)"
+                  title="Caderno anterior (Alt + ←)" aria-label="Caderno anterior"
+                  class="px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer hover:opacity-80 transition"
+                  style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);">
+            ←
+          </button>
+          <span id="current-page-badge"
+                class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded"
+                style="background-color: var(--bg); border: 1px solid var(--border); color: var(--accent);">
+            {{ (active_tab or 'inicio') | upper }}
+          </span>
+          <button type="button" id="btn-next-tab" onclick="stepTab(1)"
+                  title="Próximo caderno (Alt + →)" aria-label="Próximo caderno"
+                  class="px-1.5 py-0.5 rounded text-xs font-bold cursor-pointer hover:opacity-80 transition"
+                  style="background-color: var(--bg); border: 1px solid var(--border); color: var(--text-strong);">
+            →
+          </button>
+        </div>
         <div id="lang-switcher"
              class="inline-flex items-center rounded text-[11px] font-semibold overflow-hidden"
              style="background-color: var(--bg); border: 1px solid var(--border);"
@@ -717,10 +731,10 @@
           </div>
           <div class="panel p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             {% set cadernos = [
-              ('TECH & IA', 'tech', (data.tech.brasil[:1] + data.tech.ia_cloud[:1] + data.tech.hacker_news[:1])[:2]),
-              ('MUNDO & GEOPOLITICA', 'mundo', (data.mundo.internacional[:1] + data.mundo.politica_br[:1])[:2]),
-              ('FINANCAS & MERCADOS', 'financas', (data.financas.economia_br[:1] + data.financas.globais[:1])[:2]),
-              ('VAGAS TECH (RADAR)', 'jobs', (data.jobs.oportunidades_br[:1] + data.jobs.remoto_intl[:1])[:2])
+              ('TECH & IA', 'tech', ((data.tech.brasil + data.tech.comunidade + data.tech.ia_cloud + data.tech.hacker_news) | sort(attribute='timestamp', reverse=True))[:2]),
+              ('MUNDO & GEOPOLITICA', 'mundo', ((data.mundo.internacional + data.mundo.politica_br + data.mundo.defesa_geo) | sort(attribute='timestamp', reverse=True))[:2]),
+              ('FINANCAS & MERCADOS', 'financas', ((data.financas.economia_br + data.financas.globais + data.financas.cripto) | sort(attribute='timestamp', reverse=True))[:2]),
+              ('VAGAS TECH (RADAR)', 'jobs', ((data.jobs.oportunidades_br + data.jobs.remoto_intl) | sort(attribute='timestamp', reverse=True))[:2])
             ] %}
             {% for titulo_cad, tab_slug, lista_itens in cadernos %}
               <div class="p-3 rounded flex flex-col justify-between" style="background-color: var(--bg); border: 1px solid var(--border);">
@@ -1351,6 +1365,21 @@
         document.body.setAttribute('data-palette', pal);
       }
     }
+
+
+    const TAB_ORDER = ['inicio', 'noc', 'tech', 'mundo', 'financas', 'jobs', 'clima'];
+    function stepTab(delta) {
+      const params = new URLSearchParams(window.location.search);
+      const cur = (params.get('tab') || '{{ active_tab or "inicio" }}').toLowerCase();
+      const idx = TAB_ORDER.indexOf(cur);
+      const baseIdx = idx >= 0 ? idx : 0;
+      const nextIdx = (baseIdx + delta + TAB_ORDER.length) % TAB_ORDER.length;
+      window.location.href = '/?tab=' + TAB_ORDER[nextIdx];
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); stepTab(-1); }
+      if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); stepTab(1); }
+    });
 
     function setTheme(name) {
       applyThemeAttrs(name);
